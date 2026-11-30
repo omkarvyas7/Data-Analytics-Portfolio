@@ -2,7 +2,7 @@
 
 Sheets
   About          how to use the workbook
-  Data           148 cleaned films, ROI as a formula column
+  Data           the cleaned films, ROI as a formula column
   Genre_Summary  KPIs per genre (COUNTIFS / AVERAGEIFS / SUMIFS), conditional formatting, bar charts,
                  Action vs non-Action table
   Title_Lookup   pick a title, XLOOKUP (with an INDEX/MATCH fallback) returns its metrics
@@ -189,7 +189,7 @@ def main() -> None:
     wi["A1"] = "What-if: expected domestic gross for a proposed film (model M2, log-log OLS, HC3)"
     wi["A1"].font = Font(bold=True, size=13)
     inputs = [("Production budget ($)", 150_000_000, '"$"#,##0'), ("Expected IMDb score (1-10)", 6.8, "0.0"),
-              ("Lead star power rating", 800, "0"), ("Action film? (1 = yes, 0 = no)", 1, "0")]
+              (f"Lead star power rating (Actors_Raw.txt scale; sample range {int(df.star_power.min()):,} to {int(df.star_power.max()):,})", 800, "0"), ("Action film? (1 = yes, 0 = no)", 1, "0")]
     header(wi, 3, ["Input", "Value"])
     for i, (lab, v, fmt) in enumerate(inputs, start=4):
         wi.cell(row=i, column=1, value=lab)
@@ -203,12 +203,12 @@ def main() -> None:
                  ("Star power", "star_power"), ("IMDb score", "imdb_score")]
     for i, (lab, k) in enumerate(coef_rows, start=10):
         wi.cell(row=i, column=1, value=lab)
-        c = wi.cell(row=i, column=2, value=round(co[k], 6))
+        c = wi.cell(row=i, column=2, value=float(co[k]))
         c.fill, c.number_format = INPUT, "0.000000"
         wi.cell(row=i, column=3, value=round(res["m2_p"][k], 4)).number_format = "0.0000"
     wi.cell(row=15, column=1, value="Smearing factor (log back-transform)")
-    c = wi.cell(row=15, column=2, value=round(res["smearing_factor"], 4))
-    c.fill = INPUT
+    c = wi.cell(row=15, column=2, value=float(res["smearing_factor"]))
+    c.fill, c.number_format = INPUT, "0.0000"
     wi.cell(row=16, column=1, value=f"Model fit: R-squared {res['m2_r2']:.3f}, n = {res['m2_n']}. A budget typed in current dollars is treated as inflation-adjusted.")
 
     header(wi, 18, ["Output", "Value"])

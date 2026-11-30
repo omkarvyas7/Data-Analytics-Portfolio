@@ -1,5 +1,5 @@
 step,rows,null_cells
-Raw merged file (final_df.csv),156,0
-After dropping title-match errors (|release year - IMDb year| > 1),148,0
-After dropping duplicate title/year pairs,148,0
-After dropping non-positive budget or gross,148,0
+Merged films (build_merge.py output),153,5
+After re-checking release years (|Disney year - IMDb year| > 1),153,5
+After dropping duplicate title/year pairs,153,5
+After dropping non-positive budget or gross,153,5

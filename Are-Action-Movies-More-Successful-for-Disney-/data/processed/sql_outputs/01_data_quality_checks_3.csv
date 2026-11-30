@@ -1,2 +1,2 @@
 table_name,row_count,duplicate_titles,bad_budget,missing_star_power,rows_after_cleaning
-merged_raw,156,2,0,0,148
+merged_films,153,0,0,0,153

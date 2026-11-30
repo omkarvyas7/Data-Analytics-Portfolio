@@ -8,11 +8,11 @@ this layout, not a Tableau screenshot.
 ## Data source
 | Item | Value |
 |---|---|
-| File | `dashboard/tableau_extract.csv` (one row per film, 148 rows) |
+| File | `dashboard/tableau_extract.csv` (one row per film) |
 | Produced by | `src/make_dashboard.py` (called from `src/run_all.py`) |
 | Grain | film |
 | Money fields | domestic gross and production budget, inflation-adjusted with Disney's own factor |
-| Refresh | on demand when the source CSVs change. In production this would be weekly, after box-office data loads |
+| Refresh | on demand when the source CSVs change. Rebuilt by `python src/run_all.py` |
 
 Main columns: `title`, `release_year`, `decade`, `disney_genre`, `imdb_genre`, `segment`
 (Marvel / Action (non-Marvel) / Other genres), `budget_band` (Low/Mid/High terciles), `star_bucket`,

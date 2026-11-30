@@ -1,6 +1,7 @@
 """Shared paths and the one cleaning routine every script uses.
 
-Cleaning lives here so the SQL tables, workbook, dashboard extract and notebook all see the same 148 films.
+Cleaning lives here so the SQL tables, workbook, dashboard extract and notebook all see the same films.
+The merge itself (Disney x IMDb x actors) is built from the three raw files in src/build_merge.py.
 """
 from __future__ import annotations
 
@@ -32,27 +33,26 @@ def load_actors() -> pd.DataFrame:
 
 
 def clean_final_df(return_log: bool = False):
-    """Clean the merged Disney x IMDb file (data/raw/final_df.csv). Row counts go in the log.
+    """Clean the merged table written by src/build_merge.py. Row counts go in the log.
 
     Steps:
-      1. drop the two leftover pandas index columns
-      2. drop title-match errors, where the Disney and IMDb years are more than a year apart
-         (e.g. the 1991 'Beauty and the Beast' matched to the 2017 remake's budget)
+      1. read data/processed/merged_films.csv (title match within 1 year, budget present, lead star
+         in the actor list; see build_merge.py)
+      2. re-check that no title was matched to a film more than a year apart
+         (e.g. the 1991 'Beauty and the Beast' matched to the 2017 remake)
       3. drop exact duplicate (title, release year) pairs
       4. add the derived analysis fields
     """
     log = []
-    df = pd.read_csv(RAW / "final_df.csv")
-    log.append(("Raw merged file (final_df.csv)", len(df), int(df.isna().sum().sum())))
-
-    df = df.drop(columns=[c for c in df.columns if c.startswith("Unnamed")])
+    df = pd.read_csv(PROCESSED / "merged_films.csv")
+    log.append(("Merged films (build_merge.py output)", len(df), int(df.isna().sum().sum())))
 
     df["release_dt"] = pd.to_datetime(df["release_date"], format="%d/%m/%Y")
     df["release_year"] = df["release_dt"].dt.year
     mismatch = (df["release_year"] - df["year"]).abs() > 1
-    dropped_titles = df.loc[mismatch, ["name", "release_year", "year"]].copy()
+    dropped_titles = pd.read_csv(PROCESSED / "dropped_title_mismatches.csv")
     df = df.loc[~mismatch].copy()
-    log.append(("After dropping title-match errors (|release year - IMDb year| > 1)", len(df), int(df.isna().sum().sum())))
+    log.append(("After re-checking release years (|Disney year - IMDb year| > 1)", len(df), int(df.isna().sum().sum())))
 
     df = df.drop_duplicates(subset=["name", "release_year"])
     log.append(("After dropping duplicate title/year pairs", len(df), int(df.isna().sum().sum())))

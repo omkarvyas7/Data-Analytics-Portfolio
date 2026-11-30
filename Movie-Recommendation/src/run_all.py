@@ -1,5 +1,6 @@
-"""Rebuilds everything: loads the CSVs into SQLite, runs sql/*.sql, fits the kNN
-recommender (same 50-rating cutoff as the notebook), draws the charts and writes
+"""Rebuilds everything: loads the CSVs into SQLite, runs sql/*.sql, re-implements the
+notebook's kNN method with numpy (same brute-force cosine idea and 50-rating cutoff,
+not the notebook's scikit-learn code), draws the charts and writes
 data/processed/key_metrics.json.
 
 Usage: python src/run_all.py
@@ -8,6 +9,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -88,7 +90,7 @@ def charts(res: dict[str, pd.DataFrame]) -> None:
 
     def top_chart(ax):
         t = top.iloc[::-1]
-        ax.barh([s[:38] for s in t["title"]], t["avg_rating"], color="#55A868")
+        ax.barh([textwrap.fill(s, 40) for s in t["title"]], t["avg_rating"], color="#55A868")
         ax.set_xlim(3.5, 5)
         ax.set_xlabel("Average rating (movies with 50+ ratings)")
         ax.set_title("Top 10 trustworthy titles")
@@ -134,7 +136,8 @@ def main() -> None:
 
     dq = res["01_data_quality"].iloc[0].to_dict()
     b = res["02_rating_count_buckets"].set_index("rating_count_bucket")
-    under_10 = b.loc[["01: 1", "02: 2-9"], "pct_of_movies"].sum()
+    # share from raw counts, not from adding the rounded bucket percentages
+    under_10 = 100 * b.loc[["01: 1", "02: 2-9"], "movies"].sum() / b["movies"].sum()
     seg = res["04_user_activity_segments"].set_index("user_segment")
     metrics = {
         "rating_rows": int(dq["rating_rows"]), "users": int(dq["users"]),

@@ -24,8 +24,9 @@ def load():
         "nar": json.loads((d / "narrative.json").read_text(encoding="utf-8")),
         "allrisks": pd.read_csv(RAW / "risks.csv", keep_default_na=False),
         "targets": pd.read_csv(RAW / "kpi_targets.csv"),
-        "extract_rows": sum(1 for _ in open(DASH_DIR / "tableau_extract.csv", encoding="utf-8")) - 1,
+        "extract": pd.read_csv(DASH_DIR / "tableau_extract.csv"),
     }
+    f["extract_rows"] = len(f["extract"])
     return f
 
 
@@ -62,9 +63,25 @@ def facts(f):
     m402 = f["ms"].set_index("milestone_id").loc["M402"]
     x["m402_slip"] = int(m402["schedule_variance_days"])
     x["m402_fc"] = m402["forecast_end"]
+    x["m402_overdue"] = (pd.Timestamp(f["nar"]["week_end"]) - pd.Timestamp(m402["planned_end"])).days
+    x["p1_teams"] = f["gaps"].loc[f["gaps"]["priority"] == "P1", "team"].nunique()
+    x["n_gaps"] = len(f["gaps"])
     unm = f["risks"][f["risks"]["needs_escalation"] == 1]
     x["unmitigated"] = len(unm)
     x["unmitigated_ids"] = ", ".join(unm["risk_id"])
+    x["open_high"] = int((f["risks"]["risk_level"] == "High").sum())
+    # waste normalised by shipped volume (the absolute count moves with calendar days and seasonality)
+    ext = f["extract"]
+    wk = ext.groupby("week_start")[["waste_units", "units_shipped"]].sum()
+    ly = (pd.Timestamp(WEEK) - pd.Timedelta(days=364)).strftime("%Y-%m-%d")
+    w_cur = wk.loc[WEEK, "waste_units"] / wk.loc[WEEK, "units_shipped"] * 1000
+    w_ly = wk.loc[ly, "waste_units"] / wk.loc[ly, "units_shipped"] * 1000
+    x["waste_per_k_cur"] = f"{w_cur:.2f}"
+    x["waste_per_k_ly"] = f"{w_ly:.2f}"
+    x["waste_per_k_yoy"] = f"{(w_cur / w_ly - 1) * 100:+.1f}%"
+    weeks = sorted(ext["week_start"].unique())
+    x["week_first_valid"] = (pd.Timestamp(weeks[0]) + pd.Timedelta(days=364)).strftime("%Y-%m-%d")
+    x["week_last_valid"] = weeks[-1]
     for key in D.index:
         x[f"d_{key}"] = D[key]
     x["d_share_pct"] = f"{float(D['top_driver_volume_share']) * 100:.1f}%"
@@ -203,7 +220,7 @@ Leaders need a single, automated weekly view that answers three questions: (1) a
 | NFR-1 Refresh SLA | Source data lands by Sunday 23:59; WBR artifacts ready by Monday 08:00 local. | Planned: a scheduled task at 06:00 (example scripts in `src/schedule/`, never run on a scheduler); run time under 5 minutes (current run is a few seconds). |
 | NFR-2 Reliability | A failed run alerts the owner and never publishes partial output silently. | Non-zero exit code on failure; a scheduler (planned) sends the failure notice; previous week's file stays in place. |
 | NFR-3 Data quality | Duplicates, key casing, sign errors and missing scans are handled by rule and logged. | `data/processed/data_quality_log.csv` written each run; zero duplicate keys at daily grain after cleaning. |
-| NFR-4 Reproducibility | Any past week can be regenerated from raw data. | `run_wbr.py --week <past Monday>` reproduces that week's numbers. |
+| NFR-4 Reproducibility | Any past week can be regenerated from raw data. | `run_wbr.py --week <past Monday>` reproduces that week's KPI numbers. Milestones, risks and issues are a single snapshot as of {x['week_end']} and do not change with `--week`. |
 | NFR-5 Access | Aggregated, non-customer data only. Dashboard viewers: program team and partner teams; edit rights on targets restricted to KPI owners. | No customer identifiers in any extract; target changes go through the KPI owner. |
 | NFR-6 Portability | SQL is ANSI-style (CTEs, window functions, CASE) and ports to Redshift/Postgres with date-function swaps only. | Dialect notes in each SQL header and the README. |
 | NFR-7 Readability | A non-technical leader can read the headline without the tables. | Headline sentences use plain units (days, %, $) and name the owning team. |
@@ -305,7 +322,7 @@ Each initiative is tied to one KPI it is supposed to move:
 
 {chr(10).join(phr)}
 
-{x['n_init_red']} initiatives are Red ({x['red_inits']}). {x['at_risk']} milestones are at risk and {x['blocked']} are blocked by a dependency. The critical path runs through M402 (QR label and reason-code API), {x['m402_slip']} days late with a forecast of {x['m402_fc']}; it blocks drop-off Wave 2 (M304) and two reason-capture milestones.
+{x['n_init_red']} initiatives are Red ({x['red_inits']}). {x['at_risk']} milestones are at risk and {x['blocked']} are blocked by a dependency. The critical path runs through M402 (QR label and reason-code API), forecast to finish {x['m402_slip']} days late on {x['m402_fc']} ({x['m402_overdue']} days overdue as of the report date); it blocks drop-off Wave 2 (M304) and two reason-capture milestones.
 
 ## 3. Governance and cadence (proposed)
 
@@ -339,7 +356,7 @@ Statuses are the sample snapshot as of {x['week_end']} (synthetic data). Slip = 
 
 {chr(10).join(rrows)}
 
-Severity = likelihood x impact (1-5 each). High >= 15. {x['unmitigated']} High risks ({x['unmitigated_ids']}) have no mitigation recorded or are past their close date, so the WBR flags them for escalation.
+Severity = likelihood x impact (1-5 each). High >= 15. {x['unmitigated']} of {x['open_high']} open High risks ({x['unmitigated_ids']}) have an owner but no mitigation recorded, so the WBR flags them for escalation.
 
 ## 7. Dependencies
 
@@ -392,7 +409,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 
 **Blocker (program manager to dependency owner):** "[Milestone] is blocked by [predecessor] ([team], forecast [date]). Impact: [downstream milestone / KPI]. Ask: firm date or interim workaround by [date]."
 
-**Example from week of {WEEK}:** "Refund cycle time was {x['refund_cycle_days_act']} vs {x['refund_cycle_days_tgt']} ({x['refund_cycle_days_var']}). Driver: US Mail-in transit up {float(x['d_top_driver_transit_change_days']):.2f} days after carrier linehaul consolidation. Ask: Transportation Manager to assign a mitigation owner for R05 and bring a carrier SLA plan to the next WBR."
+**Example from week of {WEEK}:** "Refund cycle time was {x['refund_cycle_days_act']} vs {x['refund_cycle_days_tgt']} ({x['refund_cycle_days_var']}). Driver: US Mail-in transit up {float(x['d_top_driver_transit_change_days']):.2f} days after carrier linehaul consolidation. Ask: Transportation Manager (R05 owner, no mitigation recorded) to record a mitigation and bring a carrier SLA plan to the next WBR."
 
 ## 4. Escalation path
 
@@ -403,7 +420,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 | L2 Sponsor | Red KPI 2+ consecutive weeks, blocked dependency, slip > 21 days, or High risk without mitigation | Director, Returns Experience & ReCommerce | At the WBR, or within 1 business day if urgent | WBR escalations section |
 | L3 Leadership | Customer-impacting incident, policy or abuse exposure, or a launch date at risk | Sponsor escalates to the VP-level business owner | Same day | Written 1-page escalation |
 
-Example escalations from the sample week ({WEEK}): {x['p1']} P1 gaps across {x['gap_teams']} teams, including {x['unmitigated']} High risks without mitigation ({x['unmitigated_ids']}) and M402, {x['m402_slip']} days late, blocking {x['blocked']} milestones.
+Example escalations from the sample week ({WEEK}): {x['p1']} P1 gaps across {x['p1_teams']} teams ({x['n_gaps']} gaps across {x['gap_teams']} teams), including {x['unmitigated']} of {x['open_high']} open High risks with no mitigation recorded ({x['unmitigated_ids']}) and M402, forecast to finish {x['m402_slip']} days late ({x['m402_overdue']} days overdue as of the report date), blocking {x['blocked']} milestones.
 
 ## 5. Feedback loop
 
@@ -432,16 +449,16 @@ Numbers come from the synthetic-data WBR for the week of {WEEK}.
 
 ## 2. Discussion
 
-- Transportation Manager confirmed the carrier consolidated two linehaul lanes in late September. The carrier SLA review (M305) is At Risk; R05 had no mitigation owner.
+- Transportation Manager confirmed the carrier consolidated two linehaul lanes in late September. The carrier SLA review (M305) is At Risk; R05 has an owner but no mitigation recorded.
 - Reverse Logistics PgM noted the structural fix is drop-off Wave 2 (M304), which is blocked by the QR label API (M402).
-- SDM: M402 slipped {x['m402_slip']} days because engineering capacity is shared with the peak code freeze (R07). Forecast {x['m402_fc']} holds only if two engineers are added.
+- SDM: M402 is forecast to finish {x['m402_slip']} days late ({x['m402_overdue']} days overdue as of {x['week_end']}) because engineering capacity is shared with the peak code freeze (R07). Forecast {x['m402_fc']} holds only if two engineers are added.
 - Risk & Abuse Prevention Manager supported a refund-at-first-scan pilot for US Mail-in only for customers below the abuse-score threshold, using the returnless-refund guardrails (M201/M202).
 - Finance asked that the recovery-rate definition stay on refund value (open question 2 in the BRD); agreed for now.
 
 ## 3. Decisions
 
 1. D1. Escalate R05 to L2. Transportation Manager owns the mitigation; the carrier SLA plan is due at the next WBR.
-2. D2. Approve a 4-week refund-at-first-scan pilot for low-risk US Mail-in returns. Modelled program cycle time if fully applied: {float(x['d_cycle_days_if_us_mailin_refund_at_scan']):.2f} days vs {float(x['d_refund_cycle_days_current']):.2f} today (notebook section 5). Risk & Abuse sets the eligibility rule.
+2. D2. Approve a 4-week refund-at-first-scan pilot for low-risk US Mail-in returns. Modelled program cycle time if every US Mail-in return were refunded at first scan (0.25-day cycle, a best case): {float(x['d_cycle_days_if_us_mailin_refund_at_scan']):.2f} days vs {float(x['d_refund_cycle_days_current']):.2f} today (notebook section 5). Risk & Abuse sets the eligibility rule.
 3. D3. Add two engineers to M402 for 4 weeks; descope phase-2 reason fields (R07 mitigation). M402 stays the top program risk.
 4. D4. Keep the refund-cycle target at {x['refund_cycle_days_tgt']}; no re-baseline. Restoring US Mail-in transit alone would bring the program to {float(x['d_cycle_days_if_us_mailin_restored']):.2f} days, so the pilot is needed to get back to Green.
 5. D5. Add a segment-level control-chart alert (marketplace x channel) to the WBR pipeline.
@@ -450,7 +467,7 @@ Numbers come from the synthetic-data WBR for the week of {WEEK}.
 
 | # | Action | Owner (role) | Due | Status on meeting date |
 |---|---|---|---|---|
-| A1 | Assign mitigation and present carrier SLA plan for R05 | Transportation Manager | 2026-11-10 | Open |
+| A1 | Record a mitigation and present carrier SLA plan for R05 | Transportation Manager | 2026-11-10 | Open |
 | A2 | Define pilot eligibility rule and abuse guardrail for refund-at-first-scan | Risk & Abuse Prevention Manager | 2026-11-06 | Open |
 | A3 | Launch pilot in US Mail-in; report weekly cycle time and abuse rate | Returns Policy Manager | 2026-11-13 | Open |
 | A4 | Staff two engineers on M402; confirm firm date | Software Development Manager | 2026-11-06 | Open |
@@ -478,16 +495,18 @@ Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Po
 
 ## What the week of {WEEK} to {x['week_end']} shows
 
+All data here is synthetic. The carrier incident and the contacts-per-day slope are built into `src/generate_data.py`, so the analysis below recovers them by construction. Treat it as a demonstration of the method, not a discovery. Milestones, risks and issues are a single snapshot as of {x['week_end']} and do not change with `--week`.
+
 - Refund cycle time is Red at {x['refund_cycle_days_act']} against a {x['refund_cycle_days_tgt']} target ({x['refund_cycle_days_var']}), and it has missed {x['refund_cycle_days_miss4']} of the last 4 weeks. One segment explains it. US Mail-in ({x['d_share_pct']} of returns) adds {float(x['d_top_driver_effect_days']):+.2f} days, which is more than the whole {float(x['d_program_change_days']):+.2f}-day program change. Its cycle time went from {float(x['d_top_driver_days_base']):.2f} to {float(x['d_top_driver_days_cur']):.2f} days, and the extra time is carrier transit ({float(x['d_top_driver_transit_change_days']):+.2f} days), not returns-center processing ({float(x['d_top_driver_processing_change_days']):+.2f} days).
 - Slow refunds show up as customer contacts. Contacts per return is Red at {x['contacts_per_return_act']} vs {x['contacts_per_return_tgt']}. Over 78 weeks, each extra day of refund cycle adds {float(x['d_contacts_per_day_slope']):.4f} contacts per return (OLS, R-squared {float(x['d_ols_r2']):.2f}). That works out to about {x['d_excess']} excess contacts this week, or {x['d_cost_week']} a week and {x['d_cost_year']} a year at an assumed $4.50 per contact.
-- ReCommerce and disposition look good. Recovery rate is {x['recovery_rate_act']} vs a {x['recovery_rate_tgt']} target ({x['recovery_rate_yoy']} YoY, Electronics {x['elec_recovery_yoy']}), and landfill waste is down to {x['waste_units_act']} units from {x['waste_units_ly']} in the same week last year ({x['waste_units_yoy']}).
-- On the program side, {x['n_init_red']} of 5 initiatives are Red ({x['red_inits']}). {x['at_risk']} milestones are at risk and {x['blocked']} are blocked, all by the same thing: the QR label API (M402), now {x['m402_slip']} days late. It also holds up drop-off Wave 2, which is the long-term fix for mail-in transit. {x['unmitigated']} High risks ({x['unmitigated_ids']}) have nobody assigned to mitigate them.
+- ReCommerce and disposition look good. Recovery rate is {x['recovery_rate_act']} vs a {x['recovery_rate_tgt']} target ({x['recovery_rate_yoy']} YoY, Electronics {x['elec_recovery_yoy']}), and landfill waste is down to {x['waste_units_act']} units from {x['waste_units_ly']} in the same week last year ({x['waste_units_yoy']}). The year-over-year waste comparison is skewed by month-end calendar days (the prior-year week holds two higher-volume November days, this week one), so waste per 1,000 units shipped is the fairer view: {x['waste_per_k_cur']} vs {x['waste_per_k_ly']} ({x['waste_per_k_yoy']}).
+- On the program side, {x['n_init_red']} of 5 initiatives are Red ({x['red_inits']}). {x['at_risk']} milestones are at risk and {x['blocked']} are blocked, all by the same thing: the QR label API (M402), forecast to finish {x['m402_slip']} days late ({x['m402_overdue']} days overdue as of the report date). It also holds up drop-off Wave 2, which is the long-term fix for mail-in transit. {x['unmitigated']} of {x['open_high']} open High risks ({x['unmitigated_ids']}) have an owner but no mitigation recorded.
 - The run produces the Excel WBR, the PDF with a headline written from the numbers, and a gap list of {x['p1']} P1 and {x['p2']} P2 asks routed to {x['gap_teams']} teams.
 
 ## What I'd recommend
 
 1. Escalate the carrier issue (R05) and fix the cause. Getting US Mail-in transit back to its pre-incident level takes program refund cycle time from {float(x['d_refund_cycle_days_current']):.2f} to {float(x['d_cycle_days_if_us_mailin_restored']):.2f} days (-{float(x['d_top_driver_effect_days']):.2f} days). The catch is that this still leaves it just above the {x['refund_cycle_days_tgt']} target.
-2. While the carrier fix lands, pilot refund-at-first-carrier-scan for low-risk US Mail-in customers. The model puts program cycle time at {float(x['d_cycle_days_if_us_mailin_refund_at_scan']):.2f} days (Green), and it should remove most of the ~{x['d_excess']} cycle-driven excess contacts a week ({x['d_cost_year']} a year at the assumed rate). It needs an abuse guardrail from the Risk partner, and the returnless-refund rules are a good starting point.
+2. While the carrier fix lands, pilot refund-at-first-carrier-scan for low-risk US Mail-in customers. The model puts program cycle time at {float(x['d_cycle_days_if_us_mailin_refund_at_scan']):.2f} days (Green), but that is a best case: it assumes every US Mail-in return were refunded at first carrier scan with a 0.25-day cycle, and a pilot for low-risk customers would cover only part of that volume. It should remove most of the ~{x['d_excess']} cycle-driven excess contacts a week ({x['d_cost_year']} a year at the assumed rate). It needs an abuse guardrail from the Risk partner, and the returnless-refund rules are a good starting point.
 3. Unblock M402 (more engineering capacity, push the phase-2 fields out) so drop-off Wave 2 can launch and pull volume out of mail-in.
 
 ## How I worked through it
@@ -545,8 +564,10 @@ cd Data-Analytics-Portfolio/Returns-Program-Health-Automated-Reporting
 python -m venv .venv && .venv\\Scripts\\activate      # or source .venv/bin/activate
 pip install -r requirements.txt
 python src/run_all.py                                 # rebuilds data, db, WBR, workbooks, dashboard CSVs and preview, notebook, docs
-python src/run_wbr.py --week 2026-10-19               # WBR for any other Monday in the data range
+python src/run_wbr.py --week 2026-10-19               # WBR for another Monday in the valid range below
 ```
+
+`--week` accepts any Monday from {x['week_first_valid']} to {x['week_last_valid']}. The data starts at {(pd.Timestamp(x['week_first_valid']) - pd.Timedelta(days=364)).strftime('%Y-%m-%d')}, and the year-over-year comparison needs the same week 364 days earlier, so earlier weeks are rejected with a message that lists this range.
 
 `python src/run_wbr.py` writes the Excel WBR, the PDF and the query CSVs. `python src/run_all.py` also writes the dashboard CSVs and the design preview image. Nothing is scheduled. `src/schedule/register_wbr_task.ps1` (Windows Task Scheduler) and `src/schedule/crontab.example` (cron) are examples that have never been run on a scheduler; `docs/schedule_refresh.md` describes the planned setup.
 

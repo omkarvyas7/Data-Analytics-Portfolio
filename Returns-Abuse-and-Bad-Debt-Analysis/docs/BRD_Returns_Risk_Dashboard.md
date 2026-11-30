@@ -5,7 +5,7 @@ Version 1.0 | Owner: Returns Analytics (Data Analyst) | Status: Draft v1.0 (not 
 Sample document written for this portfolio. The project and its data are synthetic. The dashboard in this BRD has not been built: there is a CSV extract, a design spec (dashboard/dashboard_spec.md) and a design preview image (screenshots/dashboard.png).
 
 ## 1. Background
-Most members get instant refunds, meaning the refund is issued before the item arrives back. It keeps returns fast for the customer. Over 24 months of synthetic program data, customers returned 38,696 of 251,075 orders (15.4%) and filed 1,063 item-not-received (INR) claims. Refunds where the item never came back within 30 days add up to $80,032 (2.77% of refund dollars), and 73% of that is on instant refunds. There is no shared view today that ties return behavior and refund type to loss, so policy discussions run on anecdotes.
+Most members get instant refunds, meaning the refund is issued before the item arrives back. It keeps returns fast for the customer. Over 24 months of synthetic program data, customers returned 38,696 of 251,075 orders (15.4%) and filed 1,063 item-not-received (INR) claims. Bad debt (refund issued, item not back within 30 days) adds up to $80,032 (2.77% of refund dollars), and 73% of that is on instant refunds. There is no shared view today that ties return behavior and refund type to loss, so policy discussions run on anecdotes.
 
 ## 2. Problem statement
 Returns Operations, Finance and the ReCommerce team can't see which customers and behaviors drive refund abuse and bad debt. They also can't see what a policy change would save against how many good customers it would slow down. Decisions on instant-refund eligibility, receipt-before-refund thresholds and restocking fees are being made without a sized trade-off.
@@ -15,7 +15,7 @@ Goals
 - G1. One dashboard, refreshed daily, that tracks return rate, refund cycle time, bad debt $ and % and INR concessions by category, region, refund type and risk tier.
 - G2. A rule-based customer risk tier (Low / Medium / High) that operations can audit and explain to a customer.
 - G3. A policy what-if view that sizes $ saved and good customers affected for each candidate policy before launch.
-- G4. Cut loss dollars by at least 15% while affecting no more than 2% of good customers.
+- G4. Design target: cut loss dollars by at least 15% while affecting no more than 2% of good customers. The 15% was fitted to what the recommended package achieves, so it is not an independent test.
 
 Non-goals
 - Real-time fraud blocking at the point of return (a separate risk service owns this).
@@ -54,13 +54,13 @@ Non-goals
 | INR claims | count of returns with reason item_not_received | month | return_facts | Returns Analytics |
 | Refund cycle time | refund_issued_date - return_request_date (days) | refund | return_facts | Returns Operations |
 | Instant-refund exposure | return_received_date - refund_issued_date for instant refunds | refund | return_facts | Finance |
-| Bad debt $ | sum of refunds (non-INR) with no item received within 30 days of refund | refund month | return_facts | Finance |
+| Bad debt $ | sum of refunds (non-INR) where the item was not back within 30 days of refund (late arrivals still count) | refund month | return_facts | Finance |
 | Bad debt % | bad debt $ / refund $ judged | refund month | return_facts | Finance |
 | Condition mismatch rate | graded returns whose condition is worse than the stated reason allows / graded returns | reason code | return_facts | ReCommerce |
 | Recovery rate | resale recovery value / item price of graded returns | condition | return_facts | ReCommerce |
 | Loss $ | bad debt + empty-box / wrong-item refunds + INR refunds + (refund - recovery) on other mismatches | return | return_facts | Finance |
 | Risk score / tier | sum of rule points, High >= 4, Medium >= 2 | customer | customer_risk | Returns Analytics |
-| Good customer | active in window with no loss event | customer | customer_outcomes | Returns Analytics |
+| Good customer | active in window with no realised loss event in that window | customer | customer_outcomes | Returns Analytics |
 | Good customers affected | distinct good customers touched by a policy / all good customers | scenario | sql/11 | Customer Experience |
 
 ## 7. Data requirements

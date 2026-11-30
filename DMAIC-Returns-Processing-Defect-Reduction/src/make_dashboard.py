@@ -93,7 +93,7 @@ def main() -> None:
                  fontsize=14, fontweight="bold", color=NAVY, y=0.99)
 
     kpi(tiles[0], "Defect rate (audited)", f"{m['network_control_rate']:.1%}",
-        f"Control | baseline {m['network_baseline_rate']:.1%}", TEAL)
+        f"Control | baseline {m['network_baseline_rate']:.1%} (non-peak {m['nonpeak_rate']:.1%})", TEAL)
     kpi(tiles[1], "DPMO / sigma", f"{m['control_dpmo']:,.0f}",
         f"sigma {m['control_sigma']:.2f} | baseline {m['baseline_sigma']:.2f}")
     kpi(tiles[2], "First-pass yield", f"{m['control_fpy']:.1%}", f"baseline {m['baseline_fpy']:.1%}")
@@ -161,7 +161,7 @@ def main() -> None:
         for b, val in zip(bars, v):
             ax.text(b.get_x() + b.get_width() / 2, val + 0.1, f"{val:.1f}%", ha="center", fontsize=7.5)
     ax.set_xticks([0, 1], ["Pilot site\nRC-CENTRAL", "Comparison\nsites"], fontsize=8)
-    ax.set_title(f"Pilot before/after (z-test p = {m['pilot_p']:.1e})", fontsize=10.5, fontweight="bold")
+    ax.set_title(f"Pilot before/after (one-sided z-test p = {m['pilot_p']:.1e})", fontsize=10.5, fontweight="bold")
     ax.legend(fontsize=8, frameon=False)
 
     fig.text(0.01, 0.005, "Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from "

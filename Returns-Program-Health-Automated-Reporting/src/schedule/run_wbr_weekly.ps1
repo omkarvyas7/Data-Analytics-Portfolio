@@ -14,9 +14,14 @@ $logDir = Join-Path $RepoRoot "reports\logs"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir "wbr_$week.log"
 
-& $Python "$RepoRoot\src\run_wbr.py" --week $week --rebuild *>> $log
-if ($LASTEXITCODE -ne 0) {
-    Add-Content $log "FAILED with exit code $LASTEXITCODE"
-    exit $LASTEXITCODE
+# Windows PowerShell 5.1 turns a native command's stderr into a terminating error when
+# ErrorActionPreference is Stop, so relax it for this call and write every line to the log.
+$ErrorActionPreference = "Continue"
+& $Python "$RepoRoot\src\run_wbr.py" --week $week --rebuild 2>&1 | ForEach-Object { "$_" } | Add-Content -Path $log
+$code = $LASTEXITCODE
+$ErrorActionPreference = "Stop"
+if ($code -ne 0) {
+    Add-Content -Path $log -Value "FAILED with exit code $code"
+    exit $code
 }
 Add-Content $log "OK: excel\Returns_WBR_$week.xlsx and reports\WBR_$week.pdf written"

@@ -10,7 +10,7 @@ Can we recommend movies with confidence, and where is the rating data too thin t
 |---|---|
 | Ratings analyzed | 100,836 |
 | Users / movies | 610 / 9,724 |
-| Movies with fewer than 10 ratings | 76.6% |
+| Movies with fewer than 10 ratings | 76.7% |
 | Movies with 50+ ratings (used by the model) | 450 (4.6%) |
 | Share of ratings from the 44 heaviest users | 40.2% |
 

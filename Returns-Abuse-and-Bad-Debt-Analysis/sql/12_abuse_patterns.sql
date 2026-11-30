@@ -1,15 +1,18 @@
 -- 12_abuse_patterns.sql
 -- Size the main abuse patterns over all 24 months, and check how
 -- concentrated each one is.
---   Refund issued, item never received (bad debt)
+--   Bad debt (refund issued, item not back within 30 days; items that
+--               arrive after day 30 still count)
 --   Empty-box / wrong-item returned (refund paid)
 --   Wardrobing: used apparel/shoes/electronics >= $100, reason
 --               no_longer_needed / size_fit, requested <= 14 days after
 --               delivery
---   INR claims at cluster addresses (>= 3 claims across >= 2 accounts)
---   INR claims at other addresses
+--   INR concessions at cluster addresses (customer says item not
+--               delivered; >= 3 claims across >= 2 accounts)
+--   INR concessions at other addresses (customer says item not delivered)
 --   Serial returners: >= 10 orders and >= 50% return rate (cost = resale
---               value lost on their returns)
+--               value lost on their returns; a cost-to-serve estimate,
+--               not a fraud loss)
 -- Output: pattern, events, customers, refund $, estimated loss $, share of
 -- loss. Patterns overlap (a serial returner can also wardrobe), so read the
 -- shares as relative size, not something that adds up.
@@ -25,7 +28,7 @@ serial AS (
     HAVING COUNT(*) >= 10 AND 1.0 * COUNT(r.order_id) / COUNT(*) >= 0.5
 ),
 events AS (
-    SELECT 'Refund issued, item never received (bad debt)' AS pattern, customer_id, refund_amount, refund_amount AS est_loss
+    SELECT 'Bad debt (refund issued, item not back within 30 days)' AS pattern, customer_id, refund_amount, refund_amount AS est_loss
     FROM return_facts WHERE bad_debt_flag = 1
     UNION ALL
     SELECT 'Empty-box / wrong-item returned', customer_id, refund_amount, refund_amount
@@ -37,13 +40,13 @@ events AS (
       AND category IN ('Apparel', 'Shoes', 'Electronics')
       AND reason_code IN ('no_longer_needed', 'size_fit') AND days_delivered_to_request <= 14
     UNION ALL
-    SELECT 'INR claims at cluster addresses', customer_id, refund_amount, refund_amount
+    SELECT 'INR concessions at cluster addresses (customer says item not delivered)', customer_id, refund_amount, refund_amount
     FROM return_facts WHERE is_inr = 1 AND refund_issued = 1 AND address_id IN (SELECT address_id FROM addr)
     UNION ALL
-    SELECT 'INR claims at other addresses', customer_id, refund_amount, refund_amount
+    SELECT 'INR concessions at other addresses (customer says item not delivered)', customer_id, refund_amount, refund_amount
     FROM return_facts WHERE is_inr = 1 AND refund_issued = 1 AND address_id NOT IN (SELECT address_id FROM addr)
     UNION ALL
-    SELECT 'Serial returners (resale value lost)', customer_id, refund_amount,
+    SELECT 'Serial returners (resale value lost, not fraud)', customer_id, refund_amount,
            CASE WHEN condition_grade IS NOT NULL THEN refund_amount - recovery_value ELSE 0 END
     FROM return_facts
     WHERE customer_id IN (SELECT customer_id FROM serial) AND is_inr = 0 AND refund_issued = 1

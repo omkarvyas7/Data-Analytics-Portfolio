@@ -83,7 +83,7 @@ Leaders need a single, automated weekly view that answers three questions: (1) a
 | NFR-1 Refresh SLA | Source data lands by Sunday 23:59; WBR artifacts ready by Monday 08:00 local. | Planned: a scheduled task at 06:00 (example scripts in `src/schedule/`, never run on a scheduler); run time under 5 minutes (current run is a few seconds). |
 | NFR-2 Reliability | A failed run alerts the owner and never publishes partial output silently. | Non-zero exit code on failure; a scheduler (planned) sends the failure notice; previous week's file stays in place. |
 | NFR-3 Data quality | Duplicates, key casing, sign errors and missing scans are handled by rule and logged. | `data/processed/data_quality_log.csv` written each run; zero duplicate keys at daily grain after cleaning. |
-| NFR-4 Reproducibility | Any past week can be regenerated from raw data. | `run_wbr.py --week <past Monday>` reproduces that week's numbers. |
+| NFR-4 Reproducibility | Any past week can be regenerated from raw data. | `run_wbr.py --week <past Monday>` reproduces that week's KPI numbers. Milestones, risks and issues are a single snapshot as of 2026-11-01 and do not change with `--week`. |
 | NFR-5 Access | Aggregated, non-customer data only. Dashboard viewers: program team and partner teams; edit rights on targets restricted to KPI owners. | No customer identifiers in any extract; target changes go through the KPI owner. |
 | NFR-6 Portability | SQL is ANSI-style (CTEs, window functions, CASE) and ports to Redshift/Postgres with date-function swaps only. | Dialect notes in each SQL header and the README. |
 | NFR-7 Readability | A non-technical leader can read the headline without the tables. | Headline sentences use plain units (days, %, $) and name the owning team. |
@@ -99,7 +99,7 @@ Leaders need a single, automated weekly view that answers three questions: (1) a
 | Liquidated share of dispositions (`liquidation_pct`) | SUM(liquidated_units) / SUM(disposition units) | week (Mon-Sun) x marketplace x category x channel | returns_daily | lower | 36.0% (amber band 5%) | Liquidation & Disposition |
 | Recovery rate ($ recovered / $ refunded) (`recovery_rate`) | SUM(recovered_usd) / SUM(refund_usd) | week (Mon-Sun) x marketplace x category x channel | returns_daily | higher | 36.0% (amber band 3%) | Liquidation & Disposition |
 | Waste (landfill) units (`waste_units`) | SUM(waste_units) (landfill) | week (Mon-Sun) x marketplace x category x channel | returns_daily | lower | 11,000 (amber band 5%) | Liquidation & Disposition |
-| Cost per return (`cost_per_return`) | SUM(processing_cost_usd) / SUM(return_units) | week (Mon-Sun) x marketplace x category x channel | returns_daily | lower | $6.80 (amber band 5%) | Reverse Logistics Ops |
+| Cost per return (`cost_per_return`) | SUM(processing_cost_usd) / SUM(return_units) | week (Mon-Sun) x marketplace x category x channel | returns_daily | lower | $6.80 (amber band 5%) | Returns Policy |
 | Schedule variance (days) | actual_end - planned_end; else forecast_end - planned_end; else as_of - planned_end if overdue | milestone | milestones | lower | 0 (Amber > 7, Red > 21) | milestone owner |
 | Blocked by dependency | predecessor not Complete AND milestone not Complete AND planned_start <= as_of | milestone | milestones | lower | 0 | predecessor owner |
 | Risk severity | likelihood (1-5) x impact (1-5); High >= 15 | risk | risks | lower | no unmitigated High risks | risk owner |

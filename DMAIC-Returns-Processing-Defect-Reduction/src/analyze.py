@@ -229,13 +229,13 @@ def hypothesis_tests(aud: pd.DataFrame, m: dict) -> None:
         return rows[-1]
 
     pilot = aud.is_pilot_site == 1
-    r1 = ztest("Pilot site: Pilot vs Baseline (two-proportion z, H1: rate fell)",
+    r1 = ztest("Pilot site: Pilot vs Baseline (two-proportion z, one-sided, H1: rate fell)",
                pilot & (aud.phase == "Pilot"), pilot & (aud.phase == "Baseline"))
-    r2 = ztest("Comparison sites: Pilot window vs Baseline (two-proportion z)",
+    r2 = ztest("Comparison sites: Pilot window vs Baseline (two-proportion z, one-sided, H1: rate fell)",
                ~pilot & (aud.phase == "Pilot"), ~pilot & (aud.phase == "Baseline"))
-    r3 = ztest("Network: Control vs Baseline (two-proportion z)",
+    r3 = ztest("Network: Control vs Baseline (two-proportion z, one-sided, H1: rate fell)",
                aud.phase == "Control", aud.phase == "Baseline")
-    r4 = ztest("Comparison sites: Control (after rollout) vs Pilot window (two-proportion z)",
+    r4 = ztest("Comparison sites: Control (after rollout) vs Pilot window (two-proportion z, one-sided, H1: rate fell)",
                ~pilot & (aud.phase == "Control"), ~pilot & (aud.phase == "Pilot"))
 
     # difference-in-differences: logit with a pilot_site x post interaction, baseline and pilot windows only
@@ -267,6 +267,11 @@ def hypothesis_tests(aud: pd.DataFrame, m: dict) -> None:
         "pilot_diff_ci_low": float(r1["diff_ci95_low"]), "pilot_diff_ci_high": float(r1["diff_ci95_high"]),
         "comparison_baseline_rate": r2["rate_before"], "comparison_pilot_rate": r2["rate_after"],
         "comparison_p": float(r2["p_value"]),
+        "comparison_p_two_sided": float(proportions_ztest(
+            [aud.loc[~pilot & (aud.phase == "Pilot"), "is_defect"].sum(),
+             aud.loc[~pilot & (aud.phase == "Baseline"), "is_defect"].sum()],
+            [(~pilot & (aud.phase == "Pilot")).sum(), (~pilot & (aud.phase == "Baseline")).sum()],
+            alternative="two-sided")[1]),
         "did_pts": float(r1["diff_pts"] - r2["diff_pts"]), "did_p": float(fit.pvalues[inter]),
         "did_odds_ratio": float(np.exp(fit.params[inter])),
         "network_baseline_rate": r3["rate_before"], "network_control_rate": r3["rate_after"],
@@ -361,7 +366,7 @@ def capability(units: pd.DataFrame, m: dict) -> None:
             f"Control: {cc.pct_over_usl:.2%} over, Ppk {cc.ppk_lognormal:.2f}", fontsize=8.5, color=RED)
     ax.set_xlabel("Dock-to-disposition hours (values above 80 h shown in last bin)")
     ax.set_ylabel("Density")
-    ax.set_title("Process capability vs 48-hour disposition SLA (Ppk on log-transformed hours)")
+    ax.set_title("Process capability vs 48-hour disposition SLA (Ppk on log hours; baseline includes Dec-Jan peak)")
     ax.legend(frameon=False)
     fig.tight_layout()
     fig.savefig(SHOTS / "cycle_time_capability.png")
@@ -394,7 +399,7 @@ def pilot_chart(m: dict) -> None:
         ax.set_title(title)
     axes[0].legend(frameon=False, fontsize=8)
     fig.suptitle(f"Pilot before/after: RC-CENTRAL defect rate fell {abs(m['pilot_rel_change']):.0%} "
-                 f"(two-proportion z = {m['pilot_z']:.2f}, p = {m['pilot_p']:.1e}); comparison sites flat until rollout",
+                 f"(two-proportion z = {m['pilot_z']:.2f}, one-sided p = {m['pilot_p']:.1e}); comparison sites flat until rollout",
                  fontweight="bold", fontsize=10.5)
     fig.tight_layout()
     fig.savefig(SHOTS / "pilot_before_after.png")
@@ -479,7 +484,8 @@ def impact(aud: pd.DataFrame, units: pd.DataFrame, m: dict) -> None:
         ("Baseline customer complaint rate", comp_b),
         ("Control customer complaint rate", comp_c),
         ("Customer complaints avoided per year", annual_units * (comp_b - comp_c)),
-        ("Baseline total leakage, Jul 2025-Feb 2026 (USD)", ub.recovery_leakage_usd.sum()),
+        ("Baseline total recovery shortfall vs potential, includes routine variation, Jul 2025-Feb 2026 (USD)",
+         ub.recovery_leakage_usd.sum()),
         ("Baseline waste units, Jul 2025-Feb 2026", ub.waste_flag.sum()),
     ]
     pd.DataFrame(rows, columns=["metric", "value"]).to_csv(PROC / "impact_summary.csv", index=False)

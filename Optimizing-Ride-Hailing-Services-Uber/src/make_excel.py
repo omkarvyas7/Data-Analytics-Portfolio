@@ -170,9 +170,9 @@ def main():
         line_anchor[kind] = row + 1
         row += len(MDR_OPTIONS) + 4
     # supply ratio block (no-radius protocols)
-    se.cell(row, 1, "Avg ETA (min) by design supply ratio (drivers per rider)").font = Font(bold=True)
+    se.cell(row, 1, "Avg ETA (min) by DESIGN supply ratio (drivers per rider the window was built with). SQL and README use realised drivers per rider, so their segments and numbers differ.").font = Font(bold=True)
     sup_protos = ["greedy_first_dispatch", "batched_min_eta", "greedy_first_dispatch_mdr", "batched_min_eta_mdr"]
-    header(se, row + 1, ["Supply ratio"] + sup_protos + ["Batching ETA reduction (no MDR)"])
+    header(se, row + 1, ["Design supply ratio"] + sup_protos + ["Batching ETA reduction (no MDR)"])
     S = rng("supply_ratio_design")
     for i, s in enumerate(SUPPLY_RATIOS):
         r = row + 2 + i
@@ -196,7 +196,7 @@ def main():
     lc.height, lc.width = 8, 18
     se.add_chart(lc, "H3")
     lc2 = LineChart()
-    lc2.title, lc2.y_axis.title, lc2.x_axis.title = "Avg ETA vs driver supply ratio", "minutes", "drivers per rider"
+    lc2.title, lc2.y_axis.title, lc2.x_axis.title = "Avg ETA vs design supply ratio", "minutes", "design drivers per rider"
     hr2 = sup_first - 1
     lc2.add_data(Reference(se, min_col=2, max_col=3, min_row=hr2, max_row=hr2 + len(SUPPLY_RATIOS)), titles_from_data=True)
     lc2.set_categories(Reference(se, min_col=1, min_row=hr2 + 1, max_row=hr2 + len(SUPPLY_RATIOS)))
@@ -266,9 +266,12 @@ def main():
             x.number_format, x.border = fmt, BOX
         d.number_format = "+0.0%;-0.0%" if kind == "pp" else ("+$#,##0.00;-$#,##0.00" if "$" in fmt else "+0.00;-0.00")
         d.border = BOX
-    wi.cell(20, 1, "Modelled contribution uplift per day").font = Font(bold=True)
+    wi.cell(20, 1, "Illustrative uplift per day (per-window uplift x windows per day)").font = Font(bold=True)
     c = wi.cell(20, 4, "=D19*$B$5")
     c.number_format, c.border = "+$#,##0;-$#,##0", BOX
+    wi.cell(21, 1, "Simulated windows behind this scenario (batched min-ETA with MDR)").font = Font(bold=True)
+    c = wi.cell(21, 4, '=INDEX($C$8:$C$12,MATCH("batched_min_eta_mdr",$A$8:$A$12,0))')
+    c.number_format, c.border = "#,##0", BOX
     # green when batching is better: higher match / contribution, lower ETA
     green = PatternFill("solid", fgColor="C6EFCE")
     red = PatternFill("solid", fgColor="FFC7CE")
@@ -278,7 +281,8 @@ def main():
         wi.conditional_formatting.add(ref, CellIsRule(operator=better, formula=["0"], fill=green))
         wi.conditional_formatting.add(ref, CellIsRule(operator=worse, formula=["0"], fill=red))
     wi.cell(22, 1, "Note: segment values come from simulated windows with that design supply ratio and MDR "
-                   "(see Grid). Windows per day is a user assumption; the uplift is illustrative.")
+                   "(see Grid). Windows per day is an invented scaling input, not a simulation result. The daily figure "
+                   "extrapolates from the window count in D21 and is illustrative only.")
     widths(wi, [44, 26, 16, 12, 12, 14, 18])
     bc = BarChart()
     bc.title, bc.y_axis.title = "Selected scenario: avg ETA by protocol", "minutes"

@@ -2,7 +2,6 @@
 
 Usage: python src/run_all.py [--keep-db]
 """
-import shutil
 import sys
 import time
 from pathlib import Path
@@ -25,15 +24,20 @@ def clean():
     """Remove generated outputs so the run starts from a fresh state."""
     if C.DB_PATH.exists():
         C.DB_PATH.unlink()
-    for d in [C.PROCESSED, C.RAW, C.SHOTS]:
-        if d.exists():
-            shutil.rmtree(d)
-        d.mkdir(parents=True)
-    for f in [C.EXCEL_DIR / "Returns_Risk_Model.xlsx", C.DASH_DIR / "tableau_extract.csv", C.NOTEBOOK]:
+    # Only files this pipeline writes are removed; hand-written files are left alone.
+    for d, patterns in [(C.RAW, ["*.csv"]), (C.PROCESSED, ["*.csv", "*.json"]), (C.SHOTS, ["*.png"])]:
+        d.mkdir(parents=True, exist_ok=True)
+        for pat in patterns:
+            for f in d.glob(pat):
+                f.unlink()
+    generated_docs = [C.DOCS_DIR / n for n in [
+        "BRD_Returns_Risk_Dashboard.md", "BRD_Returns_Risk_Dashboard.docx",
+        "Policy_Recommendation_Memo.md", "Policy_Recommendation_Memo.docx", "Policy_Recommendation_Memo.pdf",
+        "Stakeholder_Status_Update.md"]]
+    for f in [C.EXCEL_DIR / "Returns_Risk_Model.xlsx", C.DASH_DIR / "tableau_extract.csv", C.NOTEBOOK,
+              *generated_docs]:
         if f.exists():
             f.unlink()
-    for f in C.DOCS_DIR.glob("*"):
-        f.unlink()
 
 
 STEPS = [

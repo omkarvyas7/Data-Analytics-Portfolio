@@ -9,8 +9,8 @@ open drivers. All five protocols run on the same riders and drivers:
   batched_min_eta_mdr         within MDR: most feasible matches first, then lowest total ETA
   batched_max_profit_mdr      within MDR: highest modelled contribution ($)
 
-Batched protocols use scipy.optimize.linear_sum_assignment, which gives the same optimum as the
-notebook's 0-1 integer programs (src/validate_ilp.py checks this against cvxpy).
+Batched protocols use scipy.optimize.linear_sum_assignment. src/validate_ilp.py checks it against an
+ILP with the same objective (written for the check, not the notebook's own ILPs) on 25 windows.
 
 Outputs
   data/raw/dispatch_windows.csv            one row per window: demand, supply, MDR

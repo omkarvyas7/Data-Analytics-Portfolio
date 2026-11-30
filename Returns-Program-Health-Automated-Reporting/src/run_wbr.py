@@ -68,6 +68,9 @@ def main():
     a = ap.parse_args()
     try:
         run(a.week, a.rebuild)
+    except ValueError as exc:  # bad --week: one clear line, no traceback
+        print(f"run_wbr FAILED: {exc}", file=sys.stderr)
+        sys.exit(1)
     except Exception as exc:  # surfaced to the scheduler as a non-zero exit
         print(f"run_wbr FAILED for week {a.week}: {exc}", file=sys.stderr)
         raise

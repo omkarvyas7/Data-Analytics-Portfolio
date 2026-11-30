@@ -8,7 +8,7 @@ Returned items arrive at four returns processing centers (RC-WEST, RC-CENTRAL, R
 
 ## 2. Problem statement
 
-From July 2025 to February 2026, **6.8%** of QA-audited units (725 of 10,636) received the wrong disposition, a DPMO of **68,165** (about 2.98 sigma). Over the same eight months, misgrades left **$195,203** of recovery value unrealized across 106,136 units, sent **468** resellable units to recycle or destroy, and generated a customer complaint rate of 1.21% of units processed. RC-CENTRAL had the highest site defect rate (8.5%).
+From July 2025 to February 2026, **6.8%** of QA-audited units (725 of 10,636) received the wrong disposition, a DPMO of **68,165** (about 2.98 sigma). Over the same eight months, the total recovery shortfall vs potential (includes routine variation) was **$195,203** across 106,136 units. An estimated $122,290 of it is attributable to misgrades (baseline units x audited defect rate x $16.90 incremental leakage per defect). Misgrades also sent **468** resellable units to recycle or destroy, and generated a customer complaint rate of 1.21% of units processed. RC-CENTRAL had the highest site defect rate (8.5%).
 
 ## 3. Goal statement (SMART)
 

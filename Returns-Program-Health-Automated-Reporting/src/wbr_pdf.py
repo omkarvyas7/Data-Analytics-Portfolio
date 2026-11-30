@@ -1,6 +1,5 @@
 """Build the 3-page PDF WBR with reportlab (reports/WBR_<week>.pdf)."""
-from datetime import date
-
+from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import letter
@@ -12,6 +11,8 @@ from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate, 
 from xml.sax.saxutils import escape
 
 from config import RAG_COLORS, fmt_kpi, fmt_delta
+
+rl_config.invariant = 1  # fixed PDF ids and timestamps, so a rerun gives the same file
 
 SS = getSampleStyleSheet()
 H1 = ParagraphStyle("h1", parent=SS["Heading1"], fontSize=15, spaceAfter=2, textColor=colors.HexColor("#232F3E"))
@@ -66,8 +67,8 @@ def build_wbr_pdf(res, narrative, charts, week, path):
     story = []
     # ---------------- Page 1: headline + KPI table ----------------
     story.append(Paragraph("Returns Program: Weekly Business Review", H1))
-    story.append(Paragraph(f"Week of {narrative['week_start']} to {narrative['week_end']} &nbsp;|&nbsp; generated "
-                           f"{date.today().isoformat()} &nbsp;|&nbsp; scope: US, UK, DE, CA; all categories and return channels", SMALL))
+    story.append(Paragraph(f"Week ending {narrative['week_end']} ({narrative['week_start']} to {narrative['week_end']}) "
+                           f"&nbsp;|&nbsp; scope: US, UK, DE, CA; all categories and return channels", SMALL))
     story.append(Spacer(1, 6))
     story.append(Paragraph("Headline", H2))
     for line in narrative["headline"]:

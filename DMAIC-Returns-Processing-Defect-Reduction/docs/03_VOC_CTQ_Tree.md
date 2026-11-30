@@ -11,7 +11,7 @@ Data is synthetic. The VOC below is simulated. It draws on four sources: resale 
 | Sustainability program | "We should not shred anything resellable." | Zero avoidable waste | Waste units | Resellable units sent to recycle/destroy per 10k | -50% vs baseline (44.1) |
 | Returns Operations Manager | "Graders are not sure how to call open-box electronics; every site does it differently." | Clear, standard grading criteria | Disposition defect rate | Defects / audited units, DPMO | <= 3.5% |
 | Site shift leads | "January backlog means units sit on the floor for a day before grading." | Timely disposition | Dock-to-disposition hours | Mean, p95, % > 48 h SLA | Mean <= 12 h, < 1% over SLA |
-| New associates | "Training was mostly shadowing; I learned the open-box rules by getting audited." | Usable job aids | New-hire defect rate | Defect rate for tenure < 30 days | Halve vs baseline (13.2%) |
+| New associates | "Training was mostly shadowing; I learned the open-box rules by getting audited." | Usable job aids | New-hire defect rate | Defect rate for tenure < 30 days | <= 6.0% (target, not a pilot result; baseline 13.2%) |
 
 ## CTQ tree
 

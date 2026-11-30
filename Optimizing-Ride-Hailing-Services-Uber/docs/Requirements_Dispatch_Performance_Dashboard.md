@@ -4,13 +4,13 @@ Status: Draft v1.0, for review | Data: simulated (1,000 windows), see README
 
 ## 1. Background
 
-Operations is considering a move from greedy first-dispatch to batched dispatch with a maximum dispatch radius (MDR). The simulation in this repository shows a 23.7% cut in average rider ETA, and a 3.98 pp gain in match rate when a radius is enforced. To run a pilot, operations needs a single view that compares protocols on the same KPI definitions and shows regressions early.
+Operations is considering a move from greedy first-dispatch to batched dispatch with a maximum dispatch radius (MDR). The simulation in this repository shows a 23.7% cut in average rider ETA, and a 3.98 pp gain in match rate when a radius is enforced (average over windows with a random radius of 1.5, 2, 3 or 4 miles; +4.83 pp in the 3-mile windows alone). To run a pilot, operations needs a single view that compares protocols on the same KPI definitions and shows regressions early.
 
 The dashboard has not been built. This repository holds a CSV extract and build spec for a Tableau or QuickSight dashboard, plus a matplotlib design preview (screenshots/dashboard.png).
 
 ## 2. Problem statement
 
-Without a shared dashboard, dispatch KPIs end up in ad hoc queries with different definitions (average ETA per window in one place, per rider in another). Without a gap classification, a pilot can also be stopped on a false alarm. In the simulation 506 windows look worse on some KPI, but 0 are true ETA regressions.
+Without a shared dashboard, dispatch KPIs end up in ad hoc queries with different definitions (average ETA per window in one place, per rider in another). Without a gap classification, a pilot can also be stopped on a false alarm. In the simulation 506 windows look worse on some KPI, and 0 are true ETA regressions, which the assignment guarantees (batched min-ETA minimises total ETA among maximum matchings), so the gap list is mainly a check on real data.
 
 ## 3. Goals and non-goals
 

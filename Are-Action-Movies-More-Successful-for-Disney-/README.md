@@ -1,6 +1,6 @@
 # Are Action Movies More Successful for Disney?
 
-I first looked at this in 2023. Action films seem to dominate Disney's box office, so should the studio favour them when deciding what to green-light? This is the reworked version (v2), with cleaner data and proper controls.
+Action films seem to dominate Disney's box office, so should the studio favour them when deciding what to green-light?
 
 Short answer: no. Action films do gross more on average, but they also get much bigger budgets. Once budget is controlled, the Action effect is not statistically significant (p = 0.98).
 

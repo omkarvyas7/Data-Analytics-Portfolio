@@ -288,9 +288,8 @@ def readme(f) -> str:
         "| Cleaning steps and row counts | `src/common.py`, `data/processed/cleaning_log.csv` |",
         "| Excel workbook with genre KPIs, a title lookup and a what-if sheet, all live formulas | `excel/Disney_Genre_Performance.xlsx` |",
         "| Dashboard extract and layout spec | `dashboard/tableau_extract.csv`, `dashboard/dashboard_spec.md` |",
-        "| Statistics (t-tests, regressions) | `notebooks/Disney_analysis_v2.ipynb` (executed), `src/analysis.py` |",
+        "| Statistics (t-tests, regressions) | `notebooks/Disney_analysis.ipynb` (executed), `src/analysis.py` |",
         "| Memo | `docs/Executive_Summary.md` / `.docx` / `.pdf` |",
-        "| My first 2022-23 notebook and the old merge file. Not reproducible, see its README | `archive/2023_original/` |",
         "| Charts | `screenshots/` |",
         "",
         "## How to run",
@@ -317,7 +316,7 @@ def readme(f) -> str:
         "| `movies.csv` | 7,668 films, 1980-2020, with budget, worldwide gross, IMDb score, lead star and company | The [Kaggle Movie Industry dataset](https://www.kaggle.com/datasets/danielgrijalvas/movies), scraped from IMDb |",
         "| `Actors_Raw.txt` | 500 actors with a numeric popularity `rating` | Source and date not recorded. It looks like a scrape of a movie site's popular-actors list |",
         "",
-        "I downloaded these files for the original 2022-23 project and did not keep the licence terms. Check each source page before "
+        "I did not keep the licence terms when I downloaded these files. Check each source page before "
         "reusing the data. The MIT licence in this repo covers my code only, not the data.",
         "",
         "## Limitations",

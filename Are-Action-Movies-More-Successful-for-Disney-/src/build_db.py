@@ -6,7 +6,7 @@ Tables
   actors         500 actors with a popularity rating (data/raw/Actors_Raw.txt)
   merged_films   Disney x IMDb x actor merge built from the three raw files (src/build_merge.py)
   title_matches_rejected  title matches thrown out because the years were more than 1 apart
-  films          cleaned analysis table (src/common.py::clean_final_df)
+  films          cleaned analysis table (src/common.py::load_clean_films)
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import sqlite3
 
 import pandas as pd
 
-from common import DB_PATH, PROCESSED, RAW, clean_final_df, load_actors
+from common import DB_PATH, PROCESSED, RAW, load_clean_films, load_actors
 
 
 def main() -> None:
@@ -28,7 +28,7 @@ def main() -> None:
         "actors": load_actors()[["name", "rating", "alternative_name", "objectID"]],
         "merged_films": merged,
         "title_matches_rejected": pd.read_csv(PROCESSED / "dropped_title_mismatches.csv"),
-        "films": clean_final_df(),
+        "films": load_clean_films(),
     }
     with sqlite3.connect(DB_PATH) as con:
         for name, df in tables.items():

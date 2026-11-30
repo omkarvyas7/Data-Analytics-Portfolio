@@ -1,4 +1,4 @@
-"""Build and execute notebooks/Disney_analysis_v2.ipynb, saving outputs in the file."""
+"""Build and execute notebooks/Disney_analysis.ipynb, saving outputs in the file."""
 from __future__ import annotations
 
 import asyncio
@@ -15,11 +15,11 @@ from common import RESULTS_JSON, ROOT
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
-NB_PATH = ROOT / "notebooks" / "Disney_analysis_v2.ipynb"
+NB_PATH = ROOT / "notebooks" / "Disney_analysis.ipynb"
 
 CELLS = [
     ("md", """# Are Action movies more successful for Disney?
-A rebuilt analysis (v2) of my earlier 2022-23 project, written up for the green-light committee. The old notebook is in `archive/2023_original/`; its numbers do not reproduce here.
+Written up for the green-light committee.
 
 **Question.** When choosing which films to green-light, should Disney favour Action projects because they earn more at the box office?
 
@@ -65,8 +65,8 @@ df['is_marvel'] = df.company.isin(['Marvel Studios', 'Marvel Entertainment']).as
 df = df.rename(columns={'score': 'imdb_score', 'star_rating': 'star_power'})
 
 # Cross-check against the shared cleaning code used by SQL, Excel and the dashboard
-from common import clean_final_df
-shared = clean_final_df()
+from common import load_clean_films
+shared = load_clean_films()
 assert len(shared) == len(df) and set(shared.title) == set(df.name)
 print(f'Matches src/common.py cleaning: {len(shared)} films, {df.release_year.min()} to {df.release_year.max()}')"""),
     ("md", "## 2. Exploratory analysis"),
@@ -187,6 +187,7 @@ def fill(text: str, tok: dict) -> str:
 
 def main() -> None:
     tok = tokens()
+    NB_PATH.parent.mkdir(exist_ok=True)
     nb = new_notebook()
     nb.cells = [new_markdown_cell(fill(s, tok)) if t == "md" else new_code_cell(s) for t, s in CELLS]
     nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}

@@ -32,7 +32,7 @@ def load_actors() -> pd.DataFrame:
     return pd.DataFrame(json.loads("[" + text + "]"))
 
 
-def clean_final_df(return_log: bool = False):
+def load_clean_films(return_log: bool = False):
     """Clean the merged table written by src/build_merge.py. Row counts go in the log.
 
     Steps:

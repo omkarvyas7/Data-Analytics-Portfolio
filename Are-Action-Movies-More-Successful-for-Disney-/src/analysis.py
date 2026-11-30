@@ -16,7 +16,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from scipy import stats
 
-from common import PROCESSED, RAW, RESULTS_JSON, clean_final_df
+from common import PROCESSED, RAW, RESULTS_JSON, load_clean_films
 
 MAIN = "log_gross ~ is_action + log_budget + star_power + imdb_score"
 
@@ -34,7 +34,7 @@ def coef_rows(name: str, m) -> list[dict]:
 
 def main() -> dict:
     PROCESSED.mkdir(parents=True, exist_ok=True)
-    df, log, dropped = clean_final_df(return_log=True)
+    df, log, dropped = load_clean_films(return_log=True)
     df.to_csv(PROCESSED / "disney_clean.csv", index=False)
     log.to_csv(PROCESSED / "cleaning_log.csv", index=False)
     mlog = pd.read_csv(PROCESSED / "merge_log.csv").set_index("step")["rows"]

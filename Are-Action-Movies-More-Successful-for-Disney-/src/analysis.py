@@ -1,7 +1,7 @@
 """Welch t-tests and OLS models (HC3 standard errors) on the cleaned film table.
 
 Writes:
-  data/processed/disney_clean.csv      cleaned film-level table (148 rows)
+  data/processed/disney_clean.csv      cleaned film-level table
   data/processed/cleaning_log.csv      row counts per cleaning step
   data/processed/genre_summary.csv     genre-level KPIs
   data/processed/model_coefficients.csv
@@ -37,7 +37,7 @@ def main() -> dict:
     df, log, dropped = clean_final_df(return_log=True)
     df.to_csv(PROCESSED / "disney_clean.csv", index=False)
     log.to_csv(PROCESSED / "cleaning_log.csv", index=False)
-    dropped.to_csv(PROCESSED / "dropped_title_mismatches.csv", index=False)
+    mlog = pd.read_csv(PROCESSED / "merge_log.csv").set_index("step")["rows"]
     raw_disney = pd.read_csv(RAW / "disney_movies_total_gross.csv")
 
     # Genre summary (Disney's own genre label)
@@ -58,12 +58,28 @@ def main() -> dict:
     mw = stats.mannwhitneyu(act.inflation_adjusted_gross, non.inflation_adjusted_gross, alternative="two-sided")
     welch_roi = stats.ttest_ind(act.roi_multiple, non.roi_multiple, equal_var=False)
 
+    # Larger sample that leaves star power out (rule 3 of the merge dropped, so every film with a budget stays)
+    wide = pd.read_csv(PROCESSED / "merged_films_wide.csv")
+    wide["inflation_factor"] = wide["inflation_adjusted_gross"] / wide["total_gross"]
+    wide["log_gross"] = np.log(wide["inflation_adjusted_gross"])
+    wide["log_budget"] = np.log(wide["budget"] * wide["inflation_factor"])
+    wide["is_action"] = (wide["genre_x"] == "Action").astype(int)
+    wide = wide.rename(columns={"score": "imdb_score"})
+    wide_act, wide_non = wide[wide.is_action == 1], wide[wide.is_action == 0]
+    wide_welch = stats.ttest_ind(wide_act.inflation_adjusted_gross, wide_non.inflation_adjusted_gross, equal_var=False)
+
+    # Top budget third (same split as sql/08: NTILE(3) on adjusted budget)
+    n_all = len(df)
+    top = df.sort_values("inflation_budget").tail(n_all // 3)
+    top_act, top_non = top[top.is_action == 1], top[top.is_action == 0]
+
     models = {
         "M1 Action only": fit("log_gross ~ is_action", df),
         "M2 Main (controls)": fit(MAIN, df),
         "M3 Main excl. Marvel": fit(MAIN, df[df.is_marvel == 0]),
         "M4 Main, IMDb Action label": fit(MAIN.replace("is_action", "is_action_imdb"), df),
         "M5 Main + interactions": fit(MAIN + " + is_action:star_power + is_action:imdb_score", df),
+        "M6 Wider sample, no star power": fit("log_gross ~ is_action + log_budget + imdb_score", wide),
     }
     coefs = pd.DataFrame([r for k, m in models.items() for r in coef_rows(k, m)])
     coefs.to_csv(PROCESSED / "model_coefficients.csv", index=False)
@@ -76,10 +92,12 @@ def main() -> dict:
 
     res = {
         "raw_disney_titles": int(len(raw_disney)),
-        "raw_merged_rows": int(log.rows.iloc[0]),
+        "title_matches": int(mlog.iloc[1]),
+        "rows_year_rejected": int(mlog.iloc[1] - mlog.iloc[2]),
+        "rows_with_budget": int(mlog.iloc[3]),
+        "rows_in_star_list": int(mlog.iloc[4]),
         "clean_rows": int(len(df)),
-        "rows_dropped_mismatch": int(log.rows.iloc[0] - log.rows.iloc[1]),
-        "null_cells_raw": int(log.null_cells.iloc[0]),
+        "null_cells_merged": int(log.null_cells.iloc[0]),
         "year_min": int(df.release_year.min()), "year_max": int(df.release_year.max()),
         "n_action": int(len(act)), "n_non_action": int(len(non)),
         "n_marvel": int(df.is_marvel.sum()),
@@ -108,6 +126,25 @@ def main() -> dict:
         "m2_budget_elasticity": float(m2.params["log_budget"]),
         "m2_score_pct_per_point": pct(m2.params["imdb_score"]),
         "m2_star_pct_per_100": pct(100 * m2.params["star_power"]),
+        "n_action_imdb": int(df.is_action_imdb.sum()),
+        "top_band_n": int(len(top)), "top_band_n_action": int(len(top_act)),
+        "top_band_n_action_marvel": int(top_act.is_marvel.sum()),
+        "top_band_mean_gross_action": float(top_act.inflation_adjusted_gross.mean()),
+        "top_band_mean_gross_non_action": float(top_non.inflation_adjusted_gross.mean()),
+        "top_band_mean_gross_action_ex_marvel": float(top_act[top_act.is_marvel == 0].inflation_adjusted_gross.mean()),
+        "m2_budget_elasticity_ci": [float(m2.conf_int().loc["log_budget", 0]), float(m2.conf_int().loc["log_budget", 1])],
+        "m2_budget_elasticity_p_vs_1": float(m2.t_test("log_budget = 1").pvalue),
+        "pooled_roi_action": float(act.inflation_adjusted_gross.sum() / act.inflation_budget.sum()),
+        "pooled_roi_non_action": float(non.inflation_adjusted_gross.sum() / non.inflation_budget.sum()),
+        "roi_mannwhitney_p": float(stats.mannwhitneyu(act.roi_multiple, non.roi_multiple, alternative="two-sided").pvalue),
+        "wide_n": int(len(wide)), "wide_n_action": int(len(wide_act)),
+        "wide_welch_p": float(wide_welch.pvalue),
+        "wide_mean_gross_action": float(wide_act.inflation_adjusted_gross.mean()),
+        "wide_mean_gross_non_action": float(wide_non.inflation_adjusted_gross.mean()),
+        "m6_action_pct": pct(models["M6 Wider sample, no star power"].params["is_action"]),
+        "m6_action_ci_pct": [pct(models["M6 Wider sample, no star power"].conf_int().loc["is_action", 0]),
+                             pct(models["M6 Wider sample, no star power"].conf_int().loc["is_action", 1])],
+        "m6_action_p": float(models["M6 Wider sample, no star power"].pvalues["is_action"]),
         "m3_action_pct": pct(models["M3 Main excl. Marvel"].params["is_action"]),
         "m3_action_p": float(models["M3 Main excl. Marvel"].pvalues["is_action"]),
         "m3_n": int(models["M3 Main excl. Marvel"].nobs),

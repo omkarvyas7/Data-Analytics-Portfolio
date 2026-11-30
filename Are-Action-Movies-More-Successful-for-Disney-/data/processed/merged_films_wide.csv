@@ -1,0 +1,354 @@
+name,release_date,genre_x,mpaa_rating,total_gross,inflation_adjusted_gross,genre_y,year,score,votes,director,star,budget,company,runtime,star_rating
+The Fox and the Hound,10/07/1981,Comedy,,43899231,133118889,Animation,1981,7.3,87000.0,Directors,Mickey Rooney,12000000.0,Walt Disney Animation Studios,83.0,
+Night Crossing,05/02/1982,Drama,,4500000,12903059,Drama,1982,6.5,1300.0,Delbert Mann,John Hurt,10000000.0,Walt Disney Productions,107.0,721.0
+Tron,09/07/1982,Action,,26918576,77184895,Action,1982,6.8,115000.0,Steven Lisberger,Jeff Bridges,17000000.0,Walt Disney Productions,96.0,
+Running Brave,04/11/1983,Drama,,1204595,3223725,Biography,1983,6.7,659.0,Donald Shebib,Robby Benson,8000000.0,Englander Productions,106.0,
+Something Wicked This Way Comes,29/04/1983,Horror,,5656087,15136765,Fantasy,1983,6.8,8600.0,Jack Clayton,Jason Robards,19000000.0,Walt Disney Productions,95.0,
+Trenchcoat,11/03/1983,Comedy,,4304286,11519089,Comedy,1983,5.3,456.0,Michael Tuchner,Margot Kidder,5000000.0,Walt Disney Productions,91.0,
+Splash,09/03/1984,Comedy,PG,62599495,157057661,Comedy,1984,6.3,71000.0,Ron Howard,Tom Hanks,8000000.0,Touchstone Pictures,111.0,1392.0
+The Black Cauldron,24/07/1985,Adventure,,21288692,50553142,Animation,1985,6.4,33000.0,Ted Berman,Grant Bardsley,44000000.0,Walt Disney Pictures,80.0,
+Down and Out in Beverly Hills,31/01/1986,Comedy,R,62134225,141183693,Comedy,1986,6.2,16000.0,Paul Mazursky,Nick Nolte,14000000.0,Touchstone Pictures,103.0,720.0
+Flight of the Navigator,30/07/1986,Adventure,,18564613,42183197,Adventure,1986,6.9,45000.0,Randal Kleiser,Joey Cramer,9000000.0,Walt Disney Pictures,90.0,
+Ruthless People,27/06/1986,Comedy,R,71624879,162748712,Comedy,1986,6.9,27000.0,Jim Abrahams,Bette Midler,13000000.0,Touchstone Pictures,93.0,
+The Color of Money,17/10/1986,Drama,R,52293000,117957323,Drama,1986,7.0,77000.0,Martin Scorsese,Paul Newman,13800000.0,Touchstone Pictures,119.0,
+The Great Mouse Detective,02/07/1986,Adventure,,23605534,53637367,Animation,1986,7.2,46000.0,Directors,Vincent Price,14000000.0,Walt Disney Pictures,74.0,
+Tough Guys,03/10/1986,Comedy,,21458229,48758184,Comedy,1986,6.2,6800.0,Jeff Kanew,Burt Lancaster,10000000.0,Touchstone Pictures,104.0,
+Adventures in Babysitting,03/07/1987,Comedy,,33790923,72853569,Adventure,1987,6.9,40000.0,Chris Columbus,Elisabeth Shue,7000000.0,Touchstone Pictures,102.0,458.0
+Ernest Goes to Camp,22/05/1987,Comedy,,23509382,50686462,Comedy,1987,5.5,11000.0,John R. Cherry III,Jim Varney,3500000.0,Emshell Producers,92.0,
+Tin Men,06/03/1987,Comedy,,25411386,54787202,Comedy,1987,6.6,8000.0,Barry Levinson,Richard Dreyfuss,11000000.0,Touchstone Pictures,112.0,
+Beaches,21/12/1988,Drama,PG-13,57041866,120381757,Comedy,1988,6.9,24000.0,Garry Marshall,Bette Midler,20000000.0,All Girl Productions,123.0,
+Cocktail,29/07/1988,Drama,R,78222753,160442289,Comedy,1988,5.9,81000.0,Roger Donaldson,Tom Cruise,20000000.0,Touchstone Pictures,104.0,2237.0
+Ernest Saves Christmas,11/11/1988,Comedy,PG,28202109,57845202,Comedy,1988,5.6,10000.0,John R. Cherry III,Jim Varney,6000000.0,Touchstone Pictures,95.0,
+Heartbreak Hotel,30/09/1988,Comedy,,5509417,11300331,Comedy,1988,5.7,1200.0,Chris Columbus,David Keith,13000000.0,Silver Screen Partners III,97.0,
+Oliver & Company,18/11/1988,Adventure,G,49576671,102254492,Animation,1988,6.7,45000.0,George Scribner,Joey Lawrence,31000000.0,Walt Disney Animation Studios,74.0,
+Shoot to Kill,12/02/1988,Action,,29300000,60097074,Action,1988,6.8,12000.0,Roger Spottiswoode,Sidney Poitier,15000000.0,Touchstone Pictures,110.0,
+The Good Mother,04/11/1988,Drama,,4764606,9772655,Drama,1988,5.7,1500.0,Leonard Nimoy,Diane Keaton,14000000.0,Touchstone Pictures,103.0,
+Blaze,13/12/1989,Drama,R,19049727,39884640,Biography,1989,6.0,3600.0,Ron Shelton,Paul Newman,22000000.0,Touchstone Pictures,120.0,
+Cheetah,18/08/1989,Adventure,,7882250,16653473,Adventure,1989,6.0,943.0,Jeff Blyth,Keith Coogan,5000000.0,Silver Screen Partners III,83.0,
+Dead Poets Society,02/06/1989,Drama,PG,95860116,202531517,Comedy,1989,8.1,442000.0,Peter Weir,Robin Williams,16400000.0,Touchstone Pictures,128.0,1139.0
+Gross Anatomy,20/10/1989,Drama,PG-13,11346186,23972012,Drama,1989,6.1,3600.0,Thom Eberhardt,Matthew Modine,8500000.0,Hill/Rosenman,109.0,
+"Honey, I Shrunk the Kids",23/06/1989,Adventure,PG,130724172,276191669,Adventure,1989,6.4,146000.0,Joe Johnston,Rick Moranis,18000000.0,Walt Disney Pictures,93.0,
+New York Stories,01/03/1989,Drama,PG,10763469,22740861,Comedy,1989,6.4,17000.0,Woody Allen,Woody Allen,15000000.0,Touchstone Pictures,124.0,
+The Little Mermaid,15/11/1989,Adventure,G,111543479,223726012,Animation,1989,7.6,244000.0,Ron Clements,Jodi Benson,40000000.0,Walt Disney Pictures,83.0,
+Three Fugitives,27/01/1989,Comedy,PG-13,40590000,85757817,Action,1989,6.2,11000.0,Francis Veber,Nick Nolte,15000000.0,Touchstone Pictures,96.0,720.0
+Turner & Hooch,28/07/1989,Comedy,PG,71079915,150176361,Comedy,1989,6.2,66000.0,Roger Spottiswoode,Tom Hanks,13000000.0,Touchstone Pictures,97.0,1392.0
+Arachnophobia,18/07/1990,Thriller/Suspense,PG-13,53208180,106290270,Comedy,1990,6.4,65000.0,Frank Marshall,Jeff Daniels,22000000.0,Hollywood Pictures,109.0,
+Dick Tracy,15/06/1990,Action,PG,103738726,207231621,Action,1990,6.1,59000.0,Warren Beatty,Warren Beatty,47000000.0,Touchstone Pictures,105.0,
+Ernest Goes to Jail,06/04/1990,Comedy,PG,25029569,49999822,Comedy,1990,5.4,9000.0,John R. Cherry III,Jim Varney,9000000.0,Silver Screen Partners IV,81.0,
+Fire Birds,24/05/1990,Action,PG-13,14760451,29485923,Action,1990,4.8,6000.0,David Green,Nicolas Cage,22000000.0,Nova International Films,85.0,789.0
+Green Card,25/12/1990,Romantic Comedy,PG-13,29804169,59679131,Comedy,1990,6.2,23000.0,Peter Weir,Gérard Depardieu,12500000.0,Touchstone Pictures,107.0,
+Mr. Destiny,12/10/1990,Comedy,PG-13,15379253,30722056,Comedy,1990,6.4,12000.0,James Orr,Jim Belushi,20000000.0,Laurence Mark Productions,110.0,
+Pretty Woman,23/03/1990,Romantic Comedy,R,178406268,356389765,Comedy,1990,7.0,299000.0,Garry Marshall,Richard Gere,14000000.0,Touchstone Pictures,119.0,873.0
+Spaced Invaders,27/04/1990,Comedy,PG,15000000,29964452,Adventure,1990,5.3,3300.0,Patrick Read Johnson,Douglas Barr,3000000.0,Silver Screen Partners IV,100.0,
+The Rescuers Down Under,16/11/1990,Adventure,G,27931461,55796728,Animation,1990,6.9,40000.0,Hendel Butoy,Bob Newhart,30000000.0,Silver Screen Partners IV,77.0,
+Where the Heart Is,23/02/1990,Comedy,,1106475,2210321,Comedy,1990,6.0,1500.0,John Boorman,Dabney Coleman,15000000.0,Touchstone Pictures,107.0,715.0
+Beauty and the Beast,13/11/1991,Musical,G,218951625,363017667,Animation,1991,8.0,424000.0,Gary Trousdale,Paige O'Hara,25000000.0,Walt Disney Pictures,84.0,
+Billy Bathgate,01/11/1991,Drama,R,15565363,31167691,Crime,1991,5.9,11000.0,Robert Benton,Dustin Hoffman,48000000.0,Touchstone Pictures,106.0,
+One Good Cop,03/05/1991,Action,R,11276846,22580472,Action,1991,5.9,3900.0,Heywood Gould,Michael Keaton,4000000.0,Hollywood Pictures,114.0,
+Oscar,26/04/1991,Comedy,PG,23562716,47181395,Comedy,1991,6.5,30000.0,John Landis,Sylvester Stallone,35000000.0,Joseph S. Vecchio Entertainment,109.0,892.0
+The Marrying Man,05/04/1991,Romantic Comedy,R,12454768,24939118,Comedy,1991,5.8,5300.0,Jerry Rees,Kim Basinger,26000000.0,Hollywood Pictures,115.0,610.0
+The Rocketeer,21/06/1991,Action,PG,46573027,93256673,Action,1991,6.5,55000.0,Joe Johnston,Billy Campbell,35000000.0,Walt Disney Pictures,108.0,
+What About Bob?,17/05/1991,Comedy,PG,63710000,127571325,Comedy,1991,7.0,65000.0,Frank Oz,Bill Murray,35000000.0,Touchstone Pictures,99.0,640.0
+White Fang,18/01/1991,Adventure,PG,34729091,69540672,Adventure,1991,6.7,20000.0,Randal Kleiser,Ethan Hawke,14000000.0,Walt Disney Pictures,107.0,575.0
+1492: Conquest of Paradise,09/10/1992,Adventure,PG-13,7099531,14421454,Adventure,1992,6.5,29000.0,Ridley Scott,Gérard Depardieu,47000000.0,Gaumont,154.0,
+3 Ninjas,07/08/1992,Action,PG,29028000,58965304,Action,1992,5.3,21000.0,Jon Turteltaub,Victor Wong,6500000.0,Touchstone Pictures,84.0,
+A Stranger Among Us,17/07/1992,Drama,PG-13,12282994,24950752,Crime,1992,5.6,3600.0,Sidney Lumet,Melanie Griffith,18000000.0,Hollywood Pictures,110.0,
+Aladdin,11/11/1992,Comedy,G,217350219,441969178,Animation,1992,8.0,382000.0,Ron Clements,Scott Weinger,28000000.0,Walt Disney Pictures,90.0,
+Captain Ron,18/09/1992,Comedy,PG-13,22518097,45741576,Adventure,1992,5.8,21000.0,Thom Eberhardt,Kurt Russell,24000000.0,Touchstone Pictures,100.0,
+Consenting Adults,16/10/1992,Drama,R,21591728,43859823,Crime,1992,5.7,7000.0,Alan J. Pakula,Kevin Kline,18000000.0,Hollywood Pictures,99.0,
+Encino Man,22/05/1992,Comedy,PG,40057130,81369058,Comedy,1992,5.8,38000.0,Les Mayfield,Sean Astin,7000000.0,Encino Man Productions,88.0,
+Innocent Blood,25/09/1992,Horror,R,4877567,9907922,Action,1992,6.2,9500.0,John Landis,Anne Parillaud,20000000.0,Warner Bros.,112.0,
+Medicine Man,07/02/1992,Drama,PG-13,44948240,91304495,Adventure,1992,6.0,22000.0,John McTiernan,Sean Connery,40000000.0,Hollywood Pictures,106.0,746.0
+Newsies,08/04/1992,,PG,2706352,5497481,Drama,1992,6.9,19000.0,Kenny Ortega,Christian Bale,15000000.0,Touchwood Pacific Partners 1,121.0,1006.0
+Noises Off...,20/03/1992,Comedy,PG-13,2280148,4631720,Comedy,1992,7.5,11000.0,Peter Bogdanovich,Michael Caine,12000000.0,Touchstone Pictures,101.0,809.0
+Sister Act,29/05/1992,Comedy,PG,139605150,283583472,Comedy,1992,6.4,91000.0,Emile Ardolino,Whoopi Goldberg,31000000.0,Touchstone Pictures,100.0,457.0
+The Distinguished Gentleman,04/12/1992,Comedy,R,46434570,94349900,Comedy,1992,5.9,15000.0,Jonathan Lynn,Eddie Murphy,50000000.0,Hollywood Pictures,112.0,592.0
+The Hand That Rocks the Cradle,10/01/1992,Thriller/Suspense,R,88036683,178831137,Drama,1992,6.6,40000.0,Curtis Hanson,Annabella Sciorra,11700000.0,Hollywood Pictures,110.0,
+The Mighty Ducks,02/10/1992,Comedy,PG,50752337,103120810,Comedy,1992,6.6,62000.0,Stephen Herek,Emilio Estevez,10000000.0,Avnet/Kerner Productions,104.0,
+The Muppet Christmas Carol,11/12/1992,Comedy,G,27281507,55417615,Comedy,1992,7.7,51000.0,Brian Henson,Michael Caine,12000000.0,Walt Disney Pictures,85.0,809.0
+Alive,15/01/1993,Adventure,R,36299670,73914543,Biography,1993,7.1,53000.0,Frank Marshall,Ethan Hawke,32000000.0,Film Andes S.A.,120.0,575.0
+Aspen Extreme,22/01/1993,Romantic Comedy,PG-13,7843388,15970955,Drama,1993,6.0,2800.0,Patrick Hasburgh,Paul Gross,14000000.0,Hollywood Pictures,113.0,
+Cool Runnings,01/10/1993,Comedy,PG,68856263,140392731,Adventure,1993,7.0,96000.0,Jon Turteltaub,John Candy,14000000.0,Walt Disney Pictures,98.0,
+Guilty as Sin,04/06/1993,Thriller/Suspense,R,22622537,46064723,Crime,1993,5.6,4900.0,Sidney Lumet,Rebecca De Mornay,12000000.0,Hollywood Pictures,107.0,
+Hocus Pocus,16/07/1993,Comedy,PG,39360491,80147079,Comedy,1993,6.9,106000.0,Kenny Ortega,Bette Midler,28000000.0,Walt Disney Pictures,96.0,
+Indian Summer,23/04/1993,Comedy,R,14717851,29968953,Comedy,1993,6.6,5300.0,Mike Binder,Alan Arkin,9000000.0,Outlaw Productions (I),97.0,
+Money for Nothing,10/09/1993,Comedy,R,1044824,2127496,Comedy,1993,5.7,3700.0,Ramón Menéndez,John Cusack,11000000.0,Permut Presentations,100.0,
+My Boyfriend's Back,06/08/1993,,PG-13,3218882,6554384,Comedy,1993,5.4,4300.0,Bob Balaban,Andrew Lowery,12000000.0,Touchstone Pictures,85.0,
+Red Rock West,28/01/1994,,R,2502551,5170709,Crime,1993,7.0,21000.0,John Dahl,Nicolas Cage,8000000.0,Propaganda Films,98.0,789.0
+Super Mario Bros.,28/05/1993,Action,PG,20844907,42445058,Adventure,1993,4.1,50000.0,Annabel Jankel,Bob Hoskins,48000000.0,Allied Filmmakers,104.0,
+The Adventures of Huck Finn,02/04/1993,Adventure,PG,24103594,49080505,Adventure,1993,6.2,8000.0,Stephen Sommers,Elijah Wood,6500000.0,Steve White Productions,108.0,530.0
+The Joy Luck Club,08/09/1993,Drama,R,32790064,66768171,Drama,1993,7.7,16000.0,Wayne Wang,Tamlyn Tomita,11000000.0,Hollywood Pictures,139.0,
+The Nightmare Before Christmas,13/10/1993,Musical,PG,50408318,100026637,Animation,1993,8.0,306000.0,Henry Selick,Danny Elfman,18000000.0,Touchstone Pictures,76.0,
+The Program,24/09/1993,Action,R,23042200,46919256,Action,1993,6.5,9700.0,David S. Ward,James Caan,15000000.0,Touchstone Pictures,112.0,
+The Three Musketeers,12/11/1993,Adventure,PG,53661805,109310377,Action,1993,6.4,52000.0,Stephen Herek,Charlie Sheen,30000000.0,Walt Disney Pictures,105.0,
+Tombstone,25/12/1993,Western,R,56505065,115781734,Action,1993,7.8,132000.0,George P. Cosmatos,Kurt Russell,25000000.0,Hollywood Pictures,130.0,
+3 Ninjas Kick Back,06/05/1994,Action,PG,11744960,24267154,Action,1994,4.6,8600.0,Charles T. Kanganis,Victor Wong,20000000.0,Ben-Ami/Leeds Productions,93.0,
+A Low Down Dirty Shame,23/11/1994,Action,R,29317886,60321919,Action,1994,6.0,6700.0,Keenen Ivory Wayans,Keenen Ivory Wayans,10000000.0,Caravan Pictures,108.0,
+Angels in the Outfield,15/07/1994,Comedy,PG,50236831,103798152,Comedy,1994,6.2,30000.0,William Dear,Danny Glover,24000000.0,Caravan Pictures,102.0,648.0
+Cabin Boy,07/01/1994,Comedy,PG-13,3469493,7168577,Adventure,1994,5.3,8200.0,Adam Resnick,Chris Elliott,9000000.0,Touchstone Pictures,80.0,
+Color of Night,19/08/1994,Thriller/Suspense,R,19750470,40804816,Mystery,1994,5.2,23000.0,Richard Rush,Bruce Willis,40000000.0,Cinergi Pictures Entertainment,121.0,747.0
+Ed Wood,30/09/1994,Comedy,R,5828466,12042634,Biography,1994,7.8,168000.0,Tim Burton,Johnny Depp,18000000.0,Touchstone Pictures,127.0,1250.0
+I Love Trouble,29/06/1994,Romantic Comedy,PG,30806194,63651027,Action,1994,5.3,12000.0,Charles Shyer,Nick Nolte,45000000.0,Annhall,123.0,720.0
+Quiz Show,14/09/1994,Drama,PG-13,24787282,50840394,Biography,1994,7.5,66000.0,Robert Redford,Ralph Fiennes,31000000.0,Baltimore Pictures,133.0,601.0
+Renaissance Man,03/06/1994,Comedy,PG-13,24172899,49945474,Comedy,1994,6.2,17000.0,Penny Marshall,Danny DeVito,40000000.0,Cinergi Pictures Entertainment,128.0,
+Squanto: A Warrior's Tale,28/10/1994,Drama,PG,3319344,6858345,Adventure,1994,6.0,1100.0,Xavier Koller,Adam Beach,19200000.0,Walt Disney Pictures,102.0,
+Terminal Velocity,23/09/1994,Action,PG-13,16478900,34048315,Action,1994,5.5,13000.0,Deran Sarafian,Charlie Sheen,50000000.0,Hollywood Pictures,102.0,
+The Air Up There,07/01/1994,Comedy,PG,20782439,42940186,Comedy,1994,5.5,8500.0,Paul Michael Glaser,Kevin Bacon,17080000.0,Hollywood Pictures,107.0,
+The Jungle Book,25/12/1994,Adventure,PG,44342956,88930321,Adventure,1994,6.0,17000.0,Stephen Sommers,Jason Scott Lee,27000000.0,Vegahom Europe,111.0,
+The Lion King,15/06/1994,Adventure,G,422780140,761640898,Animation,1994,8.5,970000.0,Roger Allers,Matthew Broderick,45000000.0,Walt Disney Pictures,88.0,
+The Ref,09/03/1994,Comedy,R,11325885,23401275,Comedy,1994,6.9,24000.0,Ted Demme,Denis Leary,11000000.0,Touchstone Pictures,96.0,
+The Santa Clause,11/11/1994,Comedy,PG,144833357,298369717,Comedy,1994,6.5,102000.0,John Pasquin,Tim Allen,22000000.0,Walt Disney Pictures,97.0,
+A Goofy Movie,07/04/1995,Comedy,G,35336439,68479579,Animation,1995,6.9,48000.0,Kevin Lima,Bill Farmer,18000000.0,Walt Disney Pictures,78.0,
+A Kid in King Arthur's Court,11/08/1995,Adventure,PG,13406717,25981285,Adventure,1995,4.7,5800.0,Michael Gottlieb,Thomas Ian Nicholas,15000000.0,Tapestry Films,89.0,
+Bad Company,20/01/1995,Thriller/Suspense,R,3523909,6829092,Crime,1995,5.4,2800.0,Damian Harris,Ellen Barkin,15000000.0,Touchstone Pictures,108.0,
+Crimson Tide,12/05/1995,Action,R,91387195,177102077,Action,1995,7.3,105000.0,Tony Scott,Gene Hackman,53000000.0,Hollywood Pictures,116.0,
+Dangerous Minds,11/08/1995,Drama,R,84919401,164552293,Biography,1995,6.5,50000.0,John N. Smith,Michelle Pfeiffer,23000000.0,Hollywood Pictures,99.0,
+Dead Presidents,04/10/1995,Drama,R,24120194,46741467,Action,1995,6.9,21000.0,Albert Hughes,Larenz Tate,10000000.0,Caravan Pictures,119.0,
+Father of the Bride Part II,08/12/1995,Comedy,PG,76578911,147658438,Comedy,1995,6.1,36000.0,Charles Shyer,Steve Martin,30000000.0,Sandollar Productions,106.0,461.0
+Houseguest,06/01/1995,Comedy,PG,26325256,51016522,Comedy,1995,6.0,6600.0,Randall Miller,Sinbad,10500000.0,Hollywood Pictures,113.0,
+Jefferson in Paris,31/03/1995,Drama,PG-13,2461628,4770461,Biography,1995,5.7,2800.0,James Ivory,Nick Nolte,14000000.0,Touchstone Pictures,139.0,720.0
+Judge Dredd,30/06/1995,Action,R,34687912,67222776,Action,1995,5.6,112000.0,Danny Cannon,Sylvester Stallone,90000000.0,Hollywood Pictures,96.0,892.0
+Mr. Holland's Opus,29/12/1995,Drama,PG,82582604,157508868,Drama,1995,7.3,36000.0,Stephen Herek,Richard Dreyfuss,23000000.0,Hollywood Pictures,143.0,
+Nixon,20/12/1995,Drama,R,13668249,26302005,Biography,1995,7.1,29000.0,Oliver Stone,Anthony Hopkins,44000000.0,Cinergi Pictures Entertainment,192.0,1050.0
+Pocahontas,10/06/1995,Adventure,G,141579773,274370957,Animation,1995,6.7,175000.0,Mike Gabriel,Mel Gibson,55000000.0,Walt Disney Pictures,81.0,536.0
+Powder,27/10/1995,Drama,PG-13,30833914,59727216,Drama,1995,6.6,29000.0,Victor Salva,Mary Steenburgen,9500000.0,Caravan Pictures,111.0,
+Tall Tale,24/03/1995,Western,PG,8247627,15983331,Adventure,1995,5.9,3500.0,Jeremiah S. Chechik,Patrick Swayze,32000000.0,Caravan Pictures,96.0,
+The Big Green,29/09/1995,Comedy,PG,17736619,34372339,Comedy,1995,5.6,9500.0,Holly Goldberg Sloan,Steve Guttenberg,12000000.0,Caravan Pictures,100.0,
+The Scarlet Letter,13/10/1995,Drama,R,10359006,20075033,Drama,1995,5.3,15000.0,Roland Joffé,Demi Moore,46000000.0,Allied Stars Ltd.,135.0,608.0
+Toy Story,22/11/1995,Adventure,G,191796233,370409631,Animation,1995,8.3,913000.0,John Lasseter,Tom Hanks,30000000.0,Walt Disney Pictures,81.0,1392.0
+While You Were Sleeping,21/04/1995,Romantic Comedy,PG,81057016,157082900,Comedy,1995,6.7,95000.0,Jon Turteltaub,Sandra Bullock,17000000.0,Hollywood Pictures,103.0,725.0
+101 Dalmatians,27/11/1996,Comedy,G,136189294,258728898,Adventure,1996,5.7,105000.0,Stephen Herek,Glenn Close,75000000.0,Walt Disney Pictures,103.0,
+Before and After,23/02/1996,Drama,PG-13,8642118,16482589,Crime,1996,6.1,8500.0,Barbet Schroeder,Meryl Streep,35000000.0,Caravan Pictures,108.0,
+Eddie,31/05/1996,Comedy,PG-13,31369401,59828966,Comedy,1996,5.2,9300.0,Steve Rash,Whoopi Goldberg,30000000.0,Permut Presentations,100.0,457.0
+Evita,25/12/1996,Musical,PG,50047179,92077628,Biography,1996,6.3,34000.0,Alan Parker,Madonna,55000000.0,Hollywood Pictures,135.0,
+Jack,09/08/1996,Drama,PG-13,58617334,111792852,Comedy,1996,5.8,57000.0,Francis Ford Coppola,Robin Williams,45000000.0,Hollywood Pictures,113.0,1139.0
+James and the Giant Peach,12/04/1996,Adventure,PG,28921264,55159783,Animation,1996,6.7,62000.0,Henry Selick,Paul Terry,38000000.0,Walt Disney Pictures,79.0,
+Kazaam,17/07/1996,Comedy,PG,18880508,36009655,Comedy,1996,3.0,23000.0,Paul Michael Glaser,Shaquille O'Neal,20000000.0,Interscope Communications,93.0,
+Phenomenon,05/07/1996,Drama,PG,104636382,199559799,Drama,1996,6.4,76000.0,Jon Turteltaub,John Travolta,32000000.0,Touchstone Pictures,123.0,
+Ransom,08/11/1996,Action,R,136492681,259807820,Action,1996,6.7,121000.0,Ron Howard,Mel Gibson,80000000.0,Touchstone Pictures,121.0,536.0
+Spy Hard,24/05/1996,Comedy,PG-13,26936265,51373912,Action,1996,5.4,37000.0,Rick Friedberg,Leslie Nielsen,18000000.0,Hollywood Pictures,81.0,
+The Hunchback of Notre Dame,21/06/1996,Adventure,G,100138851,190988799,Animation,1996,7.0,146000.0,Gary Trousdale,Demi Moore,100000000.0,Walt Disney Animation Studios,91.0,608.0
+The Preacher's Wife,13/12/1996,Drama,PG,48102795,91076877,Comedy,1996,5.6,11000.0,Penny Marshall,Denzel Washington,40000000.0,Mundy Lane Entertainment,123.0,468.0
+The Rock,07/06/1996,Action,R,134069511,255702705,Action,1996,7.4,319000.0,Michael Bay,Sean Connery,75000000.0,Hollywood Pictures,136.0,746.0
+Up Close & Personal,01/03/1996,Drama,PG-13,51045801,97356578,Drama,1996,6.2,14000.0,Jon Avnet,Robert Redford,60000000.0,Touchstone Pictures,124.0,
+White Squall,02/02/1996,Adventure,PG-13,10229300,19509726,Adventure,1996,6.6,22000.0,Ridley Scott,Jeff Bridges,38000000.0,Hollywood Pictures,129.0,
+A Thousand Acres,19/09/1997,Drama,R,7928412,14561324,Drama,1997,6.1,5200.0,Jocelyn Moorhouse,Michelle Pfeiffer,28000000.0,Touchstone Pictures,105.0,
+Air Bud,01/08/1997,Comedy,PG,24646936,45266588,Comedy,1997,5.3,17000.0,Charles Martin Smith,Michael Jeter,3000000.0,Walt Disney Pictures,98.0,
+An American Werewolf in Paris,25/12/1997,Horror,R,26570463,48546161,Comedy,1997,5.1,24000.0,Anthony Waller,Tom Everett Scott,25000000.0,Hollywood Pictures,105.0,
+Con Air,06/06/1997,Action,R,101117573,185712664,Action,1997,6.9,282000.0,Simon West,Nicolas Cage,75000000.0,Touchstone Pictures,115.0,789.0
+Flubber,26/11/1997,Comedy,PG,92993801,170406423,Comedy,1997,5.3,86000.0,Les Mayfield,Robin Williams,80000000.0,Walt Disney Pictures,93.0,1139.0
+G.I. Jane,22/08/1997,Drama,R,48169156,88467531,Action,1997,6.0,75000.0,Ridley Scott,Demi Moore,50000000.0,Caravan Pictures,125.0,608.0
+Gone Fishin',30/05/1997,Comedy,PG,19745922,36265379,Comedy,1997,4.8,9600.0,Christopher Cain,Joe Pesci,53000000.0,Caravan Pictures,94.0,
+Grosse Pointe Blank,11/04/1997,Black Comedy,R,28084357,51579764,Action,1997,7.3,90000.0,George Armitage,John Cusack,15000000.0,Hollywood Pictures,107.0,
+Hercules,13/06/1997,Adventure,G,99112101,182029412,Animation,1997,7.3,212000.0,Ron Clements,Tate Donovan,85000000.0,Walt Disney Pictures,93.0,
+Jungle 2 Jungle,07/03/1997,Comedy,PG,59925026,110058379,Comedy,1997,5.2,23000.0,John Pasquin,Tim Allen,32000000.0,Walt Disney Pictures,105.0,
+Kundun,25/12/1997,Drama,PG-13,5686694,10236836,Biography,1997,7.0,27000.0,Martin Scorsese,Tenzin Thuthob Tsarong,28000000.0,De Fina-Cappa,134.0,
+Metro,17/01/1997,Action,R,32017895,58804106,Action,1997,5.5,26000.0,Thomas Carter,Eddie Murphy,55000000.0,Touchstone Pictures,117.0,592.0
+Mr. Magoo,25/12/1997,Comedy,PG,21437192,39145784,Adventure,1997,4.0,15000.0,Stanley Tong,Leslie Nielsen,30000000.0,Walt Disney Pictures,87.0,
+Playing God,17/10/1997,Thriller/Suspense,R,4166918,7652965,Crime,1997,5.6,7300.0,Andy Wilson,David Duchovny,12000000.0,Beacon Communications,94.0,
+Prefontaine,24/01/1997,Drama,PG-13,590817,1085093,Biography,1997,6.8,7000.0,Steve James,Jared Leto,8000000.0,Hollywood Pictures,106.0,
+The Sixth Man,28/03/1997,Comedy,PG-13,14765099,27117599,Comedy,1997,5.7,5600.0,Randall Miller,Marlon Wayans,11000000.0,All Net Productions,107.0,
+A Bug's Life,20/11/1998,Adventure,G,162798565,288981698,Animation,1998,7.2,273000.0,John Lasseter,Kevin Spacey,120000000.0,Pixar Animation Studios,95.0,598.0
+A Civil Action,25/12/1998,Drama,PG-13,56709981,94139530,Drama,1998,6.6,28000.0,Steven Zaillian,John Travolta,75000000.0,Touchstone Pictures,115.0,
+Armageddon,01/07/1998,Adventure,PG-13,201578182,362324957,Action,1998,6.7,403000.0,Michael Bay,Bruce Willis,140000000.0,Touchstone Pictures,151.0,747.0
+Beloved,16/10/1998,Drama,R,22852487,41062682,Drama,1998,6.0,7200.0,Jonathan Demme,Oprah Winfrey,80000000.0,Harpo Films,172.0,
+Deep Rising,30/01/1998,Action,R,11203026,20136775,Action,1998,6.1,35000.0,Stephen Sommers,Treat Williams,45000000.0,Calimari Productions,106.0,
+Enemy of the State,20/11/1998,Action,R,111549836,198472008,Action,1998,7.3,232000.0,Tony Scott,Will Smith,90000000.0,Touchstone Pictures,132.0,492.0
+He Got Game,01/05/1998,Drama,R,21567853,38766948,Drama,1998,6.9,45000.0,Spike Lee,Denzel Washington,25000000.0,Touchstone Pictures,136.0,468.0
+Holy Man,09/10/1998,Comedy,PG,12069719,21694605,Comedy,1998,4.9,19000.0,Stephen Herek,Eddie Murphy,60000000.0,Caravan Pictures,114.0,592.0
+Meet the Deedles,27/03/1998,Comedy,PG,4356126,7829877,Comedy,1998,4.1,2700.0,Steve Boyum,Paul Walker,24000000.0,DIC Entertainment,93.0,969.0
+Mighty Joe Young,25/12/1998,Adventure,PG,50632037,87906042,Action,1998,5.7,28000.0,Ron Underwood,Bill Paxton,90000000.0,RKO Pictures,114.0,490.0
+Mulan,19/06/1998,Adventure,G,120620254,216807832,Animation,1998,7.6,265000.0,Tony Bancroft,Ming-Na Wen,90000000.0,Walt Disney Animation Studios,88.0,
+Rushmore,11/12/1998,Black Comedy,R,17105219,28392518,Comedy,1998,7.7,174000.0,Wes Anderson,Jason Schwartzman,9000000.0,American Empirical Pictures,93.0,
+Simon Birch,11/09/1998,Drama,PG,18253415,32809442,Comedy,1998,6.9,21000.0,Mark Steven Johnson,Ian Michael Smith,30000000.0,Hollywood Pictures,114.0,
+The Horse Whisperer,15/05/1998,Drama,PG-13,75383563,135497531,Drama,1998,6.6,40000.0,Robert Redford,Robert Redford,60000000.0,Touchstone Pictures,169.0,
+The Waterboy,06/11/1998,Comedy,PG-13,161491646,288691833,Comedy,1998,6.1,153000.0,Frank Coraci,Adam Sandler,23000000.0,Robert Simonds Productions,90.0,971.0
+Bicentennial Man,17/12/1999,Drama,PG,58220776,94838225,Comedy,1999,6.9,112000.0,Chris Columbus,Robin Williams,100000000.0,1492 Pictures,132.0,1139.0
+Breakfast of Champions,17/09/1999,Comedy,R,178287,295851,Comedy,1999,4.6,7600.0,Alan Rudolph,Bruce Willis,12000000.0,Flying Heart Films,110.0,747.0
+Cradle Will Rock,08/12/1999,Drama,R,2899970,4609153,Drama,1999,6.8,8900.0,Tim Robbins,Hank Azaria,36000000.0,Cradle Productions Inc.,132.0,
+Deuce Bigalow: Male Gigolo,10/12/1999,Comedy,R,65535067,106921374,Comedy,1999,5.7,72000.0,Mike Mitchell,Rob Schneider,17000000.0,Happy Madison Productions,88.0,
+Inspector Gadget,23/07/1999,Comedy,PG,97387965,161610341,Action,1999,4.2,46000.0,David Kellogg,Matthew Broderick,90000000.0,Walt Disney Pictures,78.0,
+Instinct,04/06/1999,Drama,R,34105207,56595842,Drama,1999,6.6,32000.0,Jon Turteltaub,Anthony Hopkins,80000000.0,Spyglass Entertainment,126.0,1050.0
+Mumford,24/09/1999,Comedy,R,4559569,7566363,Comedy,1999,6.8,8900.0,Lawrence Kasdan,Loren Dean,28000000.0,Touchstone Pictures,112.0,
+My Favorite Martian,12/02/1999,Comedy,PG,36850101,61150849,Comedy,1999,5.1,13000.0,Donald Petrie,Christopher Lloyd,65000000.0,Walt Disney Pictures,94.0,523.0
+"Mystery, Alaska",01/10/1999,Comedy,R,8891623,14755189,Comedy,1999,6.7,26000.0,Jay Roach,Russell Crowe,28000000.0,Baldwin/Cohen Productions,119.0,
+Summer of Sam,02/07/1999,Drama,R,19288130,32007656,Crime,1999,6.7,37000.0,Spike Lee,John Leguizamo,22000000.0,Touchstone Pictures,142.0,543.0
+Tarzan,16/06/1999,Adventure,G,171091819,283900254,Animation,1999,7.3,210000.0,Chris Buck,Tony Goldwyn,130000000.0,Walt Disney Pictures,88.0,
+The 13th Warrior,27/08/1999,Action,R,32698899,54262148,Action,1999,6.6,119000.0,John McTiernan,Antonio Banderas,160000000.0,Touchstone Pictures,102.0,
+The Insider,05/11/1999,Drama,R,28965197,47794214,Biography,1999,7.8,163000.0,Michael Mann,Russell Crowe,90000000.0,Touchstone Pictures,157.0,
+The Other Sister,26/02/1999,Romantic Comedy,PG-13,27807627,46145331,Comedy,1999,6.5,12000.0,Garry Marshall,Juliette Lewis,35000000.0,Mandeville Films,129.0,
+The Sixth Sense,06/08/1999,Thriller/Suspense,PG-13,293506292,485424724,Drama,1999,8.1,930000.0,M. Night Shyamalan,Bruce Willis,40000000.0,Hollywood Pictures,107.0,747.0
+The Straight Story,15/10/1999,Drama,G,6197866,10111144,Biography,1999,8.0,84000.0,David Lynch,Richard Farnsworth,10000000.0,Asymmetrical Productions,112.0,
+Toy Story 2,19/11/1999,Adventure,G,245852179,404450426,Animation,1999,7.9,540000.0,John Lasseter,Tom Hanks,90000000.0,Pixar Animation Studios,92.0,1392.0
+102 Dalmatians,22/11/2000,Comedy,G,66941559,104055039,Adventure,2000,4.9,36000.0,Kevin Lima,Glenn Close,85000000.0,Cruella Productions,100.0,
+Coyote Ugly,04/08/2000,Drama,PG-13,60786269,95070168,Comedy,2000,5.7,108000.0,David McNally,Piper Perabo,45000000.0,Touchstone Pictures,100.0,
+Dinosaur,19/05/2000,Adventure,PG,137748063,215438985,Animation,2000,6.5,56000.0,Eric Leighton,D.B. Sweeney,127500000.0,Walt Disney Pictures,82.0,
+Duets,15/09/2000,Drama,R,4734235,7404372,Comedy,2000,6.1,9200.0,Bruce Paltrow,Huey Lewis,21000000.0,Hollywood Pictures,112.0,
+Gone in 60 Seconds,09/06/2000,Action,PG-13,101643008,158970411,Action,2000,6.5,265000.0,Dominic Sena,Nicolas Cage,90000000.0,Touchstone Pictures,118.0,789.0
+Gun Shy,04/02/2000,Comedy,R,1638202,2562155,Comedy,2000,5.7,7000.0,Eric Blakeney,Liam Neeson,14000000.0,Hollywood Pictures,101.0,902.0
+High Fidelity,31/03/2000,Comedy,R,27277055,42661516,Comedy,2000,7.5,172000.0,Stephen Frears,John Cusack,30000000.0,Touchstone Pictures,113.0,
+Keeping the Faith,14/04/2000,Romantic Comedy,PG-13,37036404,57925202,Comedy,2000,6.4,50000.0,Edward Norton,Ben Stiller,29000000.0,Spyglass Entertainment,128.0,906.0
+Mission to Mars,10/03/2000,Adventure,PG,60874615,95208344,Adventure,2000,5.7,71000.0,Brian De Palma,Tim Robbins,100000000.0,Touchstone Pictures,114.0,489.0
+"O Brother, Where Art Thou?",22/12/2000,Comedy,PG-13,45506619,67922002,Adventure,2000,7.7,295000.0,Joel Coen,George Clooney,26000000.0,Touchstone Pictures,107.0,706.0
+Remember the Titans,29/09/2000,Drama,PG,115654751,180742479,Biography,2000,7.8,202000.0,Boaz Yakin,Denzel Washington,30000000.0,Jerry Bruckheimer Films,113.0,468.0
+Shanghai Noon,26/05/2000,Western,PG-13,56932305,89042541,Action,2000,6.6,122000.0,Tom Dey,Jackie Chan,55000000.0,Touchstone Pictures,110.0,577.0
+The Emperor's New Groove,15/12/2000,Adventure,G,89296573,136789252,Animation,2000,7.4,187000.0,Mark Dindal,David Spade,100000000.0,Walt Disney Animation Studios,78.0,
+The Kid,07/07/2000,Comedy,PG,69688384,108993148,Comedy,2000,6.1,41000.0,Jon Turteltaub,Bruce Willis,65000000.0,Chester Films Inc.,104.0,747.0
+The Tigger Movie,11/02/2000,Adventure,G,45542421,71228678,Animation,2000,6.4,18000.0,Jun Falkenstein,Jim Cummings,30000000.0,Disney Television Animation,77.0,
+Unbreakable,22/11/2000,Thriller/Suspense,PG-13,94999143,148208901,Drama,2000,7.3,396000.0,M. Night Shyamalan,Bruce Willis,75000000.0,Touchstone Pictures,106.0,747.0
+Atlantis: The Lost Empire,08/06/2001,Adventure,PG,84052762,125188122,Animation,2001,6.9,109000.0,Gary Trousdale,Michael J. Fox,120000000.0,Walt Disney Animation Studios,95.0,
+Bubble Boy,24/08/2001,Comedy,PG-13,5002310,7450434,Adventure,2001,5.6,31000.0,Blair Hayes,Jake Gyllenhaal,13000000.0,Bandeira Entertainment,84.0,1312.0
+Corky Romano,12/10/2001,Comedy,PG-13,23978402,35705805,Comedy,2001,4.7,13000.0,Rob Pritts,Chris Kattan,11000000.0,Touchstone Pictures,86.0,
+Just Visiting,06/04/2001,Comedy,PG-13,4777007,7114869,Adventure,2001,5.8,18000.0,Jean-Marie Poiré,Jean Reno,35000000.0,Gaumont,88.0,
+Max Keeble's Big Move,05/10/2001,Comedy,PG,17292381,25749730,Comedy,2001,5.4,7700.0,Tim Hill,Alex D. Linz,25000000.0,Walt Disney Pictures,86.0,
+"Monsters, Inc.",02/11/2001,Adventure,G,289423425,416073179,Animation,2001,8.1,838000.0,Pete Docter,Billy Crystal,115000000.0,Pixar Animation Studios,92.0,
+Out Cold,21/11/2001,Comedy,PG-13,13906394,20700691,Comedy,2001,6.3,17000.0,Brendan Malloy,Flex Alexander,24000000.0,Touchstone Pictures,89.0,
+Pearl Harbor,25/05/2001,Action,PG-13,198539855,295705112,Action,2001,6.2,317000.0,Michael Bay,Ben Affleck,140000000.0,Touchstone Pictures,183.0,674.0
+Recess: School's Out,16/02/2001,Comedy,G,36696761,54656124,Animation,2001,6.6,9800.0,Chuck Sheetz,Andrew Lawrence,23000000.0,Disney Television Animation,82.0,
+The Princess Diaries,03/08/2001,Comedy,G,108244774,161218928,Comedy,2001,6.4,133000.0,Garry Marshall,Julie Andrews,26000000.0,Walt Disney Pictures,111.0,517.0
+The Royal Tenenbaums,14/12/2001,Black Comedy,R,52353636,76758193,Comedy,2001,7.6,273000.0,Wes Anderson,Gene Hackman,21000000.0,Touchstone Pictures,110.0,
+25th Hour,19/12/2002,Drama,R,13084595,18325463,Drama,2002,7.6,172000.0,Spike Lee,Edward Norton,5000000.0,25th Hour Productions,135.0,937.0
+Bad Company,07/06/2002,Action,PG-13,30157016,43756218,Action,2002,5.6,45000.0,Joel Schumacher,Anthony Hopkins,70000000.0,Touchstone Pictures,116.0,1050.0
+Big Trouble,05/04/2002,Comedy,PG-13,7262288,10537188,Comedy,2002,6.5,20000.0,Barry Sonnenfeld,Tim Allen,40000000.0,Touchstone Pictures,85.0,
+Lilo & Stitch,21/06/2002,Adventure,PG,145771527,211506702,Animation,2002,7.3,174000.0,Dean DeBlois,Daveigh Chase,80000000.0,Walt Disney Pictures,92.0,
+Moonlight Mile,27/09/2002,Drama,PG-13,6830957,9909094,Drama,2002,6.6,14000.0,Brad Silberling,Jake Gyllenhaal,21000000.0,Touchstone Pictures,117.0,1312.0
+Reign of Fire,19/02/2002,Action,PG-13,43061982,62480631,Action,2002,6.2,129000.0,Rob Bowman,Matthew McConaughey,60000000.0,Touchstone Pictures,101.0,873.0
+Signs,02/08/2002,Thriller/Suspense,PG-13,227965690,330754439,Drama,2002,6.7,344000.0,M. Night Shyamalan,Mel Gibson,72000000.0,Touchstone Pictures,106.0,536.0
+Snow Dogs,18/01/2002,Comedy,PG,81150692,117745317,Adventure,2002,5.2,26000.0,Brian Levant,Cuba Gooding Jr.,33000000.0,Walt Disney Pictures,99.0,
+Sorority Boys,22/03/2002,Comedy,R,10198766,14797862,Comedy,2002,5.5,14000.0,Wallace Wolodarsky,Barry Watson,12000000.0,"Morra, Brezner, Steinberg and Tenenbaum Entertainment (MBST)",93.0,
+Sweet Home Alabama,27/09/2002,Comedy,PG-13,127214072,184521151,Comedy,2002,6.2,105000.0,Andy Tennant,Reese Witherspoon,30000000.0,Touchstone Pictures,108.0,
+The Count of Monte Cristo,25/01/2002,Drama,PG-13,54228104,78682079,Action,2002,7.7,132000.0,Kevin Reynolds,Jim Caviezel,35000000.0,Touchstone Pictures,131.0,
+The Country Bears,26/07/2002,Adventure,G,16988996,24650121,Comedy,2002,4.2,5200.0,Peter Hastings,Haley Joel Osment,35000000.0,Walt Disney Pictures,88.0,
+The Rookie,29/03/2002,Drama,G,75600072,109691666,Drama,2002,6.9,33000.0,John Lee Hancock,Dennis Quaid,22000000.0,98 MPH Productions,127.0,
+The Santa Clause 2,01/11/2002,Comedy,G,139225854,201959095,Comedy,2002,5.7,52000.0,Michael Lembeck,Tim Allen,65000000.0,Walt Disney Pictures,104.0,
+Treasure Planet,27/11/2002,Adventure,PG,38120554,55189145,Animation,2002,7.2,107000.0,Ron Clements,Joseph Gordon-Levitt,140000000.0,Walt Disney Animation Studios,95.0,533.0
+Tuck Everlasting,11/10/2002,Drama,PG,19161999,27789959,Drama,2002,6.6,22000.0,Jay Russell,Alexis Bledel,15000000.0,Walt Disney Pictures,90.0,
+Bringing Down the House,07/03/2003,Comedy,PG-13,132675402,185481530,Comedy,2003,5.6,35000.0,Adam Shankman,Steve Martin,33000000.0,Touchstone Pictures,105.0,461.0
+Brother Bear,24/10/2003,Adventure,G,85336277,119218333,Animation,2003,6.8,101000.0,Aaron Blaise,Joaquin Phoenix,128000000.0,Walt Disney Animation Studios,85.0,598.0
+Calendar Girls,19/12/2003,Comedy,PG-13,31011616,42379650,Comedy,2003,6.9,24000.0,Nigel Cole,Helen Mirren,10000000.0,Touchstone Pictures,108.0,891.0
+Finding Nemo,30/05/2003,Adventure,G,380529370,518148559,Animation,2003,8.1,972000.0,Andrew Stanton,Albert Brooks,94000000.0,Pixar Animation Studios,100.0,
+Freaky Friday,06/08/2003,Comedy,PG,110222438,154090360,Comedy,2003,6.2,129000.0,Mark Waters,Jamie Lee Curtis,20000000.0,Casual Friday Productions,97.0,669.0
+Holes,18/04/2003,Drama,PG,67383924,94203395,Adventure,2003,7.0,81000.0,Andrew Davis,Shia LaBeouf,20000000.0,Walt Disney Pictures,117.0,852.0
+Open Range,15/08/2003,Western,R,58331254,81547672,Action,2003,7.4,68000.0,Kevin Costner,Kevin Costner,22000000.0,Touchstone Pictures,139.0,
+Shanghai Knights,07/02/2003,Adventure,PG-13,60470220,84537962,Action,2003,6.2,102000.0,David Dobkin,Jackie Chan,50000000.0,Touchstone Pictures,114.0,577.0
+The Haunted Mansion,26/11/2003,Comedy,PG,75817994,105775678,Comedy,2003,5.1,44000.0,Rob Minkoff,Eddie Murphy,90000000.0,Walt Disney Pictures,88.0,592.0
+The Jungle Book 2,14/02/2003,Adventure,G,47901582,66966883,Animation,2003,5.4,15000.0,Steve Trenbirth,John Goodman,20000000.0,Disney Television Animation,72.0,615.0
+The Lizzie McGuire Movie,02/05/2003,Comedy,PG,42734455,59743191,Adventure,2003,5.5,37000.0,Jim Fall,Hilary Duff,17000000.0,Walt Disney Pictures,94.0,
+The Recruit,31/01/2003,Thriller/Suspense,PG-13,52784696,73793522,Action,2003,6.6,131000.0,Roger Donaldson,Al Pacino,46000000.0,Touchstone Pictures,115.0,666.0
+Under the Tuscan Sun,26/09/2003,Comedy,PG-13,43601508,60944053,Comedy,2003,6.8,49000.0,Audrey Wells,Diane Lane,18000000.0,Touchstone Pictures,113.0,700.0
+Veronica Guerin,17/10/2003,Drama,R,1569918,2194759,Biography,2003,6.9,20000.0,Joel Schumacher,Cate Blanchett,17000000.0,Touchstone Pictures,98.0,723.0
+Around the World in 80 Days,16/06/2004,Adventure,PG,24004159,32585356,Action,2004,5.9,87000.0,Frank Coraci,Jackie Chan,110000000.0,Walt Disney Pictures,120.0,577.0
+Confessions of a Teenage Drama Queen,20/02/2004,Comedy,PG,29331068,39816568,Comedy,2004,4.7,28000.0,Sara Sugarman,Lindsay Lohan,15000000.0,Walt Disney Pictures,89.0,
+Hidalgo,05/03/2004,Western,PG-13,67286731,91340921,Action,2004,6.7,79000.0,Joe Johnston,Viggo Mortensen,100000000.0,Touchstone Pictures,136.0,555.0
+Home on the Range,02/04/2004,Comedy,PG,50026353,67910166,Animation,2004,5.4,21000.0,Will Finn,Judi Dench,110000000.0,Walt Disney Pictures,76.0,
+King Arthur,07/07/2004,Adventure,PG-13,51877963,70423706,Action,2004,6.3,162000.0,Antoine Fuqua,Clive Owen,120000000.0,Touchstone Pictures,126.0,572.0
+Ladder 49,01/10/2004,Action,PG-13,74541707,101161045,Action,2004,6.5,55000.0,Jay Russell,Joaquin Phoenix,55000000.0,Touchstone Pictures,115.0,598.0
+Miracle,06/02/2004,Drama,PG,64378093,87392478,Biography,2004,7.5,50000.0,Gavin O'Connor,Kurt Russell,28000000.0,Pop Pop Productions,135.0,
+National Treasure,19/11/2004,Adventure,PG,173005002,234069353,Action,2004,6.9,311000.0,Jon Turteltaub,Nicolas Cage,100000000.0,Walt Disney Pictures,131.0,789.0
+Raising Helen,28/05/2004,Comedy,PG-13,37485528,50886144,Comedy,2004,6.0,36000.0,Garry Marshall,Kate Hudson,50000000.0,Touchstone Pictures,119.0,623.0
+The Alamo,09/04/2004,Western,PG-13,22406362,30416359,Drama,2004,6.0,20000.0,John Lee Hancock,Dennis Quaid,107000000.0,Touchstone Pictures,137.0,
+The Incredibles,05/11/2004,Adventure,PG,261441092,354488708,Animation,2004,8.0,673000.0,Brad Bird,Craig T. Nelson,92000000.0,Pixar Animation Studios,115.0,
+The Ladykillers,26/03/2004,Comedy,R,39692139,53881593,Comedy,2004,6.2,101000.0,Ethan Coen,Tom Hanks,35000000.0,Touchstone Pictures,104.0,1392.0
+The Life Aquatic with Steve Zissou,10/12/2004,Comedy,R,24006726,32198655,Action,2004,7.3,185000.0,Wes Anderson,Bill Murray,50000000.0,Touchstone Pictures,119.0,640.0
+The Princess Diaries 2: Royal Engagement,11/08/2004,Romantic Comedy,G,95149435,129164207,Comedy,2004,5.8,76000.0,Garry Marshall,Anne Hathaway,40000000.0,Walt Disney Pictures,113.0,709.0
+The Village,30/07/2004,Thriller/Suspense,PG-13,114197520,155021748,Drama,2004,6.5,247000.0,M. Night Shyamalan,Sigourney Weaver,60000000.0,Touchstone Pictures,108.0,897.0
+A Lot Like Love,22/04/2005,Comedy,PG-13,21835784,28716947,Comedy,2005,6.6,68000.0,Nigel Cole,Ashton Kutcher,30000000.0,Touchstone Pictures,107.0,462.0
+Chicken Little,04/11/2005,Adventure,G,135386665,177954661,Animation,2005,5.7,88000.0,Mark Dindal,Zach Braff,150000000.0,Walt Disney Pictures,81.0,
+Dark Water,08/07/2005,Thriller/Suspense,PG-13,25473093,33500491,Drama,2005,5.6,60000.0,Walter Salles,Jennifer Connelly,30000000.0,Touchstone Pictures,105.0,992.0
+Flightplan,23/09/2005,Thriller/Suspense,PG-13,89706988,117960425,Drama,2005,6.3,155000.0,Robert Schwentke,Jodie Foster,55000000.0,Touchstone Pictures,98.0,523.0
+Goal! The Dream Begins,12/05/2006,Drama,PG,4283255,5512647,Adventure,2005,6.7,61000.0,Danny Cannon,Kuno Becker,10000000.0,Milkshake Films,118.0,
+Sky High,29/07/2005,Adventure,PG,63939454,84088854,Adventure,2005,6.2,81000.0,Mike Mitchell,Kurt Russell,35000000.0,Walt Disney Pictures,100.0,
+The Greatest Game Ever Played,30/09/2005,Drama,PG,15331289,20162672,Biography,2005,7.4,29000.0,Bill Paxton,Shia LaBeouf,26000000.0,Fairway Films,120.0,852.0
+The Hitchhiker's Guide to the Galaxy,29/04/2005,Comedy,PG,51019112,67096891,Adventure,2005,6.7,190000.0,Garth Jennings,Martin Freeman,50000000.0,Touchstone Pictures,109.0,
+The Pacifier,04/03/2005,Comedy,PG,113006880,148619029,Action,2005,5.6,90000.0,Adam Shankman,Vin Diesel,56000000.0,Walt Disney Pictures,95.0,840.0
+Valiant,19/08/2005,Adventure,G,19478106,25616292,Animation,2005,5.5,22000.0,Gary Chapman,Ewan McGregor,35000000.0,Vanguard Films and Animation,76.0,469.0
+Apocalypto,08/12/2006,Adventure,R,50866635,64959548,Action,2006,7.8,297000.0,Mel Gibson,Gerardo Taracena,40000000.0,Icon Productions,139.0,
+Cars,09/06/2006,Comedy,G,244082982,314140384,Animation,2006,7.1,381000.0,John Lasseter,Owen Wilson,120000000.0,Pixar Animation Studios,117.0,563.0
+Eight Below,17/02/2006,Adventure,PG,81612565,105037235,Adventure,2006,7.3,62000.0,Frank Marshall,Paul Walker,40000000.0,Walt Disney Pictures,120.0,969.0
+Invincible,25/08/2006,Drama,PG,57806952,74398864,Biography,2006,7.1,68000.0,Ericson Core,Mark Wahlberg,40000000.0,Walt Disney Pictures,105.0,
+Stay Alive,24/03/2006,Horror,PG-13,23086480,29712825,Fantasy,2006,5.1,31000.0,William Brent Bell,Jon Foster,7000000.0,Hollywood Pictures,85.0,
+Step Up,11/08/2006,Drama,PG-13,65328121,84078780,Crime,2006,6.5,113000.0,Anne Fletcher,Channing Tatum,12000000.0,Touchstone Pictures,104.0,656.0
+The Guardian,29/09/2006,Action,PG-13,55011732,70801353,Action,2006,6.9,89000.0,Andrew Davis,Kevin Costner,70000000.0,Touchstone Pictures,139.0,
+The Prestige,20/10/2006,Thriller/Suspense,PG-13,53089891,68289913,Drama,2006,8.5,1200000.0,Christopher Nolan,Christian Bale,40000000.0,Touchstone Pictures,130.0,1006.0
+The Santa Clause 3: The Escape Clause,03/11/2006,Comedy,G,84500122,108694869,Adventure,2006,4.8,34000.0,Michael Lembeck,Tim Allen,12000000.0,Walt Disney Pictures,92.0,
+The Wild,14/04/2006,Adventure,G,37384046,48114115,Animation,2006,5.2,25000.0,Steve 'Spaz' Williams,Kiefer Sutherland,80000000.0,C.O.R.E. Feature Animation,82.0,
+Bridge to Terabithia,16/02/2007,Drama,PG,82234139,100760721,Drama,2007,7.1,147000.0,Gabor Csupo,Josh Hutcherson,17000000.0,Walden Media,96.0,
+Dan in Real Life,20/10/2007,Romantic Comedy,PG-13,47642963,58350234,Comedy,2007,6.7,99000.0,Peter Hedges,Steve Carell,25000000.0,Touchstone Pictures,98.0,
+Enchanted,21/11/2007,Romantic Comedy,PG,127706877,156074310,Comedy,2007,7.0,181000.0,Kevin Lima,Amy Adams,85000000.0,Walt Disney Pictures,107.0,960.0
+Meet the Robinsons,30/03/2007,Adventure,G,97822171,119860589,Animation,2007,6.8,91000.0,Stephen J. Anderson,Daniel Hansen,150000000.0,Walt Disney Animation Studios,95.0,
+Ratatouille,29/06/2007,Comedy,G,206445654,252955933,Animation,2007,8.0,660000.0,Brad Bird,Brad Garrett,150000000.0,Walt Disney Pictures,111.0,
+The Game Plan,22/09/2007,Comedy,PG,90648202,111010758,Comedy,2007,6.1,61000.0,Andy Fickman,Dwayne Johnson,22000000.0,Walt Disney Pictures,110.0,1568.0
+The Invisible,27/04/2007,Thriller/Suspense,PG-13,20568319,25202168,Crime,2007,6.2,35000.0,David S. Goyer,Justin Chatwin,30000000.0,Hollywood Pictures,102.0,
+The Lookout,30/03/2007,Drama,R,4600585,5637048,Crime,2007,7.0,57000.0,Scott Frank,Joseph Gordon-Levitt,16000000.0,Miramax,99.0,533.0
+Bedtime Stories,25/12/2008,Comedy,PG,110101975,128039679,Adventure,2008,6.0,90000.0,Adam Shankman,Adam Sandler,80000000.0,Walt Disney Pictures,99.0,971.0
+Beverly Hills Chihuahua,03/10/2008,Comedy,PG,94514402,110932022,Adventure,2008,3.8,23000.0,Raja Gosnell,Drew Barrymore,20000000.0,Mandeville Films,91.0,502.0
+Bolt,21/11/2008,Comedy,PG,114053759,133702498,Animation,2008,6.8,196000.0,Byron Howard,John Travolta,150000000.0,Walt Disney Animation Studios,96.0,
+High School Musical 3: Senior Year,24/10/2008,Musical,G,90559416,106308538,Comedy,2008,4.9,59000.0,Kenny Ortega,Zac Efron,11000000.0,Walt Disney Pictures,112.0,
+The Chronicles of Narnia: Prince Caspian,16/05/2008,Adventure,PG,141621490,166277038,Action,2008,6.5,199000.0,Andrew Adamson,Ben Barnes,225000000.0,Walt Disney Pictures,150.0,
+G-Force,24/07/2009,Adventure,PG,119436770,134246932,Animation,2009,5.1,44000.0,Hoyt Yeatman,Will Arnett,150000000.0,Jerry Bruckheimer Films,88.0,
+Old Dogs,25/11/2009,Comedy,PG,49492060,55503929,Comedy,2009,5.3,37000.0,Walt Becker,Robin Williams,35000000.0,Walt Disney Pictures,88.0,1139.0
+Race to Witch Mountain,13/03/2009,Adventure,PG,67172594,75501997,Action,2009,5.7,57000.0,Andy Fickman,Dwayne Johnson,65000000.0,Walt Disney Pictures,98.0,1568.0
+Surrogates,25/09/2009,Action,PG-13,38577772,43361416,Action,2009,6.3,171000.0,Jonathan Mostow,Bruce Willis,80000000.0,Touchstone Pictures,89.0,747.0
+The Princess and the Frog,25/11/2009,Adventure,G,104400899,116316457,Animation,2009,7.1,130000.0,Ron Clements,Anika Noni Rose,105000000.0,Walt Disney Animation Studios,97.0,
+The Proposal,19/06/2009,Romantic Comedy,PG-13,163958031,184288829,Comedy,2009,6.7,303000.0,Anne Fletcher,Sandra Bullock,40000000.0,Touchstone Pictures,108.0,725.0
+Up,29/05/2009,Adventure,PG,293004164,329336681,Animation,2009,8.2,962000.0,Pete Docter,Edward Asner,175000000.0,Pixar Animation Studios,96.0,
+Alice in Wonderland,05/03/2010,Adventure,PG,334191110,357063499,Adventure,2010,6.4,392000.0,Tim Burton,Mia Wasikowska,200000000.0,Walt Disney Pictures,108.0,
+Secretariat,08/10/2010,Drama,PG,59699513,63781920,Biography,2010,7.2,27000.0,Randall Wallace,Diane Lane,35000000.0,Walt Disney Pictures,123.0,700.0
+Tangled,24/11/2010,Adventure,PG,200821936,214388548,Animation,2010,7.7,417000.0,Nathan Greno,Mandy Moore,260000000.0,Walt Disney Animation Studios,100.0,483.0
+The Last Song,31/03/2010,Drama,PG,62950384,67258772,Drama,2010,6.0,83000.0,Julie Anne Robinson,Miley Cyrus,20000000.0,Touchstone Pictures,107.0,
+The Sorcerer's Apprentice,14/07/2010,Adventure,PG,63150991,67473105,Action,2010,6.1,156000.0,Jon Turteltaub,Nicolas Cage,150000000.0,Walt Disney Pictures,109.0,789.0
+Toy Story 3,18/06/2010,Adventure,G,415004880,443408255,Animation,2010,8.2,776000.0,Lee Unkrich,Tom Hanks,200000000.0,Walt Disney Pictures,103.0,1392.0
+When in Rome,29/01/2010,Romantic Comedy,PG-13,32680633,34917330,Comedy,2010,5.6,60000.0,Mark Steven Johnson,Kristen Bell,55000000.0,Touchstone Pictures,91.0,562.0
+You Again,24/09/2010,Comedy,PG,25702053,27461121,Comedy,2010,5.8,50000.0,Andy Fickman,Kristen Bell,20000000.0,Touchstone Pictures,105.0,562.0
+Cars 2,24/06/2011,Adventure,G,191450875,203522177,Animation,2011,6.1,168000.0,John Lasseter,Owen Wilson,200000000.0,Walt Disney Pictures,106.0,563.0
+Fright Night,19/08/2011,Horror,R,18298649,19452402,Comedy,2011,6.4,101000.0,Craig Gillespie,Anton Yelchin,30000000.0,Dreamworks Pictures,106.0,656.0
+Real Steel,07/10/2011,Action,PG-13,85463309,90848019,Action,2011,7.0,306000.0,Shawn Levy,Hugh Jackman,110000000.0,Dreamworks Pictures,127.0,746.0
+The Help,10/08/2011,Drama,PG-13,169705587,180404976,Drama,2011,8.0,436000.0,Tate Taylor,Emma Stone,25000000.0,DreamWorks,146.0,686.0
+The Muppets,23/11/2011,Comedy,PG,88625922,94189503,Adventure,2011,7.1,89000.0,James Bobin,Amy Adams,45000000.0,Walt Disney Pictures,103.0,960.0
+War Horse,25/12/2011,Drama,PG-13,79883359,84762149,Action,2011,7.2,150000.0,Steven Spielberg,Jeremy Irvine,66000000.0,Dreamworks Pictures,146.0,
+Winnie the Pooh,15/07/2011,Adventure,G,26692846,28375869,Animation,2011,7.2,23000.0,Stephen J. Anderson,Jim Cummings,30000000.0,Walt Disney Pictures,63.0,
+Brave,22/06/2012,Adventure,PG,237282182,251292441,Animation,2012,7.1,383000.0,Mark Andrews,Kelly Macdonald,185000000.0,Walt Disney Pictures,93.0,
+Frankenweenie,05/10/2012,Comedy,PG,35287788,37363513,Animation,2012,6.9,101000.0,Tim Burton,Winona Ryder,39000000.0,Walt Disney Pictures,87.0,755.0
+John Carter,09/03/2012,Adventure,PG-13,73058679,77372445,Action,2012,6.6,260000.0,Andrew Stanton,Taylor Kitsch,250000000.0,Walt Disney Pictures,132.0,
+Lincoln,09/11/2012,Drama,PG-13,182207973,192122330,Biography,2012,7.3,250000.0,Steven Spielberg,Daniel Day-Lewis,65000000.0,Dreamworks Pictures,150.0,
+People Like Us,29/06/2012,Drama,PG-13,12431792,13165822,Comedy,2012,7.1,42000.0,Alex Kurtzman,Chris Pine,16000000.0,Dreamworks Pictures,114.0,621.0
+The Avengers,04/05/2012,Action,PG-13,623279547,660081224,Action,2012,8.0,1300000.0,Joss Whedon,Robert Downey Jr.,220000000.0,Marvel Studios,143.0,1077.0
+The Odd Life of Timothy Green,15/08/2012,Drama,PG,51853450,54914942,Comedy,2012,6.6,46000.0,Peter Hedges,Jennifer Garner,25000000.0,Monsterfoot Productions,105.0,
+Wreck-It Ralph,02/11/2012,Adventure,PG,189412677,200354959,Animation,2012,7.7,390000.0,Rich Moore,John C. Reilly,165000000.0,Walt Disney Animation Studios,101.0,506.0
+Delivery Man,22/11/2013,Comedy,PG-13,30659817,31787136,Comedy,2013,6.4,76000.0,Ken Scott,Vince Vaughn,26000000.0,Dreamworks Pictures,105.0,
+Frozen,22/11/2013,Adventure,PG,400738009,414997174,Animation,2013,7.4,585000.0,Chris Buck,Kristen Bell,150000000.0,Walt Disney Animation Studios,102.0,562.0
+Iron Man 3,03/05/2013,Action,PG-13,408992272,424084233,Action,2013,7.1,779000.0,Shane Black,Robert Downey Jr.,200000000.0,Marvel Studios,130.0,1077.0
+Monsters University,21/06/2013,Adventure,G,268488329,278395641,Animation,2013,7.2,332000.0,Dan Scanlon,Billy Crystal,200000000.0,Walt Disney Pictures,104.0,
+Oz the Great and Powerful,08/03/2013,Adventure,PG,234770996,243434130,Adventure,2013,6.3,201000.0,Sam Raimi,James Franco,215000000.0,Walt Disney Pictures,130.0,
+Saving Mr. Banks,13/12/2013,Drama,PG-13,83299761,86249969,Biography,2013,7.5,155000.0,John Lee Hancock,Emma Thompson,35000000.0,Walt Disney Pictures,125.0,
+The Fifth Estate,18/10/2013,Drama,R,3254172,3374251,Biography,2013,6.2,40000.0,Bill Condon,Benedict Cumberbatch,28000000.0,Dreamworks Pictures,128.0,
+The Lone Ranger,02/07/2013,Western,PG-13,89302115,92597388,Action,2013,6.4,225000.0,Gore Verbinski,Johnny Depp,215000000.0,Walt Disney Pictures,150.0,1250.0
+Thor: The Dark World,08/11/2013,Adventure,PG-13,206362140,213962184,Action,2013,6.8,618000.0,Alan Taylor,Chris Hemsworth,170000000.0,Marvel Studios,112.0,1128.0
+Big Hero 6,07/11/2014,Adventure,PG,222527828,229249222,Animation,2014,7.8,423000.0,Don Hall,Ryan Potter,165000000.0,FortyFour Studios,102.0,
+Captain America: The Winter Soldier,04/04/2014,Action,PG-13,259746958,268013076,Action,2014,7.7,764000.0,Anthony Russo,Chris Evans,170000000.0,Marvel Entertainment,136.0,947.0
+Guardians of the Galaxy,01/08/2014,Adventure,PG-13,333172112,343771168,Action,2014,8.0,1100000.0,James Gunn,Chris Pratt,170000000.0,Marvel Studios,121.0,882.0
+Into the Woods,25/12/2014,Musical,PG,128002372,130894237,Adventure,2014,5.9,135000.0,Rob Marshall,Anna Kendrick,50000000.0,BBL Motion Picture Studios,125.0,
+Maleficent,30/05/2014,Adventure,PG,241407328,249089809,Action,2014,7.0,353000.0,Robert Stromberg,Angelina Jolie,180000000.0,Jolie Pas,97.0,700.0
+Million Dollar Arm,10/05/2014,Drama,PG,36447959,37607865,Biography,2014,7.0,44000.0,Craig Gillespie,Jon Hamm,25000000.0,Walt Disney Pictures,124.0,727.0
+Muppets Most Wanted,21/03/2014,Comedy,PG,51178893,52807594,Adventure,2014,6.4,33000.0,James Bobin,Ricky Gervais,50000000.0,Walt Disney Pictures,107.0,
+Need for Speed,14/03/2014,Action,PG-13,43568507,44955015,Action,2014,6.4,165000.0,Scott Waugh,Aaron Paul,66000000.0,Dreamworks Pictures,132.0,519.0
+The Hundred-Foot Journey,08/08/2014,Romantic Comedy,PG,54235441,55961409,Comedy,2014,7.3,79000.0,Lasse Hallström,Helen Mirren,22000000.0,Amblin Entertainment,122.0,891.0
+Ant-Man,17/07/2015,Action,PG-13,180202163,180202163,Action,2015,7.3,595000.0,Peyton Reed,Paul Rudd,130000000.0,Gary Sanchez Productions,117.0,
+Avengers: Age of Ultron,01/05/2015,Action,PG-13,459005868,459005868,Action,2015,7.3,777000.0,Joss Whedon,Robert Downey Jr.,250000000.0,Marvel Studios,141.0,1077.0
+Bridge of Spies,16/10/2015,Thriller/Suspense,PG-13,72313754,72313754,Drama,2015,7.6,295000.0,Steven Spielberg,Tom Hanks,40000000.0,Dreamworks Pictures,142.0,1392.0
+Cinderella,13/03/2015,Drama,PG,201151353,201151353,Drama,2015,6.9,165000.0,Kenneth Branagh,Lily James,95000000.0,Allison Shearmur Productions,105.0,
+Inside Out,19/06/2015,Adventure,PG,356461711,356461711,Animation,2015,8.1,641000.0,Pete Docter,Amy Poehler,175000000.0,Pixar Animation Studios,95.0,530.0
+"McFarland, USA",20/02/2015,Drama,PG,44480275,44480275,Biography,2015,7.4,36000.0,Niki Caro,Kevin Costner,17000000.0,Mayhem Pictures,129.0,
+The Good Dinosaur,25/11/2015,Adventure,PG,123087120,123087120,Animation,2015,6.7,106000.0,Peter Sohn,Jeffrey Wright,200000000.0,Pixar Animation Studios,93.0,
+Tomorrowland,22/05/2015,Adventure,PG,93436322,93436322,Action,2015,6.4,175000.0,Brad Bird,George Clooney,190000000.0,Walt Disney Pictures,130.0,706.0
+Alice Through the Looking Glass,27/05/2016,Adventure,PG,77042381,77042381,Adventure,2016,6.2,98000.0,James Bobin,Mia Wasikowska,170000000.0,Walt Disney Pictures,113.0,
+Captain America: Civil War,06/05/2016,Action,PG-13,408084349,408084349,Action,2016,7.8,694000.0,Anthony Russo,Chris Evans,250000000.0,Marvel Studios,147.0,947.0
+Doctor Strange,04/11/2016,Adventure,PG-13,232532923,232532923,Action,2016,7.5,628000.0,Scott Derrickson,Benedict Cumberbatch,165000000.0,Marvel Studios,115.0,
+Finding Dory,17/06/2016,Adventure,PG,486295561,486295561,Animation,2016,7.3,250000.0,Andrew Stanton,Ellen DeGeneres,200000000.0,Pixar Animation Studios,97.0,
+Moana,23/11/2016,Adventure,PG,246082029,246082029,Animation,2016,7.6,289000.0,Directors,Auli'i Cravalho,150000000.0,Hurwitz Creative,107.0,
+Rogue One: A Star Wars Story,16/12/2016,Adventure,PG-13,529483936,529483936,Action,2016,7.8,572000.0,Gareth Edwards,Felicity Jones,200000000.0,Lucasfilm,133.0,488.0
+The BFG,01/07/2016,Adventure,PG,55483770,55483770,Adventure,2016,6.4,80000.0,Steven Spielberg,Mark Rylance,140000000.0,Walt Disney Pictures,117.0,
+The Finest Hours,29/01/2016,Thriller/Suspense,PG,27569558,27569558,Action,2016,6.8,63000.0,Craig Gillespie,Chris Pine,80000000.0,Walt Disney Pictures,117.0,621.0
+The Jungle Book,15/04/2016,Adventure,PG,364001123,364001123,Adventure,2016,7.4,264000.0,Jon Favreau,Neel Sethi,175000000.0,Fairview Entertainment,106.0,
+The Light Between Oceans,02/09/2016,Drama,PG-13,12545979,12545979,Drama,2016,7.2,54000.0,Derek Cianfrance,Michael Fassbender,20000000.0,Heyday Films,133.0,817.0
+Zootopia,04/03/2016,Adventure,PG,341268248,341268248,Animation,2016,8.0,450000.0,Byron Howard,Ginnifer Goodwin,150000000.0,Walt Disney Pictures,108.0,

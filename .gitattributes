@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep binary files byte for byte (line-ending conversion corrupts them)
+*.pdf binary
+*.png binary
+*.xlsx binary
+*.docx binary
+*.pptx binary

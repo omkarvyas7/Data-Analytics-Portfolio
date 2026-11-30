@@ -1,4 +1,4 @@
-"""Rebuild every output from data/raw in one command: python src/run_all.py"""
+"""Rebuild every output from the three files in data/raw: python src/run_all.py"""
 from __future__ import annotations
 
 import shutil
@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analysis  # noqa: E402
 import build_db  # noqa: E402
+import build_merge  # noqa: E402
 import make_dashboard  # noqa: E402
 import make_docs  # noqa: E402
 import make_excel  # noqa: E402
@@ -17,7 +18,7 @@ import make_notebook  # noqa: E402
 import run_sql  # noqa: E402
 from common import PROCESSED  # noqa: E402
 
-STEPS = [("clean + statistics", analysis.main), ("SQLite database", build_db.main), ("SQL queries", run_sql.main),
+STEPS = [("merge the raw files", build_merge.main), ("clean + statistics", analysis.main), ("SQLite database", build_db.main), ("SQL queries", run_sql.main),
          ("dashboard extract + charts", make_dashboard.main), ("Excel workbook", make_excel.main),
          ("execute notebook", make_notebook.main), ("memo + README", make_docs.main)]
 

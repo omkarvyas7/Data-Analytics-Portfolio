@@ -1,0 +1,7 @@
+step,rows
+Disney releases (disney_movies_total_gross.csv),579
+Title matches with IMDb file (before any year check),457
+Release years within 1 year,427
+Has a budget,353
+Lead star is in the 500-actor popularity list,153
+One row per title and release year,153

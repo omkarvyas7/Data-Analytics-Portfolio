@@ -85,7 +85,7 @@ def ax_budget_scatter(ax, df, res):
     ax.legend(frameon=False, fontsize=8)
 
 
-def ax_action_effect(ax, coefs):
+def ax_action_effect(ax, coefs, gap):
     rows = [("M1 Action only", "is_action", "No controls"),
             ("M2 Main (controls)", "is_action", "With controls"),
             ("M3 Main excl. Marvel", "is_action", "Controls, no Marvel"),
@@ -99,13 +99,13 @@ def ax_action_effect(ax, coefs):
         col = RED if p < .05 else NAVY
         ax.plot([lo * 100, hi * 100], [yi, yi], color=col, lw=2.5)
         ax.scatter(est * 100, yi, color=col, s=60, zorder=3)
-        ax.text(hi * 100 + 4, yi, f"{est:+.1%}  (p={p:.2f})", va="center", fontsize=9)
+        ax.text(hi * 100 + 4, yi, f"{est:+.1%}  ({'p<0.01' if p < 0.01 else f'p={p:.2f}'})", va="center", fontsize=9)
     ax.axvline(0, color="black", lw=.8)
     ax.set_yticks(y, [d[0] for d in data])
     ax.set_xlabel("Action premium on gross, % (log-gross model, 95% CI, HC3)")
     # the log model compares typical (geometric) gross, so its no-controls figure is not the
-    # +71% gap in simple averages quoted in the README
-    ax.text(0, -0.2, "Log-model estimates. The simple-average gap with no controls is +71% (see README).",
+    # gap in simple averages quoted in the README
+    ax.text(0, -0.2, f"Log-model estimates. The simple-average gap with no controls is {gap:+.0%} (see README).",
             transform=ax.transAxes, fontsize=8, color="#555555")
     ax.set_xlim(-60, max(d[3] for d in data) * 100 + 60)
     ax.set_title("The Action premium goes away once budget is controlled", loc="left", fontweight="bold")
@@ -135,7 +135,7 @@ def dashboard(df, res, coefs, roi):
     fig.suptitle("Disney genre performance: are Action films more successful?", x=.02, ha="left",
                  fontsize=18, fontweight="bold", color=NAVY)
     fig.text(.02, .925, f"Sample: {res['clean_rows']} Disney releases {res['year_min']}-{res['year_max']} with budget data  |  "
-             "Gross = domestic, inflation-adjusted  |  Filters: Decade, Genre, Segment, Budget band",
+             "Gross = domestic, inflation-adjusted  |  Static mock-up; the spec lists the filters for a BI build",
              fontsize=10, color="#444")
     kpis = [("Films analysed", f"{res['clean_rows']}"),
             ("Avg gross, Action", f"${res['mean_gross_action']/1e6:,.0f}M"),
@@ -155,7 +155,7 @@ def dashboard(df, res, coefs, roi):
     gs = fig.add_gridspec(2, 2, left=.14, right=.98, top=.72, bottom=.07, hspace=.45, wspace=.38)
     ax_gross_by_genre(fig.add_subplot(gs[0, 0]), df)
     ax_budget_scatter(fig.add_subplot(gs[0, 1]), df, res)
-    ax_action_effect(fig.add_subplot(gs[1, 0]), coefs)
+    ax_action_effect(fig.add_subplot(gs[1, 0]), coefs, res["mean_gross_action"] / res["mean_gross_non_action"] - 1)
     ax_roi(fig.add_subplot(gs[1, 1]), roi)
     fig.text(.98, .01, "Rendered with matplotlib from dashboard/tableau_extract.csv; layout per dashboard/dashboard_spec.md",
              ha="right", fontsize=8, color="#777")
@@ -169,7 +169,7 @@ def main() -> None:
     build_extract(df, res)
     save_single(ax_gross_by_genre, "chart_gross_by_genre.png", df)
     save_single(ax_budget_scatter, "chart_budget_vs_gross.png", df, res)
-    save_single(ax_action_effect, "chart_action_effect.png", coefs, size=(9, 4.5))
+    save_single(ax_action_effect, "chart_action_effect.png", coefs, res["mean_gross_action"] / res["mean_gross_non_action"] - 1, size=(9, 4.5))
     save_single(ax_roi, "chart_roi_by_genre.png", roi)
     dashboard(df, res, coefs, roi)
     print("extract + 5 PNGs written")

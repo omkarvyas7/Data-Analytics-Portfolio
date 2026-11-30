@@ -1,6 +1,6 @@
 # Dashboard Spec: Returns Program Health (Tableau / QuickSight)
 
-I drew the preview in `screenshots/dashboard.png` with matplotlib from the files in this folder, using the layout below. Anyone rebuilding it in Tableau Public/Desktop or QuickSight should land on the same numbers.
+**Status: design spec for a dashboard that has not been built.** No Tableau or QuickSight workbook exists in this repo. `screenshots/dashboard.png` is a design preview: a matplotlib render of the layout below, drawn from `tableau_extract.csv` and the other CSVs in this folder. The CSVs are real outputs of the pipeline. Anyone building the dashboard in Tableau Public/Desktop or QuickSight from this spec should land on the same numbers.
 
 ## Data sources
 
@@ -49,15 +49,15 @@ RAG (lower better)   = IF [KPI] <= [Target] THEN "Green"
 
 Week (single value, defaults to the latest complete week), Marketplace, Category, Channel (return-rate tile shows "n/a by channel" when Channel is filtered), Initiative (program sheets).
 
-## Refresh cadence
+## Planned refresh (design, not set up)
 
 | Tool | Setup |
 |---|---|
-| Pipeline | `src/run_wbr.py` runs Monday 06:00 (Task Scheduler / cron, see `docs/schedule_refresh.md`) and rewrites the CSVs in this folder |
-| Tableau Server / Cloud | Publish the extract as a data source; schedule an **extract refresh** for Monday 07:00 (after the pipeline). Tableau Bridge is needed if the files live on a private file share. Subscribe WBR attendees to a Monday 08:00 email snapshot |
-| QuickSight | Put the CSVs in S3 (or load into Redshift via the same SQL), create a SPICE dataset, and set a **scheduled refresh** (weekly, Monday 07:00). Use an email report on the dashboard for the 08:00 pre-read. Row-level security on `team` if partner teams should see only their gaps |
+| Pipeline | Planned: a weekly job on Monday 06:00 (example Task Scheduler and cron scripts are in `src/schedule/`; they have never been run on a scheduler, see `docs/schedule_refresh.md`). Today `python src/run_all.py` writes the CSVs in this folder. `src/run_wbr.py` does not rewrite them, so a weekly job would also need to run `make_dashboard.py` or `run_all.py` |
+| Tableau Server / Cloud | Design: publish the extract as a data source and schedule an **extract refresh** for Monday 07:00 (after the pipeline). Tableau Bridge is needed if the files live on a private file share. Subscribe WBR attendees to a Monday 08:00 email snapshot |
+| QuickSight | Design: put the CSVs in S3 (or load into Redshift via the same SQL), create a SPICE dataset, and set a **scheduled refresh** (weekly, Monday 07:00). Use an email report on the dashboard for the 08:00 pre-read. Row-level security on `team` if partner teams should see only their gaps |
 | Tableau Public | Re-upload the extract manually; Public does not support scheduled refresh for file sources |
 
-## Access
+## Access (planned)
 
 Aggregated data only, no customer identifiers. Viewer: program and partner teams. Editor: Data Analyst and BI Engineer. Target parameters are changed only by KPI owners.

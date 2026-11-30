@@ -1,5 +1,6 @@
-"""Write the Tableau extract (dashboard/tableau_extract.csv, one row per return)
-and render the dashboard preview plus supporting charts into screenshots/.
+"""Write the CSV extract (dashboard/tableau_extract.csv, one row per return) for a planned
+Tableau or QuickSight dashboard (not built), and render the matplotlib design preview plus
+supporting charts into screenshots/.
 """
 import sqlite3
 
@@ -138,7 +139,7 @@ def dashboard(m):
                            width_ratios=[1.25, 1, 1.1])
     bot = fig.add_gridspec(1, 2, left=0.15, right=0.97, top=0.36, bottom=0.07, wspace=0.75,
                            width_ratios=[1, 1.25])
-    fig.suptitle("Returns Risk & Bad Debt Dashboard  |  synthetic e-commerce returns, Jan 2024 to Dec 2025",
+    fig.suptitle("Returns Risk & Bad Debt Dashboard (design preview)  |  synthetic e-commerce returns, Jan 2024 to Dec 2025",
                  fontsize=16, fontweight="bold", color=NAVY, x=0.03, ha="left", y=0.975)
     kpis = [
         ("Return rate", f"{m['return_rate'] * 100:.1f}%", f"{m['returns']:,} returns / {m['orders']:,} orders"),
@@ -155,7 +156,8 @@ def dashboard(m):
     draw_patterns(fig.add_subplot(bot[0, 0]))
     draw_policy(fig.add_subplot(bot[0, 1]))
     fig.text(0.03, 0.01, "Data is synthetic (src/generate_data.py). Tiers are scored on Jan 2024-Jun 2025 and tested on "
-             "Jul-Dec 2025. Filters in the Tableau build: region, category, member flag, tier, refund type.",
+             "Jul-Dec 2025. Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md. "
+             "No BI workbook is included.",
              fontsize=8, color=GREY)
     fig.savefig(SHOTS / "dashboard.png", bbox_inches="tight")
     plt.close(fig)

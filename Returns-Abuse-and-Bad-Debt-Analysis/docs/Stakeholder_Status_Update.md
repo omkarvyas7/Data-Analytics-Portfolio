@@ -1,13 +1,15 @@
 # Weekly Status: Returns Risk & Bad Debt Dashboard
 
-Subject: [Status] Returns Risk & Bad Debt Dashboard, week 4 | Overall: GREEN
+Sample document written for this portfolio. The project and its data are synthetic.
+
+Subject: [Status] Returns Risk & Bad Debt Dashboard, week 4 | Overall: AMBER
 
 Hi team,
 
 Quick update on the returns risk and bad debt work.
 
 ## Summary
-Dashboard v1 and the policy what-if model are done, and both reconcile to the SQL outputs. In the July to December 2025 replay, the recommended package would have saved $23,453 (15.2% of loss dollars) and affected 1.18% of good customers. We'd like a pilot decision next week.
+AMBER: analysis and design done, dashboard build not started. The SQL analysis, risk tiers, policy simulation and the Excel what-if model are done and reconcile to the SQL outputs. For the dashboard we have a CSV extract, a build spec and a design preview image; no Tableau or QuickSight workbook exists yet, so Dashboard v1 (planned for week 4) is behind. In the July to December 2025 replay, the recommended package would have saved $23,453 (15.2% of loss dollars) and affected 1.18% of good customers. We'd like a pilot decision next week.
 
 ## Done this week
 - Wrote 12 SQL queries: data quality, return rate, cycle time, bad debt, risk features, risk tiers, cohorts and the policy simulation.
@@ -27,6 +29,7 @@ Dashboard v1 and the policy what-if model are done, and both reconcile to the SQ
 ## Next week
 - Walk Finance through the savings method and the 30-day bad debt rule (Finance partner).
 - Agree on the customer-contact guardrail for the pilot (Customer Experience lead).
+- Pick the BI tool (Tableau or QuickSight) and start the dashboard build from dashboard/dashboard_spec.md.
 - Scope the daily refresh job with the data engineer.
 
 ## Risks and asks

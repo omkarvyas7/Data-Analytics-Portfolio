@@ -117,7 +117,7 @@ def charts(res: dict[str, pd.DataFrame]) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(14, 9))
     for fn, ax in zip([bucket_chart, top_chart, seg_chart, year_chart], axes.flat):
         fn(ax)
-    fig.suptitle("Movie Ratings & Recommender Readiness Dashboard (MovieLens sample)",
+    fig.suptitle("Movie Ratings & Recommender Readiness: Design preview (MovieLens sample)",
                  fontsize=14, fontweight="bold")
     fig.tight_layout()
     fig.savefig(SHOTS / "dashboard.png", dpi=130)

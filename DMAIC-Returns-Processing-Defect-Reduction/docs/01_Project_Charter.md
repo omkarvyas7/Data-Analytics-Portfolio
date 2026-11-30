@@ -45,7 +45,7 @@ Reduce the network disposition defect rate (QA-audited, weekly p-chart) from **6
 | Photo step in grading tool | I | C | C | C | I | R | I | I |
 | Pilot at RC-CENTRAL | A | R | R | C | I | C | C | I |
 | Benefit sizing | I | R | I | I | C | I | I | A |
-| Control plan and dashboard | A | R | C | R | I | C | I | I |
+| Control plan and dashboard requirements | A | R | C | R | I | C | I | I |
 
 R = responsible, A = accountable, C = consulted, I = informed.
 
@@ -57,7 +57,7 @@ R = responsible, A = accountable, C = consulted, I = informed.
 | Measure | 26 Jan to 13 Feb 2026 | Data pipeline (SQL), baseline DPMO and sigma, cycle-time baseline, review of audit cause coding |
 | Analyze | 16 Feb to 27 Feb 2026 | Pareto, fishbone, stratification, logistic regression, value-stream view |
 | Improve | 1 Mar to 30 Apr 2026 | SOP v3.0, checklist and photo step piloted at RC-CENTRAL; two-proportion z-test |
-| Control | 1 May to 30 Jun 2026 | Network rollout, control plan, p-chart and I-MR, dashboard, hand-off to process owner |
+| Control | 1 May to 30 Jun 2026 | Network rollout, control plan, p-chart and I-MR, dashboard requirements and design preview (dashboard build planned, not started), hand-off to process owner |
 
 ## 8. Risks and assumptions
 

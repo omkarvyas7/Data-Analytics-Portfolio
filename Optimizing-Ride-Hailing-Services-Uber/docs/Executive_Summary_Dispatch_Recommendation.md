@@ -5,7 +5,7 @@ Basis: Monte Carlo simulation of 1,000 seeded batching windows (14,795 rider req
 
 ## Recommendation
 
-Replace greedy first-dispatch with batched assignment that minimizes total rider ETA, cap the dispatch radius at 3 miles, and roll the change out through a zone-level pilot tracked on the Dispatch Performance Dashboard. In the simulation this cuts average rider ETA by 23.7% with no change in match rate. With the radius in place it also serves 3.98 percentage points more riders and adds 5.96% modelled contribution.
+Replace greedy first-dispatch with batched assignment that minimizes total rider ETA, cap the dispatch radius at 3 miles, and roll the change out through a proposed zone-level pilot, tracked on a planned Dispatch Performance Dashboard (a design spec and preview exist; the dashboard is not built). In the simulation this cuts average rider ETA by 23.7% with no change in match rate. With the radius in place it also serves 3.98 percentage points more riders and adds 5.96% modelled contribution.
 
 ## The problem with first-dispatch
 
@@ -28,16 +28,19 @@ Replace greedy first-dispatch with batched assignment that minimizes total rider
 - The radius is the main trade-off. At 3 miles batching keeps a 84.54% match rate, close to 86.35% with no radius, at 4.89 minutes average ETA. At 1.5 miles the match rate falls to 64.25%.
 - Maximizing contribution instead of minimizing ETA adds 12.01% contribution over greedy (radius enforced), but average ETA rises 3.66% versus greedy. That is why it is not the default.
 
-## Risks and how the dashboard catches them
+## Risks and how the planned dashboard would catch them
 
-The gap analysis flags 506 of 1,000 windows where batching looks worse on at least one KPI. None of them (0) is a true ETA regression on the same riders. In 255 windows average ETA is higher only because batching served extra riders who would otherwise go unmatched. 85 have a longer p90 tail with a better average, and 166 earn less contribution because the objective ignores fare. The dashboard labels each flag by cause, so operations can tell these apart from a real regression before deciding to roll back.
+The gap analysis flags 506 of 1,000 windows where batching looks worse on at least one KPI. None of them (0) is a true ETA regression on the same riders. In 255 windows average ETA is higher only because batching served extra riders who would otherwise go unmatched. 85 have a longer p90 tail with a better average, and 166 earn less contribution because the objective ignores fare. The planned dashboard would label each flag by cause, so operations could tell these apart from a real regression before deciding to roll back.
 
-## Proposed plan
+## Proposed plan (planned, not started)
 
-1. Weeks 1-2: agree KPI definitions and guardrails (avg ETA, p90 ETA, match rate, unmatched riders, share of drivers matched, contribution) with Finance and Dispatch engineering.
-2. Weeks 3-6: switch-back pilot in a set of zones, comparing batched min-ETA with a 3-mile radius against current first-dispatch. Review the dashboard daily.
-3. Week 7: go or no-go. Go if p90 ETA improves, match rate does not drop, and no zone shows a true regression for 3 consecutive days.
-4. After launch: test a contribution-weighted objective, but only in zones where ETA is already within target.
+The weeks below match the milestone table in the requirements doc. None of these steps has happened.
+
+1. Weeks 1-2: agree requirements, KPI definitions and guardrails (avg ETA, p90 ETA, match rate, unmatched riders, share of drivers matched, contribution) with Finance and Dispatch engineering.
+2. Weeks 3-4: build the Dispatch Performance Dashboard on the simulated extract and test it with operations leads.
+3. Weeks 5-8: switch-back pilot in a set of zones, comparing batched min-ETA with a 3-mile radius against current first-dispatch. Review the dashboard daily.
+4. Week 9: go or no-go. Go if p90 ETA improves, match rate does not drop, and no zone shows a true regression for 3 consecutive days.
+5. After a go decision: test a contribution-weighted objective, but only in zones where ETA is already within target.
 
 ## Assumptions and limits
 

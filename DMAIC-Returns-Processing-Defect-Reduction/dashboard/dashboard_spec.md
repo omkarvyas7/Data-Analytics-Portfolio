@@ -1,6 +1,8 @@
-# Dashboard Spec: Disposition Quality Control Dashboard
+# Dashboard Design Spec: Disposition Quality Control Dashboard
 
-Written for Tableau Public or Desktop. The same fields and calcs carry over to Amazon QuickSight. Data comes from `dashboard/tableau_extract.csv` (daily aggregate) and `dashboard/tableau_defects_extract.csv` (one row per audited defect, with its cause code). The Tableau workbook isn't in the repo. `screenshots/dashboard.png` is a matplotlib mock-up of this layout. Requirements are in `docs/04_Requirements_Disposition_QC_Dashboard.md`. Data is synthetic.
+This is a design spec for a dashboard that has not been built. No Tableau or QuickSight workbook exists. `screenshots/dashboard.png` is a design preview: a matplotlib render of this layout, drawn from `dashboard/tableau_extract.csv`.
+
+The spec is written for Tableau Public or Desktop, and the same fields and calcs would carry over to Amazon QuickSight. The CSV extracts are `dashboard/tableau_extract.csv` (daily aggregate) and `dashboard/tableau_defects_extract.csv` (one row per audited defect, with its cause code). Draft requirements are in `docs/04_Requirements_Disposition_QC_Dashboard.md`. Data is synthetic.
 
 ## Data source
 
@@ -63,12 +65,12 @@ Parameter: `Target Defect Rate` (float, default 0.035).
 | 7 | Pilot before / after | Grouped bar | is_pilot_site x phase x Defect Rate | Caption shows the z-test p-value from `data/processed/hypothesis_tests.csv` |
 | 8 | Cycle time | Line | op_date x Mean Cycle Hrs | Reference line at 48 h SLA, I-MR limits from `data/processed/imr_chart_data.csv` |
 
-## Dashboard layout
+## Planned dashboard layout
 
-KPI tiles across the top. The p-chart takes two-thirds of the middle row, with the Pareto next to it. The bottom row has site comparison, recovery $ and pilot before/after. Filters sit on the right: date range, site, shift, category, phase. Clicking a site bar filters every sheet, and clicking a Pareto bar filters the p-chart to that cause.
+KPI tiles across the top. The p-chart takes two-thirds of the middle row, with the Pareto next to it. The bottom row has site comparison, recovery $ and pilot before/after. In the design, filters sit on the right (date range, site, shift, category, phase), clicking a site bar would filter every sheet, and clicking a Pareto bar would filter the p-chart to that cause.
 
-## Refresh cadence
+## Planned refresh cadence (design, not running)
 
-- Extract refresh daily at 05:00 local from the returns data mart (in this repo: `python src/run_all.py`).
-- Weekly PDF subscription to site managers every Monday at 08:00.
-- Only the process owner recalculates control limits, and only after a documented process change such as a new SOP version.
+- Planned: extract refresh daily at 05:00 local from a returns data mart. In this repo the extract is rebuilt by hand with `python src/run_all.py`; no scheduled refresh exists.
+- Planned: weekly PDF subscription to site managers every Monday at 08:00.
+- Only the process owner would recalculate control limits, and only after a documented process change such as a new SOP version.

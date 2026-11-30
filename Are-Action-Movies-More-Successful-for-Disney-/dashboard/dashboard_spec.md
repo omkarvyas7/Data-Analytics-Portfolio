@@ -1,9 +1,12 @@
-# Dashboard spec: Disney genre performance
+# Dashboard design spec (not built): Disney genre performance
 
-One page for the green-light committee. It answers "Is Action a safer bet?" and lets people filter by
-genre, budget band and franchise. It's meant to be rebuilt in Tableau Public (or QuickSight) from
-`dashboard/tableau_extract.csv`. The image in `screenshots/dashboard.png` is a matplotlib render of
-this layout, not a Tableau screenshot.
+Design spec for a dashboard that has not been built. No Tableau or QuickSight workbook exists.
+A design preview image exists: `screenshots/dashboard.png` is a matplotlib render of this layout,
+drawn from `dashboard/tableau_extract.csv`. It is not a Tableau screenshot.
+
+The planned dashboard is one page for the green-light committee. It would answer "Is Action a safer
+bet?" and let people filter by genre, budget band and franchise. It is designed to be built in
+Tableau Public (or QuickSight) from `dashboard/tableau_extract.csv`.
 
 ## Data source
 | Item | Value |
@@ -12,7 +15,7 @@ this layout, not a Tableau screenshot.
 | Produced by | `src/make_dashboard.py` (called from `src/run_all.py`) |
 | Grain | film |
 | Money fields | domestic gross and production budget, inflation-adjusted with Disney's own factor |
-| Refresh | on demand when the source CSVs change. Rebuilt by `python src/run_all.py` |
+| Refresh | the CSV extract is rebuilt on demand by `python src/run_all.py`. No scheduled refresh exists |
 
 Main columns: `title`, `release_year`, `decade`, `disney_genre`, `imdb_genre`, `segment`
 (Marvel / Action (non-Marvel) / Other genres), `budget_band` (Low/Mid/High terciles), `star_bucket`,
@@ -42,7 +45,7 @@ Main columns: `title`, `release_year`, `decade`, `disney_genre`, `imdb_genre`, `
 4. Return per budget dollar: `Pooled ROI` by genre with a reference line at 1.0.
 5. Drill-down: film table sorted by `gross_vs_expected`, for post-mortems.
 
-## Filters (all sheets)
+## Filters (all sheets, planned)
 Decade, Disney genre, Segment, Budget band, Star bucket, MPAA rating.
 
 ## Notes

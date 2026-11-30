@@ -135,7 +135,7 @@ CELLS = [
        "* Add the control-chart rule to the WBR: flag any week above the UCL for refund cycle time at the "
        "marketplace x channel grain. A single-segment shift would then show up in week 1 instead of after the "
        "program KPI has already crossed target.\n"
-       "* Track transit and processing days separately in the dashboard (calculated fields in `dashboard/dashboard_spec.md`).\n"
+       "* Track transit and processing days separately in the planned dashboard (calculated fields in `dashboard/dashboard_spec.md`).\n"
        "* Keep R05 on the WBR risk table until US Mail-in transit is back within the baseline control limits for 2 consecutive weeks."),
     code("con.close()"),
 ]

@@ -1,6 +1,8 @@
 # Business Requirements Document: Disposition Quality Control Dashboard
 
-Version 1.0 | Owner: Project Lead (Data Analyst, Returns Quality) | Status: Approved for build | Data is synthetic.
+Owner: Project Lead (Data Analyst, Returns Quality) | Status: Draft v1.0 | Data is synthetic.
+
+The dashboard described here has not been built. `screenshots/dashboard.png` is a design preview (a matplotlib render of the layout in `dashboard/dashboard_spec.md`), and `dashboard/tableau_extract.csv` is the CSV extract a Tableau or QuickSight build would use. No BI workbook is included.
 
 ## 1. Background
 
@@ -51,8 +53,8 @@ Non-goals:
 | FR-8 | Show dock-to-disposition cycle time (mean, p50, p90, p95) and % over the 48-hour SLA, with an I-MR chart of the daily mean. | Percentiles match `sql/05_cycle_time_percentiles.sql`; I-MR limits use 2.66 x MR-bar. |
 | FR-9 | Show a pilot / before-after panel comparing any site's selected period with a reference period, with a two-proportion z-test p-value. | For RC-CENTRAL baseline vs pilot the panel shows p = 4.5e-11, matching `data/processed/hypothesis_tests.csv`. |
 | FR-10 | Provide filters: date range, site, shift, category, phase, tenure band. | Every panel respects every filter; filter state persists in a shared URL. |
-| FR-11 | Refresh daily by 06:00 local time; show the data-as-of timestamp. | Refresh log shows success for 20 of 20 business days in UAT. |
-| FR-12 | Email a weekly PDF snapshot to site managers every Monday 08:00 with any red flags listed first. | Subscription delivers to the distribution list in UAT. |
+| FR-11 | Refresh daily by 06:00 local time; show the data-as-of timestamp. | During the planned 20-business-day UAT, the refresh log must show success on every day. |
+| FR-12 | Email a weekly PDF snapshot to site managers every Monday 08:00 with any red flags listed first. | During the planned UAT, the subscription must deliver to the distribution list. |
 
 ## 6. Metric definitions
 
@@ -75,7 +77,7 @@ Non-goals:
 - Stage-time table at unit grain (`data/raw/unit_cycle_stages.csv`).
 - Audit table with audited disposition and defect cause code (`data/raw/audits.csv`).
 - Associate dimension with hire date for tenure bands (`data/raw/associates.csv`).
-- Daily extract for the BI tool: `dashboard/tableau_extract.csv` (day x site x shift x category).
+- CSV extract and build spec for a Tableau or QuickSight dashboard (not built): `dashboard/tableau_extract.csv` (day x site x shift x category) and `dashboard/dashboard_spec.md`.
 - New field requested: checklist completion flag from the grading tool (owner: Software Development Engineer).
 
 ## 8. Assumptions
@@ -98,12 +100,14 @@ Non-goals:
 2. Does Finance want leakage valued at resale price or at net recovery after channel fees?
 3. Can the photo images be sampled into the audit tool to speed up remote audits?
 
-## 11. Timeline and milestones
+## 11. Planned timeline and milestones
 
-| Milestone | Date |
-|---|---|
-| Requirements sign-off | 8 May 2026 |
-| Data mart tables and extract | 22 May 2026 |
-| Dashboard build complete | 5 Jun 2026 |
-| UAT with 4 site managers | 8 to 19 Jun 2026 |
-| Go-live and weekly email | 22 Jun 2026 |
+These are planned target dates. None of the milestones below has happened: the requirements are a draft and the dashboard build has not started.
+
+| Milestone | Planned date | Status |
+|---|---|---|
+| Requirements sign-off | 8 May 2026 | Planned |
+| Data mart tables and extract | 22 May 2026 | Planned (a CSV extract exists in this repo) |
+| Dashboard build | 5 Jun 2026 | Planned, not started |
+| UAT with 4 site managers | 8 to 19 Jun 2026 | Planned |
+| Target launch and first weekly email | 22 Jun 2026 | Planned |

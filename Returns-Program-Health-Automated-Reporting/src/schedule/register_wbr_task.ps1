@@ -1,4 +1,5 @@
-# Register the weekly WBR refresh in Windows Task Scheduler (run once, as the report owner).
+# EXAMPLE ONLY. Never registered or run on a scheduler.
+# Registers the weekly WBR run in Windows Task Scheduler (run once, as the report owner).
 # Runs every Monday at 06:00, after the Sunday 23:59 data load, so the pre-read is ready by 08:00.
 $repo = Resolve-Path "$PSScriptRoot\..\.."
 $action = New-ScheduledTaskAction -Execute "powershell.exe" `

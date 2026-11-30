@@ -1,8 +1,9 @@
-# Dispatch Performance Dashboard: build spec (Tableau Public / QuickSight)
+# Dispatch Performance Dashboard: design spec (Tableau Public / QuickSight)
 
-`screenshots/dashboard.png` is a matplotlib render of this layout from `src/make_dashboard.py`,
-not a screenshot of a published Tableau workbook. To rebuild it in Tableau Public or QuickSight,
-use the extracts below. The reasoning behind each view is in
+This is a design spec for a dashboard that has not been built. No BI workbook is included.
+`screenshots/dashboard.png` is a design preview: a matplotlib render of this layout from
+`src/make_dashboard.py`, drawn from `dashboard/tableau_extract.csv`. To build it in Tableau Public
+or QuickSight, use the extracts below. The reasoning behind each view is in
 `docs/Requirements_Dispatch_Performance_Dashboard.md`.
 
 ## Data sources
@@ -47,7 +48,7 @@ Keep the ratios rider-weighted (SUM / SUM). An AVG of per-window averages won't 
 
 ## Filters (apply to all sheets using `tableau_extract.csv`)
 
-Protocol, Radius policy, MDR miles, Supply segment, Dispatch method. Production version adds Date and Zone.
+Protocol, Radius policy, MDR miles, Supply segment, Dispatch method. A production build would add Date and Zone.
 
 ## Layout
 
@@ -57,8 +58,9 @@ Gap list on a second dashboard tab.
 
 ## Refresh cadence
 
-The simulation extract is rebuilt whenever you run `python src/run_all.py`. In production it would
-refresh daily (incremental) by 07:00 local time from dispatch event logs (FR8 in the requirements doc).
+The simulation extract is rebuilt whenever you run `python src/run_all.py`. No refresh is scheduled.
+Planned design for a production build: daily incremental refresh by 07:00 local time from dispatch
+event logs (FR8 in the requirements doc).
 
 ## Colours
 

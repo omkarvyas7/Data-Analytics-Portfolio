@@ -1,10 +1,10 @@
-"""Write the Tableau/QuickSight extract and render the dashboard preview + README screenshots.
+"""Write the CSV extract for a Tableau/QuickSight dashboard (not built) and render the design preview + README screenshots.
 
 Outputs
   dashboard/tableau_extract.csv          tidy weekly extract (sql/11_tableau_extract.sql)
   dashboard/kpi_weekly_long.csv          week x KPI with target and RAG (for KPI tiles / trend sheet)
   dashboard/program_health.csv           initiative RAG table for the BI program-health sheet
-  screenshots/dashboard.png              matplotlib preview of the dashboard layout in dashboard_spec.md
+  screenshots/dashboard.png              design preview: matplotlib render of the layout in dashboard_spec.md (not a BI tool)
   screenshots/*.png                      key charts copied from the WBR run
   screenshots/wbr_pdf_page1.png          rasterised page 1 of reports/WBR_<week>.pdf (pypdfium2)
 """
@@ -48,9 +48,9 @@ def dashboard_png(res, week, path):
     gs = fig.add_gridspec(3, 8, height_ratios=[0.75, 2.1, 2.7], hspace=0.45, wspace=0.35,
                           left=0.04, right=0.985, top=0.9, bottom=0.05)
     wk_end = (date.fromisoformat(week) + timedelta(days=6)).isoformat()
-    fig.text(0.04, 0.955, "Returns Program Health Dashboard", fontsize=18, weight="bold", color="#232F3E")
-    fig.text(0.04, 0.927, f"Week {week} to {wk_end}  |  Filters: Marketplace = All, Category = All, Channel = All  |  "
-             "Preview rendered with matplotlib from dashboard/*.csv following dashboard/dashboard_spec.md (synthetic data)",
+    fig.text(0.04, 0.955, "Design preview: Returns Program Health Dashboard", fontsize=18, weight="bold", color="#232F3E")
+    fig.text(0.04, 0.927, f"Week {week} to {wk_end}  |  Design preview: matplotlib render of dashboard/dashboard_spec.md, "
+             "drawn from dashboard/tableau_extract.csv. No BI workbook is included. Synthetic data.",
              fontsize=9, color="#616161")
     kpi_tiles(fig, [gs[0, j] for j in range(8)], res["kpi_rag"], res["kpi_summary"])
     rag = dict(zip(res["kpi_rag"]["kpi"], res["kpi_rag"]["rag"]))

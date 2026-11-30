@@ -1,10 +1,12 @@
-# Stakeholder Alignment Meeting Notes: Returns Program WBR
+# Stakeholder Alignment Meeting Notes: Returns Program WBR (sample)
+
+> Sample document written for this portfolio. The project and its data are synthetic. These notes are a point-in-time sample: action items show their status on the meeting date and are not updated afterwards.
 
 **Date:** 2026-11-03 (Tuesday) &nbsp; **Duration:** 45 min &nbsp; **Pre-read:** `reports/WBR_2026-10-26.pdf`
 
 **Attendees (roles):** Director, Returns Experience & ReCommerce (chair); ReCommerce Program Manager; Data Analyst, Returns Analytics (notes); Reverse Logistics Program Manager; Transportation Manager; Returns Experience Product Manager; Software Development Manager; Returns Operations Manager; Disposition Program Manager; Risk & Abuse Prevention Manager; Finance partner.
 
-> These notes are a sample written for this portfolio project. Numbers come from the synthetic-data WBR for the week of 2026-10-26.
+Numbers come from the synthetic-data WBR for the week of 2026-10-26.
 
 ## 1. Headline review
 
@@ -31,7 +33,7 @@
 
 ## 4. Action items
 
-| # | Action | Owner (role) | Due | Status |
+| # | Action | Owner (role) | Due | Status on meeting date |
 |---|---|---|---|---|
 | A1 | Assign mitigation and present carrier SLA plan for R05 | Transportation Manager | 2026-11-10 | Open |
 | A2 | Define pilot eligibility rule and abuse guardrail for refund-at-first-scan | Risk & Abuse Prevention Manager | 2026-11-06 | Open |
@@ -44,4 +46,4 @@
 
 ## 5. Next WBR
 
-2026-11-10. Pre-read published Monday 08:00 by the scheduled pipeline run for week 2026-11-02.
+Planned for 2026-11-10. The pre-read would come from the next weekly pipeline run. That week is not in the sample data, and no follow-up meeting is recorded here.

@@ -1,6 +1,7 @@
-﻿"""Write the Tableau/QuickSight extract and matplotlib renders of the dashboard and charts.
+﻿"""Write the CSV extract for a planned Tableau or QuickSight dashboard (not built) and matplotlib
+renders of the charts and a dashboard design preview.
 
-The PNGs follow the layout in dashboard/dashboard_spec.md. They are not Tableau screenshots.
+The PNGs follow the layout in dashboard/dashboard_spec.md. They are not BI tool screenshots.
 """
 import matplotlib
 
@@ -137,10 +138,10 @@ def main():
     tail = dist[dist["eta_bucket"] == "5. 12+ min"].set_index("protocol")["pct_of_matched"]
     tail_b, tail_g = tail["batched_min_eta"], tail["greedy_first_dispatch"]
     fig = plt.figure(figsize=(16, 10))
-    fig.suptitle("Dispatch Performance Dashboard  |  1,000 simulated batching windows (seed 42)",
+    fig.suptitle("Dispatch Performance Dashboard: design preview  |  1,000 simulated batching windows (seed 42)",
                  fontsize=16, fontweight="bold", x=0.02, ha="left", color="#1F3A5F")
-    fig.text(0.02, 0.935, "Filters: Protocol  |  Radius policy  |  MDR miles  |  Supply segment        "
-                          "Source: dashboard/tableau_extract.csv (simulated data, not company data)",
+    fig.text(0.02, 0.935, "Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, "
+                          "drawn from dashboard/tableau_extract.csv (simulated data). No BI workbook is included.",
              fontsize=9, color="#555555")
     tiles = [
         ("Avg rider ETA (batched, no radius)", f"{k.loc['batched_min_eta','avg_eta_min']:.2f} min",

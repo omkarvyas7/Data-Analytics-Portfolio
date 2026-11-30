@@ -1,9 +1,11 @@
 # Business Requirements Document: Returns Program Health Dashboard and Automated WBR
 
+> Sample document written for this portfolio. The project and its data are synthetic. This BRD is a draft and has not been through sponsor approval.
+
 | Field | Value |
 |---|---|
 | Document owner | Data Analyst, Returns & ReCommerce Analytics |
-| Status | Approved for build (v1.0) |
+| Status | Draft v1.0 (not approved) |
 | Business sponsor | Director, Returns Experience & ReCommerce |
 | Last updated | 2026-11-01 |
 | Related artifacts | `sql/`, `src/run_wbr.py`, `excel/Program_Tracker.xlsx`, `dashboard/dashboard_spec.md` |
@@ -19,11 +21,11 @@ Leaders need a single, automated weekly view that answers three questions: (1) a
 ## 3. Goals and non-goals
 
 **Goals**
-- G1. Publish the WBR (Excel workbook + PDF pre-read) automatically every Monday by 08:00 local, with zero manual data steps.
+- G1. Produce the WBR (Excel workbook + PDF pre-read) with one command and no manual data steps, so it is ready by Monday 08:00 local when run on a weekly schedule.
 - G2. Show every KPI vs target with WoW, YoY, trailing-4-week average and a documented RAG rule.
 - G3. Roll up program health (schedule variance, milestones at risk, blocked dependencies, open High risks) per initiative.
 - G4. Produce a gap list that routes each miss to an owning team with a specific ask and due date.
-- G5. Provide a Tableau/QuickSight-ready extract so the same numbers drive the interactive dashboard.
+- G5. Provide a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), so the same numbers can drive an interactive dashboard.
 
 **Non-goals**
 - Real-time (intra-day) monitoring; the grain is weekly.
@@ -78,8 +80,8 @@ Leaders need a single, automated weekly view that answers three questions: (1) a
 
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| NFR-1 Refresh SLA | Source data lands by Sunday 23:59; WBR artifacts published by Monday 08:00 local. | Scheduled task at 06:00; run time under 5 minutes (current run is a few seconds). |
-| NFR-2 Reliability | A failed run alerts the owner and never publishes partial output silently. | Non-zero exit code on failure; scheduler sends failure notice; previous week's file stays in place. |
+| NFR-1 Refresh SLA | Source data lands by Sunday 23:59; WBR artifacts ready by Monday 08:00 local. | Planned: a scheduled task at 06:00 (example scripts in `src/schedule/`, never run on a scheduler); run time under 5 minutes (current run is a few seconds). |
+| NFR-2 Reliability | A failed run alerts the owner and never publishes partial output silently. | Non-zero exit code on failure; a scheduler (planned) sends the failure notice; previous week's file stays in place. |
 | NFR-3 Data quality | Duplicates, key casing, sign errors and missing scans are handled by rule and logged. | `data/processed/data_quality_log.csv` written each run; zero duplicate keys at daily grain after cleaning. |
 | NFR-4 Reproducibility | Any past week can be regenerated from raw data. | `run_wbr.py --week <past Monday>` reproduces that week's numbers. |
 | NFR-5 Access | Aggregated, non-customer data only. Dashboard viewers: program team and partner teams; edit rights on targets restricted to KPI owners. | No customer identifiers in any extract; target changes go through the KPI owner. |
@@ -136,16 +138,18 @@ Data cleaning rules applied this run: 45 duplicate rows removed, 60 marketplace 
 2. Does finance want recovery rate on refund value or on original sale price?
 3. Which partner teams need row-level security in the BI tool versus a shared view?
 
-## 13. Timeline and milestones
+## 13. Timeline and milestones (planned)
 
-| Milestone | Target date | Exit criteria |
-|---|---|---|
-| Requirements sign-off | 2026-09-25 | This BRD approved by sponsor and KPI owners |
-| SQL layer and data-quality rules | 2026-10-09 | `sql/00-11` reviewed; DQ log in place |
-| Excel + PDF WBR automated | 2026-10-23 | FR-1 to FR-12 pass for 3 back-tested weeks |
-| BI dashboard live (Tableau/QuickSight) | 2026-11-06 | FR-13; extract refresh scheduled |
-| First automated WBR | 2026-11-02 | Run for week 2026-10-26; artifacts in `excel/` and `reports/` |
-| Retire manual WBR | 2026-11-30 | Four consecutive on-time automated WBRs |
+Target dates are the plan in this draft. The last column says what exists in this repo today.
+
+| Milestone | Target date | Exit criteria | In this repo today |
+|---|---|---|---|
+| Requirements sign-off | 2026-09-25 | This BRD approved by sponsor and KPI owners | Not done. This BRD is a draft. |
+| SQL layer and data-quality rules | 2026-10-09 | `sql/00-11` reviewed; DQ log in place | SQL and DQ log are written; no formal review. |
+| Excel + PDF WBR built | 2026-10-23 | FR-1 to FR-12 pass for 3 back-tested weeks | One command writes the Excel and PDF for the sample week 2026-10-26. Back-testing 3 weeks has not been done. |
+| Dashboard build (Tableau/QuickSight) | 2026-11-06 | FR-13; extract refresh scheduled | Not built. The CSV extract (FR-13) and a build spec exist, plus a design preview image. |
+| First scheduled WBR | 2026-11-02 | Run for week 2026-10-26; artifacts in `excel/` and `reports/` | Run by hand for week 2026-10-26. No scheduler is set up. |
+| Retire manual WBR | 2026-11-30 | Four consecutive on-time automated WBRs | Planned. Not started. |
 
 ## Appendix: example output (week of 2026-10-26)
 

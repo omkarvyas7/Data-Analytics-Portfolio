@@ -1,6 +1,8 @@
 # Program Plan: Returns Experience and ReCommerce Initiatives (FY26 H2)
 
-Status as of 2026-11-01. Source of truth: `excel/Program_Tracker.xlsx`; roll-up logic in `sql/06_program_health_initiative.sql`.
+> Sample document written for this portfolio. The project and its data are synthetic.
+
+Sample status snapshot as of 2026-11-01, taken from the synthetic program data in `data/raw/` (milestones, risks, issues). The same data is loaded into `excel/Program_Tracker.xlsx`; roll-up logic is in `sql/06_program_health_initiative.sql`. Milestone statuses below describe the made-up program at that date. They are not live tracking.
 
 ## 1. Objectives
 
@@ -14,7 +16,7 @@ Each initiative is tied to one KPI it is supposed to move:
 | INI-4 Return reason capture redesign | Customer contacts per return | 0.192 | 0.180 |
 | INI-5 Liquidation partner onboarding | Recovery rate | 38.6% | 36.0% |
 
-## 2. Current health
+## 2. Health in the sample snapshot
 
 | Initiative | Team | Done | At risk | Blocked | Max slip (d) | Open High risks | RAG |
 |---|---|---|---|---|---|---|---|
@@ -26,9 +28,9 @@ Each initiative is tied to one KPI it is supposed to move:
 
 2 initiatives are Red (Drop-off point expansion, Return reason capture redesign). 6 milestones are at risk and 3 are blocked by a dependency. The critical path runs through M402 (QR label and reason-code API), 63 days late with a forecast of 2026-11-13; it blocks drop-off Wave 2 (M304) and two reason-capture milestones.
 
-## 3. Governance and cadence
+## 3. Governance and cadence (proposed)
 
-- Weekly WBR (Tuesday, 45 min): sponsor, initiative owners, finance partner. Pre-read is `reports/WBR_<week>.pdf`, published Monday 08:00.
+- Weekly WBR (Tuesday, 45 min): sponsor, initiative owners, finance partner. The pre-read is `reports/WBR_<week>.pdf`, planned to go out Monday 08:00 once the pipeline is scheduled.
 - Tracker cut-off: owners update status, % complete and forecast dates by Friday 17:00.
 - Monthly business review: re-baseline requests, target changes, resourcing.
 - Change control: a milestone date moves only with the owner's forecast and a reason in the issue log; targets change only with KPI-owner sign-off.
@@ -81,7 +83,7 @@ R = responsible, A = accountable, C = consulted, I = informed.
 | M504 | INI-5 | Auction price floors and recovery tracking | Finance Partner | 2026-11-20 | 2026-11-20 | On Track | 0 | Green |
 | M505 | INI-5 | Partner 3 onboarding (apparel bulk lots) | Disposition Program Manager | 2026-12-18 | 2026-12-18 | On Track | 0 | Green |
 
-Slip = actual or forecast end minus planned end (or days overdue when no forecast). RAG rules: Red if Blocked, blocked by dependency, or slip > 21 days; Amber if At Risk, slip > 7 days, or the planned start has passed without a start.
+Statuses are the sample snapshot as of 2026-11-01 (synthetic data). Slip = actual or forecast end minus planned end (or days overdue when no forecast). RAG rules: Red if Blocked, blocked by dependency, or slip > 21 days; Amber if At Risk, slip > 7 days, or the planned start has passed without a start.
 
 ## 6. Risk register
 
@@ -98,7 +100,7 @@ Slip = actual or forecast end minus planned end (or days overdue when no forecas
 | R09 | INI-5 | EU partner recovery below business case | 2 | 4 | 8 | Closed | Disposition Program Manager | Auction floor pricing pilot | 2026-10-09 |
 | R10 | INI-5 | Liquidation lot quality disputes delay payment | 3 | 2 | 6 | Open | Finance Partner | Standard lot manifest and photo audit | 2026-12-18 |
 
-Severity = likelihood x impact (1-5 each). High >= 15. 2 High risks (R04, R05) have no mitigation recorded or are past their close date and are escalated on the WBR.
+Severity = likelihood x impact (1-5 each). High >= 15. 2 High risks (R04, R05) have no mitigation recorded or are past their close date, so the WBR flags them for escalation.
 
 ## 7. Dependencies
 
@@ -117,4 +119,4 @@ Severity = likelihood x impact (1-5 each). High >= 15. 2 High risks (R04, R05) h
 - Analyze: driver decomposition (`sql/05`, `notebooks/analysis.ipynb`) separates rate vs mix and transit vs processing.
 - Improve: gap list (`sql/10`) assigns countermeasures with owners and dates.
 - Control: the WBR itself; RAG persistence (weeks missed of last 4) shows whether a fix held.
-- Waste removed from the reporting process: manual copy-paste of four spreadsheets (about one analyst-day per week) replaced by one scheduled command.
+- Waste removed from the reporting process: manual copy-paste of four spreadsheets (about one analyst-day per week) replaced by one command (scheduling it is a planned step).

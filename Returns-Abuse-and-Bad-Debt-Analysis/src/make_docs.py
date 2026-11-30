@@ -148,7 +148,9 @@ def brd(m):
     P = m["params"]
     return f"""# Business Requirements Document: Returns Risk & Bad Debt Dashboard
 
-Version 1.0 | Owner: Returns Analytics (Data Analyst) | Status: Draft for review
+Version 1.0 | Owner: Returns Analytics (Data Analyst) | Status: Draft v1.0 (not reviewed or approved)
+
+Sample document written for this portfolio. The project and its data are synthetic. The dashboard in this BRD has not been built: there is a CSV extract, a design spec (dashboard/dashboard_spec.md) and a design preview image (screenshots/dashboard.png).
 
 ## 1. Background
 Most members get instant refunds, meaning the refund is issued before the item arrives back. It keeps returns fast for the customer. Over 24 months of synthetic program data, customers returned {m['returns']:,} of {m['orders']:,} orders ({m['return_rate'] * 100:.1f}%) and filed {m['inr_claims']:,} item-not-received (INR) claims. Refunds where the item never came back within {P['BAD_DEBT_DAYS']} days add up to {usd(m['bad_debt_dollars'])} ({m['bad_debt_pct']:.2f}% of refund dollars), and {m['bad_debt_instant_share'] * 100:.0f}% of that is on instant refunds. There is no shared view today that ties return behavior and refund type to loss, so policy discussions run on anecdotes.
@@ -176,7 +178,7 @@ Non-goals
 | ReCommerce Program Manager | Resale recovery and grading inputs | | | X | |
 | Finance partner | Bad debt accounting, savings sign-off | | | X | |
 | Customer Experience lead | Good-customer impact, messaging | | | X | |
-| Data engineer | Data pipeline, scheduled refresh | X | | | |
+| Data engineer | Data pipeline, planned daily refresh | X | | | |
 | Risk and Abuse Investigator | Reviews High-tier and INR cluster queues | | | | X |
 
 ## 5. Functional requirements
@@ -213,7 +215,7 @@ Non-goals
 - Sources: customers, orders, returns, refunds, carrier scans (daily snapshots). Keys: customer_id, order_id, return_id, refund_id.
 - History: at least 24 months, so two Q4 peaks are covered. Features use an 18-month scoring window and a 6-month performance window.
 - Quality rules (sql/01): drop exact duplicates, exclude non-positive prices, map null reason codes to "unknown", exclude orphan returns.
-- Extract: dashboard/tableau_extract.csv, one row per return, refreshed daily.
+- Extract: dashboard/tableau_extract.csv, one row per return. Today it is rebuilt by hand with `python src/run_all.py`; the daily refresh in FR-9 is a requirement, not yet in place.
 
 ## 8. Assumptions
 - Receipt-before-refund prevents the full refund only when the item never arrives or arrives empty / wrong.
@@ -226,7 +228,7 @@ Non-goals
 |---|---|---|
 | Good customers lose instant refund and complain | CX and retention | Cap affected good customers at 2%, offer an appeal path, watch contact rate weekly |
 | Abusers adapt (new accounts, new addresses) | Savings decay | Re-score monthly, keep the new-account and address-cluster rules |
-| Synthetic assumptions differ from live data | Wrong sizing | Pilot in one region with a holdout before full launch |
+| Synthetic assumptions differ from real data | Wrong sizing | Pilot in one region with a holdout before full launch |
 | Restocking fee seen as unfair | Brand risk | Limit to repeat "no longer needed" returns, write clear policy text |
 
 ## 10. Open questions
@@ -235,15 +237,15 @@ Non-goals
 3. Who owns the INR cluster investigation queue and its SLA?
 4. Is the {P['BAD_DEBT_DAYS']}-day bad debt rule aligned with Finance write-off timing?
 
-## 11. Timeline and milestones
-| Milestone | Target | Exit criteria |
-|---|---|---|
-| Requirements sign-off | Week 1 | BRD approved by Returns Operations Manager and Finance partner |
-| Data pipeline and extract | Week 2-3 | Daily extract passes DQ checks |
-| Dashboard v1 (FR-1 to FR-5) | Week 4 | Stakeholder walkthrough, numbers reconciled to SQL |
-| Policy what-if (FR-6, FR-8) | Week 5 | Finance validates savings logic |
-| Pilot recommended policy | Week 6-13 | One-region pilot with control group |
-| Readout and scale decision | Week 14 | Pilot results versus G4 |
+## 11. Timeline and milestones (planned)
+| Milestone | Planned target | Status | Exit criteria |
+|---|---|---|---|
+| Requirements sign-off | Week 1 | Planned (BRD is a draft) | BRD approved by Returns Operations Manager and Finance partner |
+| Data pipeline and extract | Week 2-3 | Planned (CSV extract built by run_all.py, no daily job) | Daily extract passes DQ checks |
+| Dashboard v1 (FR-1 to FR-5) | Week 4 | Planned, not started (design preview only) | Stakeholder walkthrough, numbers reconciled to SQL |
+| Policy what-if (FR-6, FR-8) | Week 5 | Planned (Excel what-if model built, Finance review not held) | Finance validates savings logic |
+| Pilot recommended policy | Week 6-13 | Proposed | One-region pilot with control group |
+| Readout and scale decision | Week 14 | Planned | Pilot results versus G4 |
 """
 
 
@@ -253,6 +255,8 @@ def memo(m):
     return f"""# Policy Recommendation Memo: Reducing Refund Abuse and Bad Debt
 
 To: Returns Operations Manager, Finance partner, Customer Experience lead | From: Returns Analytics | Data: synthetic, Jan 2024 to Dec 2025
+
+Sample document written for this portfolio. The project and its data are synthetic.
 
 ## Recommendation
 We recommend a targeted package instead of a blanket change. It has three parts. High-risk customers move from instant refund to refund-on-receipt. Repeat returners pay a {P['RESTOCK_FEE_RATE'] * 100:.0f}% restocking fee on "no longer needed" returns. Item-not-received claims from flagged multi-account addresses go to investigation before they are paid. Replayed on July to December 2025, the package would have saved **{usd(m['s7_saved'])} ({m['s7_pct_loss']:.1f}% of loss dollars)** and affected **{m['s7_good_affected']:,} good customers ({m['s7_pct_good']:.2f}%)**. Ending instant refunds for everyone saves more ({usd(m['s4_saved'])}), but it slows refunds for {m['s4_pct_good']:.1f}% of good customers. We don't think that trade is worth making.
@@ -272,8 +276,8 @@ Customers earn points for behavior we can see in the prior 18 months: a 90-day r
 
 ## Customer impact and safeguards
 - Affected good customers still get a full refund. It arrives about {m['avg_days_standard']:.0f} days later instead of the same day.
-- Tiers are reviewed monthly. A customer with no loss event for six months goes back to Low.
-- Every policy has an appeal path through customer service.
+- Under the proposal, tiers are reviewed monthly and a customer with no loss event for six months goes back to Low.
+- Each policy in the package includes an appeal path through customer service.
 
 ## Decision requested and next steps
 1. Approve a 12-week pilot of the package in one region with a matched control region.
@@ -287,14 +291,16 @@ All figures come from a synthetic dataset built for this analysis, so treat the 
 def status(m):
     return f"""# Weekly Status: Returns Risk & Bad Debt Dashboard
 
-Subject: [Status] Returns Risk & Bad Debt Dashboard, week 4 | Overall: GREEN
+Sample document written for this portfolio. The project and its data are synthetic.
+
+Subject: [Status] Returns Risk & Bad Debt Dashboard, week 4 | Overall: AMBER
 
 Hi team,
 
 Quick update on the returns risk and bad debt work.
 
 ## Summary
-Dashboard v1 and the policy what-if model are done, and both reconcile to the SQL outputs. In the July to December 2025 replay, the recommended package would have saved {usd(m['s7_saved'])} ({m['s7_pct_loss']:.1f}% of loss dollars) and affected {m['s7_pct_good']:.2f}% of good customers. We'd like a pilot decision next week.
+AMBER: analysis and design done, dashboard build not started. The SQL analysis, risk tiers, policy simulation and the Excel what-if model are done and reconcile to the SQL outputs. For the dashboard we have a CSV extract, a build spec and a design preview image; no Tableau or QuickSight workbook exists yet, so Dashboard v1 (planned for week 4) is behind. In the July to December 2025 replay, the recommended package would have saved {usd(m['s7_saved'])} ({m['s7_pct_loss']:.1f}% of loss dollars) and affected {m['s7_pct_good']:.2f}% of good customers. We'd like a pilot decision next week.
 
 ## Done this week
 - Wrote 12 SQL queries: data quality, return rate, cycle time, bad debt, risk features, risk tiers, cohorts and the policy simulation.
@@ -314,6 +320,7 @@ Dashboard v1 and the policy what-if model are done, and both reconcile to the SQ
 ## Next week
 - Walk Finance through the savings method and the {m['params']['BAD_DEBT_DAYS']}-day bad debt rule (Finance partner).
 - Agree on the customer-contact guardrail for the pilot (Customer Experience lead).
+- Pick the BI tool (Tableau or QuickSight) and start the dashboard build from dashboard/dashboard_spec.md.
 - Scope the daily refresh job with the data engineer.
 
 ## Risks and asks
@@ -331,9 +338,11 @@ def readme(m):
 
 I wanted to know which return behaviors actually cost an e-commerce returns program money, and whether those losses can be cut without making things worse for the customers who aren't doing anything wrong. Instant refunds were the obvious suspect. They are part of the story, but it turns out a small group of customers matters more than the refund type.
 
-Built with SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib) and Excel (SUMIFS, COUNTIFS, XLOOKUP, INDEX/MATCH, a what-if sheet). There's also a Tableau-ready extract and a few Word/PDF write-ups.
+Built with SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib) and Excel (SUMIFS, COUNTIFS, XLOOKUP, INDEX/MATCH, a what-if sheet). There's also a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), and a few Word/PDF write-ups.
 
-![Returns Risk & Bad Debt Dashboard](screenshots/dashboard.png)
+![Returns Risk & Bad Debt Dashboard design preview](screenshots/dashboard.png)
+
+*Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.*
 
 ## What I found
 - Bad debt lands mostly on instant refunds. {usd(m['bad_debt_dollars'])} was refunded on items that still hadn't come back 30 days later ({m['bad_debt_pct']:.2f}% of refund dollars). {m['bad_debt_instant_share'] * 100:.0f}% of that was instant refunds, which go bad at {m['bad_debt_pct_instant']:.2f}% compared with {m['bad_debt_pct_standard']:.2f}% for standard ones.
@@ -352,7 +361,7 @@ I loosely followed DMAIC.
 2. Measure: data-quality checks and cleaning (sql/01-02), then baselines for return rate, cycle time and bad debt (sql/03-06).
 3. Analyze: built customer features with 90-day rolling windows (sql/07) and turned them into a points score and tiers (sql/08). Looked at abuse patterns and signup cohorts (sql/12, sql/10), then tested the tiers on months the score never saw (src/stats_analysis.py).
 4. Improve: replayed seven policy scenarios and compared $ saved with good customers affected (sql/11). The Excel workbook lets you change the thresholds and watch the numbers move.
-5. Control: a dashboard spec with a refresh schedule and a data-quality panel, a weekly status note, and a pilot plan with guardrails.
+5. Control: a dashboard design spec with a planned refresh schedule and a data-quality panel (the dashboard itself is not built), a sample weekly status note, and a proposed pilot plan with guardrails.
 
 ## What's in the repo
 | Piece | Where |
@@ -361,9 +370,9 @@ I loosely followed DMAIC.
 | Statistical checks: chi-square, two-proportion z-tests, logistic regression with odds ratios | [src/stats_analysis.py](src/stats_analysis.py) |
 | Notebook that walks through the analysis | [notebooks/analysis.ipynb](notebooks/analysis.ipynb) |
 | Excel what-if model (Policy What-If, Summary, Monthly, Tier Lookup tabs) | [excel/Returns_Risk_Model.xlsx](excel/Returns_Risk_Model.xlsx) |
-| Dashboard extract, layout spec and a preview render | [dashboard/](dashboard), [screenshots/dashboard.png](screenshots/dashboard.png) |
+| CSV extract and build spec for a Tableau or QuickSight dashboard (not built), plus a design preview render | [dashboard/](dashboard), [screenshots/dashboard.png](screenshots/dashboard.png) |
 | Requirements doc with goals, RACI, testable requirements and metric definitions | [docs/BRD_Returns_Risk_Dashboard.md](docs/BRD_Returns_Risk_Dashboard.md) (+ .docx) |
-| Policy memo and a weekly status note | [docs/Policy_Recommendation_Memo.md](docs/Policy_Recommendation_Memo.md) (+ .docx, .pdf), [docs/Stakeholder_Status_Update.md](docs/Stakeholder_Status_Update.md) |
+| Policy memo and a sample weekly status note | [docs/Policy_Recommendation_Memo.md](docs/Policy_Recommendation_Memo.md) (+ .docx, .pdf), [docs/Stakeholder_Status_Update.md](docs/Stakeholder_Status_Update.md) |
 | Condition grading and resale recovery by reason code | sql/04 |
 | Raw synthetic CSVs, query outputs and metrics.json | data/raw/, data/processed/ |
 | One-command rebuild | src/run_all.py |

@@ -2,9 +2,11 @@
 
 I wanted to know which return behaviors actually cost an e-commerce returns program money, and whether those losses can be cut without making things worse for the customers who aren't doing anything wrong. Instant refunds were the obvious suspect. They are part of the story, but it turns out a small group of customers matters more than the refund type.
 
-Built with SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib) and Excel (SUMIFS, COUNTIFS, XLOOKUP, INDEX/MATCH, a what-if sheet). There's also a Tableau-ready extract and a few Word/PDF write-ups.
+Built with SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib) and Excel (SUMIFS, COUNTIFS, XLOOKUP, INDEX/MATCH, a what-if sheet). There's also a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), and a few Word/PDF write-ups.
 
-![Returns Risk & Bad Debt Dashboard](screenshots/dashboard.png)
+![Returns Risk & Bad Debt Dashboard design preview](screenshots/dashboard.png)
+
+*Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.*
 
 ## What I found
 - Bad debt lands mostly on instant refunds. $80,032 was refunded on items that still hadn't come back 30 days later (2.77% of refund dollars). 73% of that was instant refunds, which go bad at 3.61% compared with 1.69% for standard ones.
@@ -23,7 +25,7 @@ I loosely followed DMAIC.
 2. Measure: data-quality checks and cleaning (sql/01-02), then baselines for return rate, cycle time and bad debt (sql/03-06).
 3. Analyze: built customer features with 90-day rolling windows (sql/07) and turned them into a points score and tiers (sql/08). Looked at abuse patterns and signup cohorts (sql/12, sql/10), then tested the tiers on months the score never saw (src/stats_analysis.py).
 4. Improve: replayed seven policy scenarios and compared $ saved with good customers affected (sql/11). The Excel workbook lets you change the thresholds and watch the numbers move.
-5. Control: a dashboard spec with a refresh schedule and a data-quality panel, a weekly status note, and a pilot plan with guardrails.
+5. Control: a dashboard design spec with a planned refresh schedule and a data-quality panel (the dashboard itself is not built), a sample weekly status note, and a proposed pilot plan with guardrails.
 
 ## What's in the repo
 | Piece | Where |
@@ -32,9 +34,9 @@ I loosely followed DMAIC.
 | Statistical checks: chi-square, two-proportion z-tests, logistic regression with odds ratios | [src/stats_analysis.py](src/stats_analysis.py) |
 | Notebook that walks through the analysis | [notebooks/analysis.ipynb](notebooks/analysis.ipynb) |
 | Excel what-if model (Policy What-If, Summary, Monthly, Tier Lookup tabs) | [excel/Returns_Risk_Model.xlsx](excel/Returns_Risk_Model.xlsx) |
-| Dashboard extract, layout spec and a preview render | [dashboard/](dashboard), [screenshots/dashboard.png](screenshots/dashboard.png) |
+| CSV extract and build spec for a Tableau or QuickSight dashboard (not built), plus a design preview render | [dashboard/](dashboard), [screenshots/dashboard.png](screenshots/dashboard.png) |
 | Requirements doc with goals, RACI, testable requirements and metric definitions | [docs/BRD_Returns_Risk_Dashboard.md](docs/BRD_Returns_Risk_Dashboard.md) (+ .docx) |
-| Policy memo and a weekly status note | [docs/Policy_Recommendation_Memo.md](docs/Policy_Recommendation_Memo.md) (+ .docx, .pdf), [docs/Stakeholder_Status_Update.md](docs/Stakeholder_Status_Update.md) |
+| Policy memo and a sample weekly status note | [docs/Policy_Recommendation_Memo.md](docs/Policy_Recommendation_Memo.md) (+ .docx, .pdf), [docs/Stakeholder_Status_Update.md](docs/Stakeholder_Status_Update.md) |
 | Condition grading and resale recovery by reason code | sql/04 |
 | Raw synthetic CSVs, query outputs and metrics.json | data/raw/, data/processed/ |
 | One-command rebuild | src/run_all.py |

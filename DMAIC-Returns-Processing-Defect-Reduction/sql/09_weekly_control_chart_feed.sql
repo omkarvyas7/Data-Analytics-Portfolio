@@ -1,5 +1,5 @@
 -- 09_weekly_control_chart_feed.sql
--- Weekly network feed for the p-chart, the Excel KPI tracker and the dashboard (Control).
+-- Weekly network feed for the p-chart, the Excel KPI tracker and the planned dashboard (Control).
 -- One row per Monday-start week: units, audits, defects, p, cycle time, recovery rate, waste and complaints.
 -- Partial first and last weeks get partial_week_flag = 1 so the charts can drop them.
 WITH u AS (

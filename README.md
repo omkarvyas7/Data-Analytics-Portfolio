@@ -26,7 +26,7 @@ Each folder stands on its own: README, SQL, Python, Excel workbook, docs and cha
 |---|---|
 | SQL (CTEs, window functions, program health queries) | `*/sql/` in any of the first five projects |
 | Excel models (SUMIFS, XLOOKUP, what-if tabs, charts) | `*/excel/` |
-| Dashboards (Tableau / QuickSight-ready extracts and layout specs) | `*/dashboard/` and `*/screenshots/` |
+| Dashboard design specs, CSV extracts and design previews (no BI workbook is built) | `*/dashboard/` and `*/screenshots/` |
 | Requirement documents | `Returns-Abuse-and-Bad-Debt-Analysis/docs/BRD_Returns_Risk_Dashboard.md`, `Returns-Program-Health-Automated-Reporting/docs/BRD_Returns_Program_Health_Dashboard.md` |
 | DMAIC write-up, charter, control plan | `DMAIC-Returns-Processing-Defect-Reduction/docs/` |
 | Memos for non-technical readers | `Returns-Abuse-and-Bad-Debt-Analysis/docs/Policy_Recommendation_Memo.md`, `Are-Action-Movies-More-Successful-for-Disney-/docs/Executive_Summary.md` |

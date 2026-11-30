@@ -1,4 +1,4 @@
-"""Write the dashboard extract, the PNG charts and a matplotlib preview of the dashboard.
+"""Write the dashboard CSV extract, the PNG charts and a matplotlib design preview of the dashboard.
 
 Outputs
   dashboard/tableau_extract.csv            one row per film, with the model prediction
@@ -6,7 +6,7 @@ Outputs
   screenshots/chart_budget_vs_gross.png
   screenshots/chart_action_effect.png
   screenshots/chart_roi_by_genre.png
-  screenshots/dashboard.png                matplotlib render of the dashboard layout in dashboard_spec.md
+  screenshots/dashboard.png                design preview: matplotlib render of the layout in dashboard_spec.md
 """
 from __future__ import annotations
 
@@ -132,10 +132,10 @@ def save_single(fn, name, *args, size=(8, 5)):
 
 def dashboard(df, res, coefs, roi):
     fig = plt.figure(figsize=(16, 10), facecolor="#f5f6f8")
-    fig.suptitle("Disney genre performance: are Action films more successful?", x=.02, ha="left",
+    fig.suptitle("Disney genre performance: are Action films more successful? (Design preview)", x=.02, ha="left",
                  fontsize=18, fontweight="bold", color=NAVY)
     fig.text(.02, .925, f"Sample: {res['clean_rows']} Disney releases {res['year_min']}-{res['year_max']} with budget data  |  "
-             "Gross = domestic, inflation-adjusted  |  Static mock-up; the spec lists the filters for a BI build",
+             "Gross = domestic, inflation-adjusted  |  Design preview, not a BI dashboard",
              fontsize=10, color="#444")
     kpis = [("Films analysed", f"{res['clean_rows']}"),
             ("Avg gross, Action", f"${res['mean_gross_action']/1e6:,.0f}M"),
@@ -157,7 +157,7 @@ def dashboard(df, res, coefs, roi):
     ax_budget_scatter(fig.add_subplot(gs[0, 1]), df, res)
     ax_action_effect(fig.add_subplot(gs[1, 0]), coefs, res["mean_gross_action"] / res["mean_gross_non_action"] - 1)
     ax_roi(fig.add_subplot(gs[1, 1]), roi)
-    fig.text(.98, .01, "Rendered with matplotlib from dashboard/tableau_extract.csv; layout per dashboard/dashboard_spec.md",
+    fig.text(.98, .01, "Design preview rendered with matplotlib from dashboard/tableau_extract.csv; layout per dashboard/dashboard_spec.md. No BI workbook is included.",
              ha="right", fontsize=8, color="#777")
     fig.savefig(SHOTS / "dashboard.png", dpi=110, facecolor=fig.get_facecolor())
     plt.close(fig)

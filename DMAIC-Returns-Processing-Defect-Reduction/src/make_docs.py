@@ -131,7 +131,7 @@ Reduce the network disposition defect rate (QA-audited, weekly p-chart) from **{
 | Photo step in grading tool | I | C | C | C | I | R | I | I |
 | Pilot at RC-CENTRAL | A | R | R | C | I | C | C | I |
 | Benefit sizing | I | R | I | I | C | I | I | A |
-| Control plan and dashboard | A | R | C | R | I | C | I | I |
+| Control plan and dashboard requirements | A | R | C | R | I | C | I | I |
 
 R = responsible, A = accountable, C = consulted, I = informed.
 
@@ -143,7 +143,7 @@ R = responsible, A = accountable, C = consulted, I = informed.
 | Measure | 26 Jan to 13 Feb 2026 | Data pipeline (SQL), baseline DPMO and sigma, cycle-time baseline, review of audit cause coding |
 | Analyze | 16 Feb to 27 Feb 2026 | Pareto, fishbone, stratification, logistic regression, value-stream view |
 | Improve | 1 Mar to 30 Apr 2026 | SOP v3.0, checklist and photo step piloted at RC-CENTRAL; two-proportion z-test |
-| Control | 1 May to 30 Jun 2026 | Network rollout, control plan, p-chart and I-MR, dashboard, hand-off to process owner |
+| Control | 1 May to 30 Jun 2026 | Network rollout, control plan, p-chart and I-MR, dashboard requirements and design preview (dashboard build planned, not started), hand-off to process owner |
 
 ## 8. Risks and assumptions
 
@@ -217,7 +217,9 @@ Data is synthetic. The VOC below is simulated. It draws on four sources: resale 
 def requirements(f: dict) -> str:
     return f"""# Business Requirements Document: Disposition Quality Control Dashboard
 
-Version 1.0 | Owner: Project Lead (Data Analyst, Returns Quality) | Status: Approved for build | Data is synthetic.
+Owner: Project Lead (Data Analyst, Returns Quality) | Status: Draft v1.0 | Data is synthetic.
+
+The dashboard described here has not been built. `screenshots/dashboard.png` is a design preview (a matplotlib render of the layout in `dashboard/dashboard_spec.md`), and `dashboard/tableau_extract.csv` is the CSV extract a Tableau or QuickSight build would use. No BI workbook is included.
 
 ## 1. Background
 
@@ -268,8 +270,8 @@ Non-goals:
 | FR-8 | Show dock-to-disposition cycle time (mean, p50, p90, p95) and % over the 48-hour SLA, with an I-MR chart of the daily mean. | Percentiles match `sql/05_cycle_time_percentiles.sql`; I-MR limits use 2.66 x MR-bar. |
 | FR-9 | Show a pilot / before-after panel comparing any site's selected period with a reference period, with a two-proportion z-test p-value. | For RC-CENTRAL baseline vs pilot the panel shows p = {f['pilot_p']:.1e}, matching `data/processed/hypothesis_tests.csv`. |
 | FR-10 | Provide filters: date range, site, shift, category, phase, tenure band. | Every panel respects every filter; filter state persists in a shared URL. |
-| FR-11 | Refresh daily by 06:00 local time; show the data-as-of timestamp. | Refresh log shows success for 20 of 20 business days in UAT. |
-| FR-12 | Email a weekly PDF snapshot to site managers every Monday 08:00 with any red flags listed first. | Subscription delivers to the distribution list in UAT. |
+| FR-11 | Refresh daily by 06:00 local time; show the data-as-of timestamp. | During the planned 20-business-day UAT, the refresh log must show success on every day. |
+| FR-12 | Email a weekly PDF snapshot to site managers every Monday 08:00 with any red flags listed first. | During the planned UAT, the subscription must deliver to the distribution list. |
 
 ## 6. Metric definitions
 
@@ -292,7 +294,7 @@ Non-goals:
 - Stage-time table at unit grain (`data/raw/unit_cycle_stages.csv`).
 - Audit table with audited disposition and defect cause code (`data/raw/audits.csv`).
 - Associate dimension with hire date for tenure bands (`data/raw/associates.csv`).
-- Daily extract for the BI tool: `dashboard/tableau_extract.csv` (day x site x shift x category).
+- CSV extract and build spec for a Tableau or QuickSight dashboard (not built): `dashboard/tableau_extract.csv` (day x site x shift x category) and `dashboard/dashboard_spec.md`.
 - New field requested: checklist completion flag from the grading tool (owner: Software Development Engineer).
 
 ## 8. Assumptions
@@ -315,15 +317,17 @@ Non-goals:
 2. Does Finance want leakage valued at resale price or at net recovery after channel fees?
 3. Can the photo images be sampled into the audit tool to speed up remote audits?
 
-## 11. Timeline and milestones
+## 11. Planned timeline and milestones
 
-| Milestone | Date |
-|---|---|
-| Requirements sign-off | 8 May 2026 |
-| Data mart tables and extract | 22 May 2026 |
-| Dashboard build complete | 5 Jun 2026 |
-| UAT with 4 site managers | 8 to 19 Jun 2026 |
-| Go-live and weekly email | 22 Jun 2026 |
+These are planned target dates. None of the milestones below has happened: the requirements are a draft and the dashboard build has not started.
+
+| Milestone | Planned date | Status |
+|---|---|---|
+| Requirements sign-off | 8 May 2026 | Planned |
+| Data mart tables and extract | 22 May 2026 | Planned (a CSV extract exists in this repo) |
+| Dashboard build | 5 Jun 2026 | Planned, not started |
+| UAT with 4 site managers | 8 to 19 Jun 2026 | Planned |
+| Target launch and first weekly email | 22 Jun 2026 | Planned |
 """
 
 
@@ -337,9 +341,9 @@ Control limits below come from the Control period (May to June 2026) unless stat
 
 | # | Metric (CTQ) | Target / spec | Control limits | Frequency and method | Owner | Reaction plan |
 |---|---|---|---|---|---|---|
-| 1 | Network disposition defect rate (audited) | <= {pct(f['target_defect_rate'])} | p-chart: CL {pct(f['pchart_control_pbar'], 2)}, UCL {pct(f['ctl_ucl_avg_n'], 2)}, LCL {pct(f['ctl_lcl_avg_n'], 2)} at n = {f['ctl_nbar']:.0f} | Weekly, p-chart on dashboard | Returns QA Manager | Point above UCL or 7 weeks above CL: raise audit rate to 25% at the affected site for 1 week, Pareto the new defects, root cause in 48 h, correct SOP or retrain |
+| 1 | Network disposition defect rate (audited) | <= {pct(f['target_defect_rate'])} | p-chart: CL {pct(f['pchart_control_pbar'], 2)}, UCL {pct(f['ctl_ucl_avg_n'], 2)}, LCL {pct(f['ctl_lcl_avg_n'], 2)} at n = {f['ctl_nbar']:.0f} | Weekly, p-chart in the Excel tracker (planned dashboard once built) | Returns QA Manager | Point above UCL or 7 weeks above CL: raise audit rate to 25% at the affected site for 1 week, Pareto the new defects, root cause in 48 h, correct SOP or retrain |
 | 2 | Site defect rate | <= 4.0% per site, 4-week rolling | p-chart per site (4-week window) | Weekly | Returns Operations Manager (site) | Site above UCL: shift-lead huddle, side-by-side grading calibration with QA |
-| 3 | Defect rate, associates with tenure < 30 days | <= 6.0% | Monthly attribute chart | Monthly | Learning & Development | Above target: extend buddy period to 4 weeks; restrict new hires from Electronics grading until certified |
+| 3 | Defect rate, associates with tenure < 30 days | <= 6.0% | Monthly attribute chart | Monthly | Learning & Development | Above target: review new-hire defects with L&D and decide whether to fund the proposed buddy period and Electronics certification (proposed, not implemented) |
 | 4 | Photo step compliance | >= 95% (Control actual {pct(f['photo']['Control'])}) | Lower limit 93% | Daily, grading-tool report | Returns Operations Manager | Below 93% on any shift: station check (camera, UI), shift-lead follow-up same day |
 | 5 | Checklist completion (new grading-tool field) | >= 98% | Lower limit 95% | Daily | Software Development Engineer (feed), site ops (behaviour) | Field missing: fix feed within 2 business days; low completion: coach at start-of-shift |
 | 6 | Mean dock-to-disposition hours (daily) | <= 12 h | I-MR: X-bar {f['imr_ctl_xbar_hrs']:.1f} h, UCL {f['imr_ctl_ucl_hrs']:.1f} h, LCL {f['imr_ctl_lcl_hrs']:.1f} h | Daily, I-MR chart | Returns Operations Manager | Above UCL 2 days in a row: open overflow grading stations, pull flex labor; at backlog index > 1.1, add a second QA audit pass for Electronics |
@@ -353,11 +357,15 @@ Control limits below come from the Control period (May to June 2026) unless stat
 - Grading SOP v3.0 with the open-box / electronics visual grading matrix (owner: Returns QA Manager, with the version number and effective date tracked in `sop_versions`).
 - 8-point grading checklist embedded in the grading tool.
 - Mandatory photo capture before a disposition can be submitted.
-- New-hire onboarding: 2-week buddy period and Electronics certification.
+
+## Proposed, not implemented
+
+- New-hire onboarding: 2-week buddy period and Electronics certification. Recommended in the DMAIC report but not piloted and not part of standard work.
+- Disposition Quality Control Dashboard: requirements (`docs/04`) and a design preview exist; the dashboard has not been built.
 
 ## Hand-off
 
-The Project Lead hands the dashboard, SQL (`sql/`), weekly feed (`sql/09_weekly_control_chart_feed.sql`) and this plan to the Returns QA Manager on 30 June 2026. The project closes when 8 weeks of Control data stay in statistical control; the Control period had {f['pchart_control_signals']} out-of-control signals in {f['pchart_control_weeks']} full weeks.
+The Project Lead hands the dashboard requirements and design spec, the Excel tracker, SQL (`sql/`), weekly feed (`sql/09_weekly_control_chart_feed.sql`) and this plan to the Returns QA Manager on 30 June 2026. The project closes when 8 weeks of Control data stay in statistical control; the Control period had {f['pchart_control_signals']} out-of-control signals in {f['pchart_control_weeks']} full weeks.
 """
 
 
@@ -387,7 +395,7 @@ Project: Returns Disposition Defect Reduction (DMAIC). Data is synthetic.
 | Tollgate review | Sponsor, site managers, Finance | Project Lead | End of each DMAIC phase | Meeting + 2-page doc | Phase findings, decisions, next steps |
 | Weekly status | Core team | Project Lead | Weekly | Email (5 bullets) | Done, next, risks, asks |
 | Pilot daily stand-up | RC-CENTRAL ops, QA | Returns Operations Manager | Daily during pilot | 15-min floor huddle | Yesterday's audit results, issues with checklist / photo step |
-| Weekly quality scorecard | Site managers, shift leads | Returns QA Manager | Weekly (Monday) | Dashboard + PDF email | p-chart, Pareto, site/shift RAG |
+| Weekly quality scorecard | Site managers, shift leads | Returns QA Manager | Weekly (Monday) | Excel tracker + PDF email (planned dashboard once built) | p-chart, Pareto, site/shift RAG |
 | Executive summary | Sponsor and leadership | Project Lead | Monthly | 1-page narrative | Defect rate, recovery $, waste, decisions needed |
 | Close-out and hand-off | All stakeholders | Project Lead + Returns QA Manager | Once (30 Jun 2026) | Meeting + DMAIC report | Results, control plan, owner sign-off |
 
@@ -461,9 +469,11 @@ Decisions requested:
 
 1. Approve SOP v3.0, the checklist and the photo step as permanent standard work.
 2. Fund a 2-week buddy period for Q4 seasonal hires. This is recommended but was not piloted.
-3. Make the Returns QA Manager the owner of the control plan and dashboard.
+3. Make the Returns QA Manager the owner of the control plan and of the planned dashboard.
 
-![Dashboard preview](../screenshots/dashboard.png)
+![Dashboard design preview](../screenshots/dashboard.png)
+
+Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.
 
 ## 1. Define
 
@@ -553,7 +563,7 @@ Decisions requested:
 
 ![Capability](../screenshots/cycle_time_capability.png)
 
-**Control plan, dashboard and hand-off.** See `docs/06_Control_Plan.md` (10 metrics with limits, owners and reaction plans) and `docs/04_Requirements_Disposition_QC_Dashboard.md`. The weekly feed is `sql/09_weekly_control_chart_feed.sql`, and the Excel tracker is `excel/DMAIC_Defect_Tracker.xlsx`.
+**Control plan, dashboard requirements and hand-off.** See `docs/06_Control_Plan.md` (10 metrics with limits, owners and reaction plans) and `docs/04_Requirements_Disposition_QC_Dashboard.md` (draft requirements; the dashboard has not been built, and `screenshots/dashboard.png` is a design preview). The weekly feed is `sql/09_weekly_control_chart_feed.sql`, and the Excel tracker is `excel/DMAIC_Defect_Tracker.xlsx`.
 
 ## 6. Financial impact (method)
 
@@ -573,9 +583,11 @@ def readme(f: dict) -> str:
 
 When a returned item is graded wrong, it goes to the wrong place. A resellable item ends up in liquidation or the shredder, or a used one gets sold as new and comes back with a complaint. I wanted to run a full Lean Six Sigma DMAIC project on that problem, from the charter to the control plan, and see how far the disposition defect rate could come down.
 
-The six dispositions are new, open-box, refurbish, liquidate, recycle and destroy. I used SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib), Excel (COUNTIFS/SUMIFS, INDEX-MATCH, XLOOKUP, conditional formatting, a scenario tab), a Tableau/QuickSight extract, Word/PDF write-ups and a Jupyter notebook.
+The six dispositions are new, open-box, refurbish, liquidate, recycle and destroy. I used SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib), Excel (COUNTIFS/SUMIFS, INDEX-MATCH, XLOOKUP, conditional formatting, a scenario tab), a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), Word/PDF write-ups and a Jupyter notebook.
 
-![Disposition Quality Control Dashboard](screenshots/dashboard.png)
+![Dashboard design preview](screenshots/dashboard.png)
+
+Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.
 
 ## What I found
 
@@ -613,8 +625,8 @@ Also: [fishbone](docs/fishbone_ishikawa.png), [I-MR chart](screenshots/imr_chart
 | Improve: pilot vs comparison sites | `sql/08_pilot_pre_post.sql`, `data/processed/hypothesis_tests.csv` |
 | Control: control plan, weekly p-chart feed, communication plan | `docs/06_Control_Plan.*`, `sql/09_weekly_control_chart_feed.sql`, `docs/07_Stakeholder_Communication_Plan.*` |
 | Full write-up with an executive summary | `docs/05_DMAIC_Report.md` / `.docx` / `.pdf` |
-| Dashboard requirements doc with acceptance criteria and metric definitions | `docs/04_Requirements_Disposition_QC_Dashboard.*` |
-| Dashboard extract, spec and preview image | `dashboard/`, `screenshots/dashboard.png` |
+| Dashboard requirements doc (draft) with acceptance criteria and metric definitions | `docs/04_Requirements_Disposition_QC_Dashboard.*` |
+| Dashboard CSV extract, design spec and design preview (dashboard not built, no BI workbook) | `dashboard/`, `screenshots/dashboard.png` |
 | Excel tracker: COUNTIFS/SUMIFS pivots, INDEX-MATCH and XLOOKUP, p-chart limit formulas, RAG formatting, scenario tab | `excel/DMAIC_Defect_Tracker.xlsx` |
 
 ## Running it
@@ -628,7 +640,7 @@ pip install -r requirements.txt
 python src/run_all.py
 ```
 
-`run_all.py` rebuilds everything in order: data, SQLite database, SQL outputs, stats and charts, the Excel workbook, the dashboard extract and preview, the docs, and the executed notebook. The SQL is written for SQLite but sticks to CTEs and window functions, so moving it to Redshift or Postgres mostly means changing the date functions (the SQL headers note where).
+`run_all.py` rebuilds everything in order: data, SQLite database, SQL outputs, stats and charts, the Excel workbook, the dashboard CSV extract and design preview, the docs, and the executed notebook. The SQL is written for SQLite but sticks to CTEs and window functions, so moving it to Redshift or Postgres mostly means changing the date functions (the SQL headers note where).
 
 ## About the data
 

@@ -1,5 +1,7 @@
 # Stakeholder Communication Plan and Escalation Path
 
+> Sample document written for this portfolio. The project and its data are synthetic. The cadence below is a proposed plan, not a record of meetings held.
+
 Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Program Manager, with the Data Analyst for WBR content.
 
 ## 1. Principles
@@ -8,7 +10,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 - Lead with the decision needed, then the data. Write for a reader who has two minutes.
 - Bad news travels fast: a Red KPI or a blocked dependency is communicated the day it is known, not held for the WBR.
 
-## 2. Audiences and cadence
+## 2. Audiences and cadence (proposed)
 
 | Audience | What they need | Channel | Cadence | Owner |
 |---|---|---|---|---|
@@ -16,7 +18,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 | Initiative owners (5 teams) | Their KPIs, milestones, gaps due | Excel WBR (Gap List filtered by team) | Weekly | Data Analyst |
 | Partner teams (Risk & Abuse, Transportation, Vendor Mgmt, Finance) | Asks routed to them, due dates | Email digest of their gap-list rows | Weekly, Monday | ReCommerce PgM |
 | Engineering (SDM, Data Engineer) | Blockers on the critical path, data issues | Sprint sync + ticket | Weekly + ad hoc | Returns Experience Product Manager |
-| Operations site leaders | Processing, grading and disposition KPIs | Dashboard (Tableau/QuickSight) | Daily view, weekly summary | Returns Operations Manager |
+| Operations site leaders | Processing, grading and disposition KPIs | Dashboard (planned, not built; see `dashboard/dashboard_spec.md`) | Daily view, weekly summary | Returns Operations Manager |
 | Finance partner | Recovery $ and cost per return | Monthly business review | Monthly | Data Analyst |
 
 ## 3. Message templates
@@ -36,9 +38,9 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 | L2 Sponsor | Red KPI 2+ consecutive weeks, blocked dependency, slip > 21 days, or High risk without mitigation | Director, Returns Experience & ReCommerce | At the WBR, or within 1 business day if urgent | WBR escalations section |
 | L3 Leadership | Customer-impacting incident, policy or abuse exposure, or a launch date at risk | Sponsor escalates to the VP-level business owner | Same day | Written 1-page escalation |
 
-Current escalations (week of 2026-10-26): 6 P1 gaps across 4 teams, including 2 High risks without mitigation (R04, R05) and M402, 63 days late, blocking 3 milestones.
+Example escalations from the sample week (2026-10-26): 6 P1 gaps across 4 teams, including 2 High risks without mitigation (R04, R05) and M402, 63 days late, blocking 3 milestones.
 
 ## 5. Feedback loop
 
 - After each WBR, the program manager sends decisions and action items within 24 hours (see `docs/meeting_notes_stakeholder_alignment.md` for the format).
-- Quarterly survey of WBR readers: is the pre-read useful, what is missing, what can be cut.
+- Proposed: a quarterly survey of WBR readers: is the pre-read useful, what is missing, what can be cut.

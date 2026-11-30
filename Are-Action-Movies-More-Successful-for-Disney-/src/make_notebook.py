@@ -64,7 +64,7 @@ df['is_action_imdb'] = (df.genre_y == 'Action').astype(int)   # IMDb label (sens
 df['is_marvel'] = df.company.isin(['Marvel Studios', 'Marvel Entertainment']).astype(int)
 df = df.rename(columns={'score': 'imdb_score', 'star_rating': 'star_power'})
 
-# Cross-check against the shared cleaning code used by SQL, Excel and the dashboard
+# Cross-check against the shared cleaning code used by SQL, Excel and the dashboard extract
 from common import load_clean_films
 shared = load_clean_films()
 assert len(shared) == len(df) and set(shared.title) == set(df.name)

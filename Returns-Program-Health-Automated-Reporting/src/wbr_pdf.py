@@ -52,7 +52,7 @@ def _footer(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 6.5)
     canvas.setFillColor(colors.HexColor("#777777"))
-    canvas.drawString(0.5 * inch, 0.35 * inch, "Synthetic data from src/generate_data.py. Built by src/run_wbr.py, and every number comes from sql/01-10.")
+    canvas.drawString(0.5 * inch, 0.35 * inch, "Sample report on synthetic data (src/generate_data.py). Built by src/run_wbr.py; every number comes from sql/01-10.")
     canvas.drawRightString(8.0 * inch, 0.35 * inch, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -142,7 +142,7 @@ def build_wbr_pdf(res, narrative, charts, week, path):
     if len(p2):
         story.append(_p("Watch items (P2): " + "; ".join(f"{g['item']} ({g['team']})" for _, g in p2.iterrows()) + ".", BODY))
     story.append(Spacer(1, 6))
-    story.append(Paragraph("Refresh: the pipeline runs Monday 06:00 local after the Sunday data load (Task Scheduler or cron, "
-                           "see src/schedule/), so this pre-read is out well before the Tuesday review.", SMALL))
+    story.append(Paragraph("Run: this report is written by one command, python src/run_wbr.py --week &lt;Monday&gt;. Weekly "
+                           "scheduling is a planned step; the example scripts in src/schedule/ have not been run on a scheduler.", SMALL))
     doc.build(story, onFirstPage=_footer, onLaterPages=_footer)
     return path

@@ -2,11 +2,11 @@
 
 Most ride-hailing apps started out sending each request to the nearest open driver, one at a time. I wanted to see how much rider wait time, unmatched demand and contribution that habit gives up compared with matching a short batch of requests all at once, and what an operations team would actually change.
 
-Built with SQL (SQLite), Excel (SUMIFS / AVERAGEIFS / INDEX-MATCH what-if model), a Tableau-ready extract with a dashboard spec, Python (numpy, pandas, scipy, cvxpy) and a short memo plus requirements doc in Word / PDF.
+Built with SQL (SQLite), Excel (SUMIFS / AVERAGEIFS / INDEX-MATCH what-if model), a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), Python (numpy, pandas, scipy, cvxpy) and a short memo plus requirements doc in Word / PDF.
 
-![Dispatch Performance Dashboard preview](screenshots/dashboard.png)
+![Dispatch Performance Dashboard design preview](screenshots/dashboard.png)
 
-*Preview rendered with matplotlib from `dashboard/dashboard_spec.md`. To rebuild it in Tableau Public, use `dashboard/tableau_extract.csv`.*
+*Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.*
 
 > All data is synthetic, generated with a fixed numpy seed (42). None of it comes from Uber or any other company, and this wasn't done at or for Uber. Uber is only the public example of the dispatch problem.
 
@@ -22,7 +22,7 @@ I ran 1,000 simulated batching windows (14,795 rider requests) and put every pro
 
 ## What I'd recommend
 
-Switch from greedy first-dispatch to batched min-ETA assignment with a 3-mile maximum dispatch radius. Roll it out as a zone-level switch-back pilot and watch it on the Dispatch Performance Dashboard.
+Switch from greedy first-dispatch to batched min-ETA assignment with a 3-mile maximum dispatch radius. Roll it out as a proposed zone-level switch-back pilot, tracked on a planned Dispatch Performance Dashboard (spec and design preview only, not built).
 
 - Expected effect in the simulation: -23.69% average ETA and -32.53% p90 ETA at the same match rate. With the radius on, +3.98 pp match rate and +5.96% contribution per window.
 - Why 3 miles: batching keeps an 84.54% match rate there (86.35% with no radius) at 4.89 minutes average ETA. At 1.5 miles match rate falls to 64.25%.
@@ -37,7 +37,7 @@ I framed it loosely as DMAIC.
 - Measure: `src/simulate.py` runs 1,000 seeded windows (6 x 6 mile zone, about 15 requests each, 0.6 to 1.5 drivers per rider, 1.5 to 4 mile radius). It records avg and p90 ETA, total en-route time, match rate, unmatched riders, share of drivers matched and contribution for five protocols.
 - Analyze: seven SQL queries in `sql/` cover the scorecard, % change vs greedy, ETA bands, radius and supply sensitivity (CASE, CTEs, LAG / RANK) and a gap list that sorts flagged windows by cause.
 - Improve: batched assignment uses `scipy.optimize.linear_sum_assignment`. I checked it against the notebook's cvxpy 0-1 integer program on 25 windows and got the same optima (`src/validate_ilp.py`).
-- Control: the dashboard spec has metric definitions, filters and a daily refresh, and the gap classification keeps a pilot from being stopped on a false alarm.
+- Control: the dashboard spec has metric definitions, filters and a planned daily refresh, and the gap classification keeps a pilot from being stopped on a false alarm.
 
 The original notebook is in [notebooks/Uber_dispatch_optimization.ipynb](notebooks/Uber_dispatch_optimization.ipynb). It has four models: first-dispatch picking the minimum-ETA driver within a max radius, batched dispatch minimizing total ETA, batched dispatch maximizing profit within the radius, and push-notification time-slot scheduling that maximizes a predicted-response score under per-slot and total caps. Its results are unchanged (batch ETA 0.1015, batch profit 1322.7378, notification score 239.58).
 
@@ -47,9 +47,9 @@ The original notebook is in [notebooks/Uber_dispatch_optimization.ipynb](noteboo
 |---|---|
 | SQL analysis | `sql/01` to `07`, run by `src/run_sql.py`. Outputs land in `data/processed/sql_*.csv` |
 | Excel model | `excel/Dispatch_KPI_Model.xlsx`: Results table, Summary (COUNTIFS / SUMIFS / AVERAGEIFS), Sensitivity grids, Grid lookup, WhatIf inputs with data validation and INDEX/MATCH, conditional formatting, 5 native charts |
-| Dashboard | `dashboard/tableau_extract.csv`, `dashboard/dashboard_spec.md`, `screenshots/dashboard.png` |
+| Dashboard (design only, not built) | `dashboard/tableau_extract.csv` (CSV extract), `dashboard/dashboard_spec.md` (build spec), `screenshots/dashboard.png` (design preview) |
 | Requirements doc | `docs/Requirements_Dispatch_Performance_Dashboard.md` / `.docx` (goals, RACI, testable FRs, metric definitions, risks, timeline) |
-| Recommendation memo | `docs/Executive_Summary_Dispatch_Recommendation.md` / `.docx` / `.pdf`, including the pilot plan and go / no-go criteria |
+| Recommendation memo | `docs/Executive_Summary_Dispatch_Recommendation.md` / `.docx` / `.pdf`, including the proposed pilot plan and go / no-go criteria |
 | Simulation and checks | `src/simulate.py` (Monte Carlo), `src/validate_ilp.py` (ILP cross-check) |
 | Original models | Integer programs in the notebook |
 

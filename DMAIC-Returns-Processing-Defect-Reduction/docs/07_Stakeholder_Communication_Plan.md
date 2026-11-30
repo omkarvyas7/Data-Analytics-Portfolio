@@ -23,7 +23,7 @@ Project: Returns Disposition Defect Reduction (DMAIC). Data is synthetic.
 | Tollgate review | Sponsor, site managers, Finance | Project Lead | End of each DMAIC phase | Meeting + 2-page doc | Phase findings, decisions, next steps |
 | Weekly status | Core team | Project Lead | Weekly | Email (5 bullets) | Done, next, risks, asks |
 | Pilot daily stand-up | RC-CENTRAL ops, QA | Returns Operations Manager | Daily during pilot | 15-min floor huddle | Yesterday's audit results, issues with checklist / photo step |
-| Weekly quality scorecard | Site managers, shift leads | Returns QA Manager | Weekly (Monday) | Dashboard + PDF email | p-chart, Pareto, site/shift RAG |
+| Weekly quality scorecard | Site managers, shift leads | Returns QA Manager | Weekly (Monday) | Excel tracker + PDF email (planned dashboard once built) | p-chart, Pareto, site/shift RAG |
 | Executive summary | Sponsor and leadership | Project Lead | Monthly | 1-page narrative | Defect rate, recovery $, waste, decisions needed |
 | Close-out and hand-off | All stakeholders | Project Lead + Returns QA Manager | Once (30 Jun 2026) | Meeting + DMAIC report | Results, control plan, owner sign-off |
 

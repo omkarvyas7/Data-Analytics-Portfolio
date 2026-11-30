@@ -21,9 +21,11 @@ Decisions requested:
 
 1. Approve SOP v3.0, the checklist and the photo step as permanent standard work.
 2. Fund a 2-week buddy period for Q4 seasonal hires. This is recommended but was not piloted.
-3. Make the Returns QA Manager the owner of the control plan and dashboard.
+3. Make the Returns QA Manager the owner of the control plan and of the planned dashboard.
 
-![Dashboard preview](../screenshots/dashboard.png)
+![Dashboard design preview](../screenshots/dashboard.png)
+
+Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.
 
 ## 1. Define
 
@@ -165,7 +167,7 @@ Decisions requested:
 
 ![Capability](../screenshots/cycle_time_capability.png)
 
-**Control plan, dashboard and hand-off.** See `docs/06_Control_Plan.md` (10 metrics with limits, owners and reaction plans) and `docs/04_Requirements_Disposition_QC_Dashboard.md`. The weekly feed is `sql/09_weekly_control_chart_feed.sql`, and the Excel tracker is `excel/DMAIC_Defect_Tracker.xlsx`.
+**Control plan, dashboard requirements and hand-off.** See `docs/06_Control_Plan.md` (10 metrics with limits, owners and reaction plans) and `docs/04_Requirements_Disposition_QC_Dashboard.md` (draft requirements; the dashboard has not been built, and `screenshots/dashboard.png` is a design preview). The weekly feed is `sql/09_weekly_control_chart_feed.sql`, and the Excel tracker is `excel/DMAIC_Defect_Tracker.xlsx`.
 
 ## 6. Financial impact (method)
 

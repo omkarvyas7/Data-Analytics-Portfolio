@@ -25,7 +25,7 @@ Basis: Monte Carlo simulation of {m['windows']:,} seeded batching windows ({m['r
 
 ## Recommendation
 
-Replace greedy first-dispatch with batched assignment that minimizes total rider ETA, cap the dispatch radius at 3 miles, and roll the change out through a zone-level pilot tracked on the Dispatch Performance Dashboard. In the simulation this cuts average rider ETA by {abs(m['eta_pct']):.1f}% with no change in match rate. With the radius in place it also serves {m['mdr_match_pp']:.2f} percentage points more riders and adds {m['mdr_contrib_pct']:.2f}% modelled contribution.
+Replace greedy first-dispatch with batched assignment that minimizes total rider ETA, cap the dispatch radius at 3 miles, and roll the change out through a proposed zone-level pilot, tracked on a planned Dispatch Performance Dashboard (a design spec and preview exist; the dashboard is not built). In the simulation this cuts average rider ETA by {abs(m['eta_pct']):.1f}% with no change in match rate. With the radius in place it also serves {m['mdr_match_pp']:.2f} percentage points more riders and adds {m['mdr_contrib_pct']:.2f}% modelled contribution.
 
 ## The problem with first-dispatch
 
@@ -48,16 +48,19 @@ Replace greedy first-dispatch with batched assignment that minimizes total rider
 - The radius is the main trade-off. At 3 miles batching keeps a {m['m3_match_batched']:.2f}% match rate, close to {m['m3_match_norad']:.2f}% with no radius, at {m['m3_eta_batched']:.2f} minutes average ETA. At 1.5 miles the match rate falls to {m['m15_match_batched']:.2f}%.
 - Maximizing contribution instead of minimizing ETA adds {m['profit_contrib_pct']:.2f}% contribution over greedy (radius enforced), but average ETA rises {m['profit_eta_pct']:.2f}% versus greedy. That is why it is not the default.
 
-## Risks and how the dashboard catches them
+## Risks and how the planned dashboard would catch them
 
-The gap analysis flags {m['gap_windows']} of {m['windows']:,} windows where batching looks worse on at least one KPI. None of them ({m['gap_true_regression']}) is a true ETA regression on the same riders. In {m['gap_more_riders']} windows average ETA is higher only because batching served extra riders who would otherwise go unmatched. {m['gap_p90_only']} have a longer p90 tail with a better average, and {m['gap_contrib_only']} earn less contribution because the objective ignores fare. The dashboard labels each flag by cause, so operations can tell these apart from a real regression before deciding to roll back.
+The gap analysis flags {m['gap_windows']} of {m['windows']:,} windows where batching looks worse on at least one KPI. None of them ({m['gap_true_regression']}) is a true ETA regression on the same riders. In {m['gap_more_riders']} windows average ETA is higher only because batching served extra riders who would otherwise go unmatched. {m['gap_p90_only']} have a longer p90 tail with a better average, and {m['gap_contrib_only']} earn less contribution because the objective ignores fare. The planned dashboard would label each flag by cause, so operations could tell these apart from a real regression before deciding to roll back.
 
-## Proposed plan
+## Proposed plan (planned, not started)
 
-1. Weeks 1-2: agree KPI definitions and guardrails (avg ETA, p90 ETA, match rate, unmatched riders, share of drivers matched, contribution) with Finance and Dispatch engineering.
-2. Weeks 3-6: switch-back pilot in a set of zones, comparing batched min-ETA with a 3-mile radius against current first-dispatch. Review the dashboard daily.
-3. Week 7: go or no-go. Go if p90 ETA improves, match rate does not drop, and no zone shows a true regression for 3 consecutive days.
-4. After launch: test a contribution-weighted objective, but only in zones where ETA is already within target.
+The weeks below match the milestone table in the requirements doc. None of these steps has happened.
+
+1. Weeks 1-2: agree requirements, KPI definitions and guardrails (avg ETA, p90 ETA, match rate, unmatched riders, share of drivers matched, contribution) with Finance and Dispatch engineering.
+2. Weeks 3-4: build the Dispatch Performance Dashboard on the simulated extract and test it with operations leads.
+3. Weeks 5-8: switch-back pilot in a set of zones, comparing batched min-ETA with a 3-mile radius against current first-dispatch. Review the dashboard daily.
+4. Week 9: go or no-go. Go if p90 ETA improves, match rate does not drop, and no zone shows a true regression for 3 consecutive days.
+5. After a go decision: test a contribution-weighted objective, but only in zones where ETA is already within target.
 
 ## Assumptions and limits
 
@@ -70,11 +73,13 @@ The gap analysis flags {m['gap_windows']} of {m['windows']:,} windows where batc
 def brd(m: dict) -> str:
     return f"""# Requirements: Dispatch Performance Dashboard
 
-Version 1.0 | Status: Draft for review | Data: simulated ({m['windows']:,} windows), see README
+Status: Draft v1.0, for review | Data: simulated ({m['windows']:,} windows), see README
 
 ## 1. Background
 
 Operations is considering a move from greedy first-dispatch to batched dispatch with a maximum dispatch radius (MDR). The simulation in this repository shows a {abs(m['eta_pct']):.1f}% cut in average rider ETA, and a {m['mdr_match_pp']:.2f} pp gain in match rate when a radius is enforced. To run a pilot, operations needs a single view that compares protocols on the same KPI definitions and shows regressions early.
+
+The dashboard has not been built. This repository holds a CSV extract and build spec for a Tableau or QuickSight dashboard, plus a matplotlib design preview (screenshots/dashboard.png).
 
 ## 2. Problem statement
 
@@ -86,7 +91,7 @@ Goals
 - G1. One dashboard comparing dispatch protocols on rider ETA, match rate, share of drivers matched and contribution.
 - G2. Sensitivity views by max dispatch radius and driver supply ratio.
 - G3. A classified gap list so reviewers can separate expected trade-offs from true regressions.
-- G4. Daily automated refresh with no manual steps.
+- G4. Planned: daily automated refresh from production dispatch event logs with no manual steps. Not built; the simulated extract in this repository is rebuilt by running src/run_all.py.
 
 Non-goals
 - Changing the dispatch algorithm itself (owned by Dispatch engineering).
@@ -115,7 +120,7 @@ Non-goals
 | FR5 | Match rate vs MDR line chart | One line per protocol; values match sql/04 |
 | FR6 | Batching gain by supply segment | Segments and % reduction match sql/05 |
 | FR7 | Gap list with gap type for each flagged window or zone-day | Counts by gap type match sql/06 and sql/07 |
-| FR8 | Daily refresh by 07:00 local time | Refresh log shows success for 5 consecutive days in UAT |
+| FR8 | Planned for the production build: daily refresh by 07:00 local time | During planned UAT, the refresh log shows success for 5 consecutive days |
 | FR9 | Data dictionary tab with each metric's formula and owner | Every tile and chart metric appears in the dictionary |
 
 ## 6. Metric definitions
@@ -141,7 +146,7 @@ Non-goals
 
 - Protocol labels are logged on every dispatch decision during the pilot.
 - ETA is measured as assignment-to-pickup time, not the quoted ETA.
-- Contribution uses the Finance-approved fare and cost model.
+- Contribution uses a fare and cost model that Finance signs off on (the simulation uses the assumed model in the memo).
 
 ## 9. Risks
 
@@ -155,16 +160,18 @@ Non-goals
 - Is the 3-mile radius uniform, or set by zone density?
 - Which BI tool hosts the production version (Tableau or QuickSight)?
 
-## 11. Timeline and milestones
+## 11. Timeline and milestones (planned)
 
-| Milestone | Target |
+Proposed plan. None of these milestones has happened. The weeks match the plan in the recommendation memo.
+
+| Milestone | Planned target |
 |---|---|
 | Requirements sign-off | Week 1 |
-| Metric definitions approved by Finance | Week 2 |
-| Dashboard v1 on simulated extract | Week 3 |
+| Metric definitions signed off by Finance | Week 2 |
+| Dashboard build on simulated extract | Week 3 |
 | UAT with operations leads | Week 4 |
-| Pilot launch with daily refresh | Week 5 |
-| Go/no-go review | Week 7 |
+| Pilot start (pilot runs weeks 5-8, daily refresh from event logs) | Week 5 |
+| Go/no-go review | Week 9 |
 """
 
 

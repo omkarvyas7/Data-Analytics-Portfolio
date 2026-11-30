@@ -1,10 +1,12 @@
 # Requirements: Dispatch Performance Dashboard
 
-Version 1.0 | Status: Draft for review | Data: simulated (1,000 windows), see README
+Status: Draft v1.0, for review | Data: simulated (1,000 windows), see README
 
 ## 1. Background
 
 Operations is considering a move from greedy first-dispatch to batched dispatch with a maximum dispatch radius (MDR). The simulation in this repository shows a 23.7% cut in average rider ETA, and a 3.98 pp gain in match rate when a radius is enforced. To run a pilot, operations needs a single view that compares protocols on the same KPI definitions and shows regressions early.
+
+The dashboard has not been built. This repository holds a CSV extract and build spec for a Tableau or QuickSight dashboard, plus a matplotlib design preview (screenshots/dashboard.png).
 
 ## 2. Problem statement
 
@@ -16,7 +18,7 @@ Goals
 - G1. One dashboard comparing dispatch protocols on rider ETA, match rate, share of drivers matched and contribution.
 - G2. Sensitivity views by max dispatch radius and driver supply ratio.
 - G3. A classified gap list so reviewers can separate expected trade-offs from true regressions.
-- G4. Daily automated refresh with no manual steps.
+- G4. Planned: daily automated refresh from production dispatch event logs with no manual steps. Not built; the simulated extract in this repository is rebuilt by running src/run_all.py.
 
 Non-goals
 - Changing the dispatch algorithm itself (owned by Dispatch engineering).
@@ -45,7 +47,7 @@ Non-goals
 | FR5 | Match rate vs MDR line chart | One line per protocol; values match sql/04 |
 | FR6 | Batching gain by supply segment | Segments and % reduction match sql/05 |
 | FR7 | Gap list with gap type for each flagged window or zone-day | Counts by gap type match sql/06 and sql/07 |
-| FR8 | Daily refresh by 07:00 local time | Refresh log shows success for 5 consecutive days in UAT |
+| FR8 | Planned for the production build: daily refresh by 07:00 local time | During planned UAT, the refresh log shows success for 5 consecutive days |
 | FR9 | Data dictionary tab with each metric's formula and owner | Every tile and chart metric appears in the dictionary |
 
 ## 6. Metric definitions
@@ -71,7 +73,7 @@ Non-goals
 
 - Protocol labels are logged on every dispatch decision during the pilot.
 - ETA is measured as assignment-to-pickup time, not the quoted ETA.
-- Contribution uses the Finance-approved fare and cost model.
+- Contribution uses a fare and cost model that Finance signs off on (the simulation uses the assumed model in the memo).
 
 ## 9. Risks
 
@@ -85,13 +87,15 @@ Non-goals
 - Is the 3-mile radius uniform, or set by zone density?
 - Which BI tool hosts the production version (Tableau or QuickSight)?
 
-## 11. Timeline and milestones
+## 11. Timeline and milestones (planned)
 
-| Milestone | Target |
+Proposed plan. None of these milestones has happened. The weeks match the plan in the recommendation memo.
+
+| Milestone | Planned target |
 |---|---|
 | Requirements sign-off | Week 1 |
-| Metric definitions approved by Finance | Week 2 |
-| Dashboard v1 on simulated extract | Week 3 |
+| Metric definitions signed off by Finance | Week 2 |
+| Dashboard build on simulated extract | Week 3 |
 | UAT with operations leads | Week 4 |
-| Pilot launch with daily refresh | Week 5 |
-| Go/no-go review | Week 7 |
+| Pilot start (pilot runs weeks 5-8, daily refresh from event logs) | Week 5 |
+| Go/no-go review | Week 9 |

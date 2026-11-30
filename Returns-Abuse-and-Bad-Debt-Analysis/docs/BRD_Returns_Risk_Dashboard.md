@@ -1,6 +1,8 @@
 # Business Requirements Document: Returns Risk & Bad Debt Dashboard
 
-Version 1.0 | Owner: Returns Analytics (Data Analyst) | Status: Draft for review
+Version 1.0 | Owner: Returns Analytics (Data Analyst) | Status: Draft v1.0 (not reviewed or approved)
+
+Sample document written for this portfolio. The project and its data are synthetic. The dashboard in this BRD has not been built: there is a CSV extract, a design spec (dashboard/dashboard_spec.md) and a design preview image (screenshots/dashboard.png).
 
 ## 1. Background
 Most members get instant refunds, meaning the refund is issued before the item arrives back. It keeps returns fast for the customer. Over 24 months of synthetic program data, customers returned 38,696 of 251,075 orders (15.4%) and filed 1,063 item-not-received (INR) claims. Refunds where the item never came back within 30 days add up to $80,032 (2.77% of refund dollars), and 73% of that is on instant refunds. There is no shared view today that ties return behavior and refund type to loss, so policy discussions run on anecdotes.
@@ -28,7 +30,7 @@ Non-goals
 | ReCommerce Program Manager | Resale recovery and grading inputs | | | X | |
 | Finance partner | Bad debt accounting, savings sign-off | | | X | |
 | Customer Experience lead | Good-customer impact, messaging | | | X | |
-| Data engineer | Data pipeline, scheduled refresh | X | | | |
+| Data engineer | Data pipeline, planned daily refresh | X | | | |
 | Risk and Abuse Investigator | Reviews High-tier and INR cluster queues | | | | X |
 
 ## 5. Functional requirements
@@ -65,7 +67,7 @@ Non-goals
 - Sources: customers, orders, returns, refunds, carrier scans (daily snapshots). Keys: customer_id, order_id, return_id, refund_id.
 - History: at least 24 months, so two Q4 peaks are covered. Features use an 18-month scoring window and a 6-month performance window.
 - Quality rules (sql/01): drop exact duplicates, exclude non-positive prices, map null reason codes to "unknown", exclude orphan returns.
-- Extract: dashboard/tableau_extract.csv, one row per return, refreshed daily.
+- Extract: dashboard/tableau_extract.csv, one row per return. Today it is rebuilt by hand with `python src/run_all.py`; the daily refresh in FR-9 is a requirement, not yet in place.
 
 ## 8. Assumptions
 - Receipt-before-refund prevents the full refund only when the item never arrives or arrives empty / wrong.
@@ -78,7 +80,7 @@ Non-goals
 |---|---|---|
 | Good customers lose instant refund and complain | CX and retention | Cap affected good customers at 2%, offer an appeal path, watch contact rate weekly |
 | Abusers adapt (new accounts, new addresses) | Savings decay | Re-score monthly, keep the new-account and address-cluster rules |
-| Synthetic assumptions differ from live data | Wrong sizing | Pilot in one region with a holdout before full launch |
+| Synthetic assumptions differ from real data | Wrong sizing | Pilot in one region with a holdout before full launch |
 | Restocking fee seen as unfair | Brand risk | Limit to repeat "no longer needed" returns, write clear policy text |
 
 ## 10. Open questions
@@ -87,12 +89,12 @@ Non-goals
 3. Who owns the INR cluster investigation queue and its SLA?
 4. Is the 30-day bad debt rule aligned with Finance write-off timing?
 
-## 11. Timeline and milestones
-| Milestone | Target | Exit criteria |
-|---|---|---|
-| Requirements sign-off | Week 1 | BRD approved by Returns Operations Manager and Finance partner |
-| Data pipeline and extract | Week 2-3 | Daily extract passes DQ checks |
-| Dashboard v1 (FR-1 to FR-5) | Week 4 | Stakeholder walkthrough, numbers reconciled to SQL |
-| Policy what-if (FR-6, FR-8) | Week 5 | Finance validates savings logic |
-| Pilot recommended policy | Week 6-13 | One-region pilot with control group |
-| Readout and scale decision | Week 14 | Pilot results versus G4 |
+## 11. Timeline and milestones (planned)
+| Milestone | Planned target | Status | Exit criteria |
+|---|---|---|---|
+| Requirements sign-off | Week 1 | Planned (BRD is a draft) | BRD approved by Returns Operations Manager and Finance partner |
+| Data pipeline and extract | Week 2-3 | Planned (CSV extract built by run_all.py, no daily job) | Daily extract passes DQ checks |
+| Dashboard v1 (FR-1 to FR-5) | Week 4 | Planned, not started (design preview only) | Stakeholder walkthrough, numbers reconciled to SQL |
+| Policy what-if (FR-6, FR-8) | Week 5 | Planned (Excel what-if model built, Finance review not held) | Finance validates savings logic |
+| Pilot recommended policy | Week 6-13 | Proposed | One-region pilot with control group |
+| Readout and scale decision | Week 14 | Planned | Pilot results versus G4 |

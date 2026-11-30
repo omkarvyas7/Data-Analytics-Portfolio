@@ -120,10 +120,12 @@ def metric_dictionary(f):
 def brd(f, x):
     return f"""# Business Requirements Document: Returns Program Health Dashboard and Automated WBR
 
+> Sample document written for this portfolio. The project and its data are synthetic. This BRD is a draft and has not been through sponsor approval.
+
 | Field | Value |
 |---|---|
 | Document owner | Data Analyst, Returns & ReCommerce Analytics |
-| Status | Approved for build (v1.0) |
+| Status | Draft v1.0 (not approved) |
 | Business sponsor | Director, Returns Experience & ReCommerce |
 | Last updated | {x['week_end']} |
 | Related artifacts | `sql/`, `src/run_wbr.py`, `excel/Program_Tracker.xlsx`, `dashboard/dashboard_spec.md` |
@@ -139,11 +141,11 @@ Leaders need a single, automated weekly view that answers three questions: (1) a
 ## 3. Goals and non-goals
 
 **Goals**
-- G1. Publish the WBR (Excel workbook + PDF pre-read) automatically every Monday by 08:00 local, with zero manual data steps.
+- G1. Produce the WBR (Excel workbook + PDF pre-read) with one command and no manual data steps, so it is ready by Monday 08:00 local when run on a weekly schedule.
 - G2. Show every KPI vs target with WoW, YoY, trailing-4-week average and a documented RAG rule.
 - G3. Roll up program health (schedule variance, milestones at risk, blocked dependencies, open High risks) per initiative.
 - G4. Produce a gap list that routes each miss to an owning team with a specific ask and due date.
-- G5. Provide a Tableau/QuickSight-ready extract so the same numbers drive the interactive dashboard.
+- G5. Provide a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), so the same numbers can drive an interactive dashboard.
 
 **Non-goals**
 - Real-time (intra-day) monitoring; the grain is weekly.
@@ -198,8 +200,8 @@ Leaders need a single, automated weekly view that answers three questions: (1) a
 
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| NFR-1 Refresh SLA | Source data lands by Sunday 23:59; WBR artifacts published by Monday 08:00 local. | Scheduled task at 06:00; run time under 5 minutes (current run is a few seconds). |
-| NFR-2 Reliability | A failed run alerts the owner and never publishes partial output silently. | Non-zero exit code on failure; scheduler sends failure notice; previous week's file stays in place. |
+| NFR-1 Refresh SLA | Source data lands by Sunday 23:59; WBR artifacts ready by Monday 08:00 local. | Planned: a scheduled task at 06:00 (example scripts in `src/schedule/`, never run on a scheduler); run time under 5 minutes (current run is a few seconds). |
+| NFR-2 Reliability | A failed run alerts the owner and never publishes partial output silently. | Non-zero exit code on failure; a scheduler (planned) sends the failure notice; previous week's file stays in place. |
 | NFR-3 Data quality | Duplicates, key casing, sign errors and missing scans are handled by rule and logged. | `data/processed/data_quality_log.csv` written each run; zero duplicate keys at daily grain after cleaning. |
 | NFR-4 Reproducibility | Any past week can be regenerated from raw data. | `run_wbr.py --week <past Monday>` reproduces that week's numbers. |
 | NFR-5 Access | Aggregated, non-customer data only. Dashboard viewers: program team and partner teams; edit rights on targets restricted to KPI owners. | No customer identifiers in any extract; target changes go through the KPI owner. |
@@ -244,16 +246,18 @@ Data cleaning rules applied this run: {x['dq_dups']} duplicate rows removed, {x[
 2. Does finance want recovery rate on refund value or on original sale price?
 3. Which partner teams need row-level security in the BI tool versus a shared view?
 
-## 13. Timeline and milestones
+## 13. Timeline and milestones (planned)
 
-| Milestone | Target date | Exit criteria |
-|---|---|---|
-| Requirements sign-off | 2026-09-25 | This BRD approved by sponsor and KPI owners |
-| SQL layer and data-quality rules | 2026-10-09 | `sql/00-11` reviewed; DQ log in place |
-| Excel + PDF WBR automated | 2026-10-23 | FR-1 to FR-12 pass for 3 back-tested weeks |
-| BI dashboard live (Tableau/QuickSight) | 2026-11-06 | FR-13; extract refresh scheduled |
-| First automated WBR | 2026-11-02 | Run for week {WEEK}; artifacts in `excel/` and `reports/` |
-| Retire manual WBR | 2026-11-30 | Four consecutive on-time automated WBRs |
+Target dates are the plan in this draft. The last column says what exists in this repo today.
+
+| Milestone | Target date | Exit criteria | In this repo today |
+|---|---|---|---|
+| Requirements sign-off | 2026-09-25 | This BRD approved by sponsor and KPI owners | Not done. This BRD is a draft. |
+| SQL layer and data-quality rules | 2026-10-09 | `sql/00-11` reviewed; DQ log in place | SQL and DQ log are written; no formal review. |
+| Excel + PDF WBR built | 2026-10-23 | FR-1 to FR-12 pass for 3 back-tested weeks | One command writes the Excel and PDF for the sample week {WEEK}. Back-testing 3 weeks has not been done. |
+| Dashboard build (Tableau/QuickSight) | 2026-11-06 | FR-13; extract refresh scheduled | Not built. The CSV extract (FR-13) and a build spec exist, plus a design preview image. |
+| First scheduled WBR | 2026-11-02 | Run for week {WEEK}; artifacts in `excel/` and `reports/` | Run by hand for week {WEEK}. No scheduler is set up. |
+| Retire manual WBR | 2026-11-30 | Four consecutive on-time automated WBRs | Planned. Not started. |
 
 ## Appendix: example output (week of {WEEK})
 
@@ -281,7 +285,9 @@ def program_plan(f, x):
                    f"{p['blocked_by_dependency']} | {p['max_slip_days']} | {p['open_high_risks']} | {p['program_rag']} |")
     return f"""# Program Plan: Returns Experience and ReCommerce Initiatives (FY26 H2)
 
-Status as of {x['week_end']}. Source of truth: `excel/Program_Tracker.xlsx`; roll-up logic in `sql/06_program_health_initiative.sql`.
+> Sample document written for this portfolio. The project and its data are synthetic.
+
+Sample status snapshot as of {x['week_end']}, taken from the synthetic program data in `data/raw/` (milestones, risks, issues). The same data is loaded into `excel/Program_Tracker.xlsx`; roll-up logic is in `sql/06_program_health_initiative.sql`. Milestone statuses below describe the made-up program at that date. They are not live tracking.
 
 ## 1. Objectives
 
@@ -295,15 +301,15 @@ Each initiative is tied to one KPI it is supposed to move:
 | INI-4 Return reason capture redesign | Customer contacts per return | {x['contacts_per_return_act']} | {x['contacts_per_return_tgt']} |
 | INI-5 Liquidation partner onboarding | Recovery rate | {x['recovery_rate_act']} | {x['recovery_rate_tgt']} |
 
-## 2. Current health
+## 2. Health in the sample snapshot
 
 {chr(10).join(phr)}
 
 {x['n_init_red']} initiatives are Red ({x['red_inits']}). {x['at_risk']} milestones are at risk and {x['blocked']} are blocked by a dependency. The critical path runs through M402 (QR label and reason-code API), {x['m402_slip']} days late with a forecast of {x['m402_fc']}; it blocks drop-off Wave 2 (M304) and two reason-capture milestones.
 
-## 3. Governance and cadence
+## 3. Governance and cadence (proposed)
 
-- Weekly WBR (Tuesday, 45 min): sponsor, initiative owners, finance partner. Pre-read is `reports/WBR_<week>.pdf`, published Monday 08:00.
+- Weekly WBR (Tuesday, 45 min): sponsor, initiative owners, finance partner. The pre-read is `reports/WBR_<week>.pdf`, planned to go out Monday 08:00 once the pipeline is scheduled.
 - Tracker cut-off: owners update status, % complete and forecast dates by Friday 17:00.
 - Monthly business review: re-baseline requests, target changes, resourcing.
 - Change control: a milestone date moves only with the owner's forecast and a reason in the issue log; targets change only with KPI-owner sign-off.
@@ -327,13 +333,13 @@ R = responsible, A = accountable, C = consulted, I = informed.
 
 {chr(10).join(mrows)}
 
-Slip = actual or forecast end minus planned end (or days overdue when no forecast). RAG rules: Red if Blocked, blocked by dependency, or slip > 21 days; Amber if At Risk, slip > 7 days, or the planned start has passed without a start.
+Statuses are the sample snapshot as of {x['week_end']} (synthetic data). Slip = actual or forecast end minus planned end (or days overdue when no forecast). RAG rules: Red if Blocked, blocked by dependency, or slip > 21 days; Amber if At Risk, slip > 7 days, or the planned start has passed without a start.
 
 ## 6. Risk register
 
 {chr(10).join(rrows)}
 
-Severity = likelihood x impact (1-5 each). High >= 15. {x['unmitigated']} High risks ({x['unmitigated_ids']}) have no mitigation recorded or are past their close date and are escalated on the WBR.
+Severity = likelihood x impact (1-5 each). High >= 15. {x['unmitigated']} High risks ({x['unmitigated_ids']}) have no mitigation recorded or are past their close date, so the WBR flags them for escalation.
 
 ## 7. Dependencies
 
@@ -352,12 +358,14 @@ Severity = likelihood x impact (1-5 each). High >= 15. {x['unmitigated']} High r
 - Analyze: driver decomposition (`sql/05`, `notebooks/analysis.ipynb`) separates rate vs mix and transit vs processing.
 - Improve: gap list (`sql/10`) assigns countermeasures with owners and dates.
 - Control: the WBR itself; RAG persistence (weeks missed of last 4) shows whether a fix held.
-- Waste removed from the reporting process: manual copy-paste of four spreadsheets (about one analyst-day per week) replaced by one scheduled command.
+- Waste removed from the reporting process: manual copy-paste of four spreadsheets (about one analyst-day per week) replaced by one command (scheduling it is a planned step).
 """
 
 
 def comm_plan(f, x):
     return f"""# Stakeholder Communication Plan and Escalation Path
+
+> Sample document written for this portfolio. The project and its data are synthetic. The cadence below is a proposed plan, not a record of meetings held.
 
 Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Program Manager, with the Data Analyst for WBR content.
 
@@ -367,7 +375,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 - Lead with the decision needed, then the data. Write for a reader who has two minutes.
 - Bad news travels fast: a Red KPI or a blocked dependency is communicated the day it is known, not held for the WBR.
 
-## 2. Audiences and cadence
+## 2. Audiences and cadence (proposed)
 
 | Audience | What they need | Channel | Cadence | Owner |
 |---|---|---|---|---|
@@ -375,7 +383,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 | Initiative owners (5 teams) | Their KPIs, milestones, gaps due | Excel WBR (Gap List filtered by team) | Weekly | Data Analyst |
 | Partner teams (Risk & Abuse, Transportation, Vendor Mgmt, Finance) | Asks routed to them, due dates | Email digest of their gap-list rows | Weekly, Monday | ReCommerce PgM |
 | Engineering (SDM, Data Engineer) | Blockers on the critical path, data issues | Sprint sync + ticket | Weekly + ad hoc | Returns Experience Product Manager |
-| Operations site leaders | Processing, grading and disposition KPIs | Dashboard (Tableau/QuickSight) | Daily view, weekly summary | Returns Operations Manager |
+| Operations site leaders | Processing, grading and disposition KPIs | Dashboard (planned, not built; see `dashboard/dashboard_spec.md`) | Daily view, weekly summary | Returns Operations Manager |
 | Finance partner | Recovery $ and cost per return | Monthly business review | Monthly | Data Analyst |
 
 ## 3. Message templates
@@ -395,23 +403,25 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 | L2 Sponsor | Red KPI 2+ consecutive weeks, blocked dependency, slip > 21 days, or High risk without mitigation | Director, Returns Experience & ReCommerce | At the WBR, or within 1 business day if urgent | WBR escalations section |
 | L3 Leadership | Customer-impacting incident, policy or abuse exposure, or a launch date at risk | Sponsor escalates to the VP-level business owner | Same day | Written 1-page escalation |
 
-Current escalations (week of {WEEK}): {x['p1']} P1 gaps across {x['gap_teams']} teams, including {x['unmitigated']} High risks without mitigation ({x['unmitigated_ids']}) and M402, {x['m402_slip']} days late, blocking {x['blocked']} milestones.
+Example escalations from the sample week ({WEEK}): {x['p1']} P1 gaps across {x['gap_teams']} teams, including {x['unmitigated']} High risks without mitigation ({x['unmitigated_ids']}) and M402, {x['m402_slip']} days late, blocking {x['blocked']} milestones.
 
 ## 5. Feedback loop
 
 - After each WBR, the program manager sends decisions and action items within 24 hours (see `docs/meeting_notes_stakeholder_alignment.md` for the format).
-- Quarterly survey of WBR readers: is the pre-read useful, what is missing, what can be cut.
+- Proposed: a quarterly survey of WBR readers: is the pre-read useful, what is missing, what can be cut.
 """
 
 
 def meeting_notes(f, x):
-    return f"""# Stakeholder Alignment Meeting Notes: Returns Program WBR
+    return f"""# Stakeholder Alignment Meeting Notes: Returns Program WBR (sample)
+
+> Sample document written for this portfolio. The project and its data are synthetic. These notes are a point-in-time sample: action items show their status on the meeting date and are not updated afterwards.
 
 **Date:** 2026-11-03 (Tuesday) &nbsp; **Duration:** 45 min &nbsp; **Pre-read:** `reports/WBR_{WEEK}.pdf`
 
 **Attendees (roles):** Director, Returns Experience & ReCommerce (chair); ReCommerce Program Manager; Data Analyst, Returns Analytics (notes); Reverse Logistics Program Manager; Transportation Manager; Returns Experience Product Manager; Software Development Manager; Returns Operations Manager; Disposition Program Manager; Risk & Abuse Prevention Manager; Finance partner.
 
-> These notes are a sample written for this portfolio project. Numbers come from the synthetic-data WBR for the week of {WEEK}.
+Numbers come from the synthetic-data WBR for the week of {WEEK}.
 
 ## 1. Headline review
 
@@ -438,7 +448,7 @@ def meeting_notes(f, x):
 
 ## 4. Action items
 
-| # | Action | Owner (role) | Due | Status |
+| # | Action | Owner (role) | Due | Status on meeting date |
 |---|---|---|---|---|
 | A1 | Assign mitigation and present carrier SLA plan for R05 | Transportation Manager | 2026-11-10 | Open |
 | A2 | Define pilot eligibility rule and abuse guardrail for refund-at-first-scan | Risk & Abuse Prevention Manager | 2026-11-06 | Open |
@@ -451,20 +461,20 @@ def meeting_notes(f, x):
 
 ## 5. Next WBR
 
-2026-11-10. Pre-read published Monday 08:00 by the scheduled pipeline run for week 2026-11-02.
+Planned for 2026-11-10. The pre-read would come from the next weekly pipeline run. That week is not in the sample data, and no follow-up meeting is recorded here.
 """
 
 
 def readme(f, x):
     return f"""# Returns Program Health and Automated Weekly Business Review
 
-Every week a returns program like this one has the same three questions on the table: are the KPIs on target, are the five initiatives that should move them on schedule, and who owes what before next week. The usual answer is a day of copy-paste across four spreadsheets. I built a pipeline that answers all three from one command and writes the Excel WBR, a 3-page PDF pre-read and a BI extract from the same SQL.
+Every week a returns program like this one has the same three questions on the table: are the KPIs on target, are the five initiatives that should move them on schedule, and who owes what before next week. The usual answer is a day of copy-paste across four spreadsheets. I built a pipeline that answers all three from one command and writes the Excel WBR, a 3-page PDF pre-read and a CSV extract for a Tableau or QuickSight dashboard from the same SQL. The dashboard itself is not built; the repo has its build spec and a design preview.
 
-Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Postgres), Python (pandas, openpyxl, reportlab, matplotlib, statsmodels), formula-driven Excel, a Tableau/QuickSight extract and a Jupyter notebook.
+Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Postgres), Python (pandas, openpyxl, reportlab, matplotlib, statsmodels), formula-driven Excel, a CSV extract and build spec for a Tableau or QuickSight dashboard (not built) and a Jupyter notebook.
 
-![Dashboard preview](screenshots/dashboard.png)
+![Dashboard design preview](screenshots/dashboard.png)
 
-*Preview drawn with matplotlib from `dashboard/*.csv`, using the layout in `dashboard/dashboard_spec.md`.*
+*Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.*
 
 ## What the week of {WEEK} to {x['week_end']} shows
 
@@ -484,7 +494,7 @@ Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Po
 
 I loosely followed DMAIC. The BRD (`docs/BRD_Returns_Program_Health_Dashboard.md`) sets out stakeholders, user stories, 13 testable functional requirements and a metric dictionary. For data I generated 18 months of seeded daily records with some dirty rows on purpose, then cleaned them by rule in `src/build_db.py` and logged every fix. The weekly KPI layer (`sql/00-03`) gives WoW, YoY, trailing-4-week average and RAG against target.
 
-For the analysis, `sql/04` ranks category movers and `sql/05` splits the cycle-time change by marketplace x channel into exact rate and mix effects. The notebook (`notebooks/analysis.ipynb`) adds a control chart and the contacts regression. Program health (`sql/06-09`) covers schedule variance, dependency blockers and risk severity, and `sql/10` turns all of it into a gap list with an owner, ask and due date. The control piece is the weekly refresh itself (`src/run_wbr.py`, `src/schedule/`), the weeks-missed-of-last-4 column, and the escalation plan in `docs/`.
+For the analysis, `sql/04` ranks category movers and `sql/05` splits the cycle-time change by marketplace x channel into exact rate and mix effects. The notebook (`notebooks/analysis.ipynb`) adds a control chart and the contacts regression. Program health (`sql/06-09`) covers schedule variance, dependency blockers and risk severity, and `sql/10` turns all of it into a gap list with an owner, ask and due date. The control piece is the one-command weekly run (`src/run_wbr.py`), the weeks-missed-of-last-4 column, and the escalation plan in `docs/`. Running it on a schedule is a planned step: `src/schedule/` holds example scripts that have never been run on a scheduler.
 
 ## What's in the repo
 
@@ -494,10 +504,10 @@ For the analysis, `sql/04` ranks category movers and `sql/05` splits the cycle-t
 | Excel WBR | `excel/Returns_WBR_{WEEK}.xlsx`: summary built on INDEX/MATCH and AVERAGEIFS, editable week/target/amber-band inputs, RAG conditional formatting, 10 native charts |
 | Program tracker | `excel/Program_Tracker.xlsx`: XLOOKUP owner lookup, COUNTIFS/AVERAGEIFS/MAXIFS status summary, a Gantt drawn with conditional formatting, stacked bar chart |
 | Program plan | `docs/Program_Plan_RACI_Risks.md`: RACI, 28 milestones, risk register, dependencies, DMAIC notes |
-| BRD | `docs/BRD_Returns_Program_Health_Dashboard.md` / `.docx` |
-| Communication and escalation | `docs/Stakeholder_Communication_Plan.md` (cadence, message templates, L0 to L3 escalation), `docs/meeting_notes_stakeholder_alignment.md` (decisions, action items) |
-| Weekly automation | `src/run_wbr.py --week`, `reports/WBR_{WEEK}.pdf`, `src/schedule/` (Task Scheduler and cron) |
-| BI dashboard | `dashboard/tableau_extract.csv` and `dashboard/dashboard_spec.md` (calculated fields, layout, Tableau/QuickSight refresh) |
+| BRD | `docs/BRD_Returns_Program_Health_Dashboard.md` / `.docx` (draft v1.0, not approved) |
+| Communication and escalation | `docs/Stakeholder_Communication_Plan.md` (cadence, message templates, L0 to L3 escalation), `docs/meeting_notes_stakeholder_alignment.md` (sample notes with decisions and action items) |
+| Weekly run | `src/run_wbr.py --week <Monday>`: one command that writes the Excel WBR, the PDF (`reports/WBR_{WEEK}.pdf`) and the query CSVs. It is run by hand. `src/schedule/` has example Task Scheduler and cron scripts, never run on a scheduler |
+| Dashboard design (not built) | `dashboard/tableau_extract.csv` (CSV extract) and `dashboard/dashboard_spec.md` (build spec: calculated fields, layout, planned refresh) |
 | Driver analysis | `notebooks/analysis.ipynb`: control chart, rate/mix split, contacts regression, sized options |
 | Plain-language headline | `src/narrative.py`, which writes page 1 of the PDF (`screenshots/wbr_pdf_page1.png`) |
 
@@ -522,9 +532,9 @@ Returns-Program-Health-Automated-Reporting/
   notebooks/           analysis.ipynb (executed)
   excel/               Returns_WBR_{WEEK}.xlsx, Program_Tracker.xlsx
   reports/             WBR_{WEEK}.pdf, charts/
-  dashboard/           tableau_extract.csv ({x['extract_rows']:,} rows), kpi_weekly_long.csv, program_health.csv, milestones.csv, dashboard_spec.md
+  dashboard/           tableau_extract.csv ({x['extract_rows']:,} rows), kpi_weekly_long.csv, program_health.csv, milestones.csv, dashboard_spec.md (build spec; no dashboard built)
   docs/                BRD (md+docx), program plan with RACI and risks (md+docx), communication plan, meeting notes, schedule note
-  screenshots/         dashboard preview, PDF page 1, key charts
+  screenshots/         dashboard design preview, PDF page 1, key charts
 ```
 
 ## How to run
@@ -534,11 +544,11 @@ git clone https://github.com/omkarvyas7/Data-Analytics-Portfolio.git
 cd Data-Analytics-Portfolio/Returns-Program-Health-Automated-Reporting
 python -m venv .venv && .venv\\Scripts\\activate      # or source .venv/bin/activate
 pip install -r requirements.txt
-python src/run_all.py                                 # rebuilds data, db, WBR, workbooks, dashboard, notebook, docs
+python src/run_all.py                                 # rebuilds data, db, WBR, workbooks, dashboard CSVs and preview, notebook, docs
 python src/run_wbr.py --week 2026-10-19               # WBR for any other Monday in the data range
 ```
 
-To schedule the weekly refresh, use `src/schedule/register_wbr_task.ps1` (Windows Task Scheduler) or `src/schedule/crontab.example` (cron). `docs/schedule_refresh.md` has the details.
+`python src/run_wbr.py` writes the Excel WBR, the PDF and the query CSVs. `python src/run_all.py` also writes the dashboard CSVs and the design preview image. Nothing is scheduled. `src/schedule/register_wbr_task.ps1` (Windows Task Scheduler) and `src/schedule/crontab.example` (cron) are examples that have never been run on a scheduler; `docs/schedule_refresh.md` describes the planned setup.
 
 The SQL is SQLite. The date functions (`date(x,'weekday 0','-6 days')`, `julianday`) become `DATE_TRUNC('week', x)` and `DATEDIFF` in Redshift, and `GROUP_CONCAT` becomes `LISTAGG`. The rest is plain ANSI.
 

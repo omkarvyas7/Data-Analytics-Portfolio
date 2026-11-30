@@ -1,12 +1,12 @@
 # Returns Program Health and Automated Weekly Business Review
 
-Every week a returns program like this one has the same three questions on the table: are the KPIs on target, are the five initiatives that should move them on schedule, and who owes what before next week. The usual answer is a day of copy-paste across four spreadsheets. I built a pipeline that answers all three from one command and writes the Excel WBR, a 3-page PDF pre-read and a BI extract from the same SQL.
+Every week a returns program like this one has the same three questions on the table: are the KPIs on target, are the five initiatives that should move them on schedule, and who owes what before next week. The usual answer is a day of copy-paste across four spreadsheets. I built a pipeline that answers all three from one command and writes the Excel WBR, a 3-page PDF pre-read and a CSV extract for a Tableau or QuickSight dashboard from the same SQL. The dashboard itself is not built; the repo has its build spec and a design preview.
 
-Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Postgres), Python (pandas, openpyxl, reportlab, matplotlib, statsmodels), formula-driven Excel, a Tableau/QuickSight extract and a Jupyter notebook.
+Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Postgres), Python (pandas, openpyxl, reportlab, matplotlib, statsmodels), formula-driven Excel, a CSV extract and build spec for a Tableau or QuickSight dashboard (not built) and a Jupyter notebook.
 
-![Dashboard preview](screenshots/dashboard.png)
+![Dashboard design preview](screenshots/dashboard.png)
 
-*Preview drawn with matplotlib from `dashboard/*.csv`, using the layout in `dashboard/dashboard_spec.md`.*
+*Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.*
 
 ## What the week of 2026-10-26 to 2026-11-01 shows
 
@@ -26,7 +26,7 @@ Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Po
 
 I loosely followed DMAIC. The BRD (`docs/BRD_Returns_Program_Health_Dashboard.md`) sets out stakeholders, user stories, 13 testable functional requirements and a metric dictionary. For data I generated 18 months of seeded daily records with some dirty rows on purpose, then cleaned them by rule in `src/build_db.py` and logged every fix. The weekly KPI layer (`sql/00-03`) gives WoW, YoY, trailing-4-week average and RAG against target.
 
-For the analysis, `sql/04` ranks category movers and `sql/05` splits the cycle-time change by marketplace x channel into exact rate and mix effects. The notebook (`notebooks/analysis.ipynb`) adds a control chart and the contacts regression. Program health (`sql/06-09`) covers schedule variance, dependency blockers and risk severity, and `sql/10` turns all of it into a gap list with an owner, ask and due date. The control piece is the weekly refresh itself (`src/run_wbr.py`, `src/schedule/`), the weeks-missed-of-last-4 column, and the escalation plan in `docs/`.
+For the analysis, `sql/04` ranks category movers and `sql/05` splits the cycle-time change by marketplace x channel into exact rate and mix effects. The notebook (`notebooks/analysis.ipynb`) adds a control chart and the contacts regression. Program health (`sql/06-09`) covers schedule variance, dependency blockers and risk severity, and `sql/10` turns all of it into a gap list with an owner, ask and due date. The control piece is the one-command weekly run (`src/run_wbr.py`), the weeks-missed-of-last-4 column, and the escalation plan in `docs/`. Running it on a schedule is a planned step: `src/schedule/` holds example scripts that have never been run on a scheduler.
 
 ## What's in the repo
 
@@ -36,10 +36,10 @@ For the analysis, `sql/04` ranks category movers and `sql/05` splits the cycle-t
 | Excel WBR | `excel/Returns_WBR_2026-10-26.xlsx`: summary built on INDEX/MATCH and AVERAGEIFS, editable week/target/amber-band inputs, RAG conditional formatting, 10 native charts |
 | Program tracker | `excel/Program_Tracker.xlsx`: XLOOKUP owner lookup, COUNTIFS/AVERAGEIFS/MAXIFS status summary, a Gantt drawn with conditional formatting, stacked bar chart |
 | Program plan | `docs/Program_Plan_RACI_Risks.md`: RACI, 28 milestones, risk register, dependencies, DMAIC notes |
-| BRD | `docs/BRD_Returns_Program_Health_Dashboard.md` / `.docx` |
-| Communication and escalation | `docs/Stakeholder_Communication_Plan.md` (cadence, message templates, L0 to L3 escalation), `docs/meeting_notes_stakeholder_alignment.md` (decisions, action items) |
-| Weekly automation | `src/run_wbr.py --week`, `reports/WBR_2026-10-26.pdf`, `src/schedule/` (Task Scheduler and cron) |
-| BI dashboard | `dashboard/tableau_extract.csv` and `dashboard/dashboard_spec.md` (calculated fields, layout, Tableau/QuickSight refresh) |
+| BRD | `docs/BRD_Returns_Program_Health_Dashboard.md` / `.docx` (draft v1.0, not approved) |
+| Communication and escalation | `docs/Stakeholder_Communication_Plan.md` (cadence, message templates, L0 to L3 escalation), `docs/meeting_notes_stakeholder_alignment.md` (sample notes with decisions and action items) |
+| Weekly run | `src/run_wbr.py --week <Monday>`: one command that writes the Excel WBR, the PDF (`reports/WBR_2026-10-26.pdf`) and the query CSVs. It is run by hand. `src/schedule/` has example Task Scheduler and cron scripts, never run on a scheduler |
+| Dashboard design (not built) | `dashboard/tableau_extract.csv` (CSV extract) and `dashboard/dashboard_spec.md` (build spec: calculated fields, layout, planned refresh) |
 | Driver analysis | `notebooks/analysis.ipynb`: control chart, rate/mix split, contacts regression, sized options |
 | Plain-language headline | `src/narrative.py`, which writes page 1 of the PDF (`screenshots/wbr_pdf_page1.png`) |
 
@@ -64,9 +64,9 @@ Returns-Program-Health-Automated-Reporting/
   notebooks/           analysis.ipynb (executed)
   excel/               Returns_WBR_2026-10-26.xlsx, Program_Tracker.xlsx
   reports/             WBR_2026-10-26.pdf, charts/
-  dashboard/           tableau_extract.csv (7,800 rows), kpi_weekly_long.csv, program_health.csv, milestones.csv, dashboard_spec.md
+  dashboard/           tableau_extract.csv (7,800 rows), kpi_weekly_long.csv, program_health.csv, milestones.csv, dashboard_spec.md (build spec; no dashboard built)
   docs/                BRD (md+docx), program plan with RACI and risks (md+docx), communication plan, meeting notes, schedule note
-  screenshots/         dashboard preview, PDF page 1, key charts
+  screenshots/         dashboard design preview, PDF page 1, key charts
 ```
 
 ## How to run
@@ -76,11 +76,11 @@ git clone https://github.com/omkarvyas7/Data-Analytics-Portfolio.git
 cd Data-Analytics-Portfolio/Returns-Program-Health-Automated-Reporting
 python -m venv .venv && .venv\Scripts\activate      # or source .venv/bin/activate
 pip install -r requirements.txt
-python src/run_all.py                                 # rebuilds data, db, WBR, workbooks, dashboard, notebook, docs
+python src/run_all.py                                 # rebuilds data, db, WBR, workbooks, dashboard CSVs and preview, notebook, docs
 python src/run_wbr.py --week 2026-10-19               # WBR for any other Monday in the data range
 ```
 
-To schedule the weekly refresh, use `src/schedule/register_wbr_task.ps1` (Windows Task Scheduler) or `src/schedule/crontab.example` (cron). `docs/schedule_refresh.md` has the details.
+`python src/run_wbr.py` writes the Excel WBR, the PDF and the query CSVs. `python src/run_all.py` also writes the dashboard CSVs and the design preview image. Nothing is scheduled. `src/schedule/register_wbr_task.ps1` (Windows Task Scheduler) and `src/schedule/crontab.example` (cron) are examples that have never been run on a scheduler; `docs/schedule_refresh.md` describes the planned setup.
 
 The SQL is SQLite. The date functions (`date(x,'weekday 0','-6 days')`, `julianday`) become `DATE_TRUNC('week', x)` and `DATEDIFF` in Redshift, and `GROUP_CONCAT` becomes `LISTAGG`. The rest is plain ANSI.
 

@@ -2,6 +2,8 @@
 
 To: Returns Operations Manager, Finance partner, Customer Experience lead | From: Returns Analytics | Data: synthetic, Jan 2024 to Dec 2025
 
+Sample document written for this portfolio. The project and its data are synthetic.
+
 ## Recommendation
 We recommend a targeted package instead of a blanket change. It has three parts. High-risk customers move from instant refund to refund-on-receipt. Repeat returners pay a 15% restocking fee on "no longer needed" returns. Item-not-received claims from flagged multi-account addresses go to investigation before they are paid. Replayed on July to December 2025, the package would have saved **$23,453 (15.2% of loss dollars)** and affected **206 good customers (1.18%)**. Ending instant refunds for everyone saves more ($37,629), but it slows refunds for 23.5% of good customers. We don't think that trade is worth making.
 
@@ -28,8 +30,8 @@ Customers earn points for behavior we can see in the prior 18 months: a 90-day r
 
 ## Customer impact and safeguards
 - Affected good customers still get a full refund. It arrives about 11 days later instead of the same day.
-- Tiers are reviewed monthly. A customer with no loss event for six months goes back to Low.
-- Every policy has an appeal path through customer service.
+- Under the proposal, tiers are reviewed monthly and a customer with no loss event for six months goes back to Low.
+- Each policy in the package includes an appeal path through customer service.
 
 ## Decision requested and next steps
 1. Approve a 12-week pilot of the package in one region with a matched control region.

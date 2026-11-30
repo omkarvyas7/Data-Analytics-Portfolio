@@ -1,6 +1,8 @@
 # Dashboard Spec: Returns Risk & Bad Debt Dashboard
 
-Built for Tableau Public (QuickSight works too). The data source is `dashboard/tableau_extract.csv`, one row per return or INR claim over 24 months. `screenshots/dashboard.png` is a matplotlib mock of the layout below, not a Tableau screenshot.
+This is a design spec for a Tableau or QuickSight dashboard that has not been built. No BI workbook is included. A design preview exists: `screenshots/dashboard.png` is a matplotlib render of the layout below, drawn from `dashboard/tableau_extract.csv`.
+
+The planned data source is `dashboard/tableau_extract.csv`, one row per return or INR claim over 24 months.
 
 ## Audience and purpose
 For the Returns Operations, Finance and ReCommerce leads. It should tell them whether the returns program is healthy, where money is leaking (bad debt and abuse), which customers drive it, and what a policy change would save.
@@ -50,8 +52,8 @@ Order counts (the return-rate denominator) come from `data/processed/03_return_r
 ## Filters
 Region, category, member flag, payment type, refund type, risk tier and request month range. They apply across sheets 1-6.
 
-## Refresh cadence
-The extract is rebuilt daily at 06:00 local with `python src/run_all.py` (or whatever the production pipeline runs), and the dashboard picks it up at 07:00. Risk tiers are re-scored monthly. Returns Analytics owns the dashboard, and the data engineer maintains the refresh job.
+## Refresh cadence (planned)
+Nothing is scheduled today. The extract is rebuilt by hand with `python src/run_all.py`. The planned design is a daily rebuild at 06:00 local by the production pipeline, with the dashboard picking it up at 07:00, and risk tiers re-scored monthly. Returns Analytics would own the dashboard, and the data engineer would maintain the refresh job.
 
-## Access
-Aggregate sheets are open to everyone on the returns side. Customer lookup is limited to Risk and Abuse Investigators and Returns Operations.
+## Access (planned)
+Aggregate sheets would be open to everyone on the returns side. Customer lookup would be limited to Risk and Abuse Investigators and Returns Operations.

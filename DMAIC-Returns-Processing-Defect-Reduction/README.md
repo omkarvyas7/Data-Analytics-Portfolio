@@ -2,9 +2,11 @@
 
 When a returned item is graded wrong, it goes to the wrong place. A resellable item ends up in liquidation or the shredder, or a used one gets sold as new and comes back with a complaint. I wanted to run a full Lean Six Sigma DMAIC project on that problem, from the charter to the control plan, and see how far the disposition defect rate could come down.
 
-The six dispositions are new, open-box, refurbish, liquidate, recycle and destroy. I used SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib), Excel (COUNTIFS/SUMIFS, INDEX-MATCH, XLOOKUP, conditional formatting, a scenario tab), a Tableau/QuickSight extract, Word/PDF write-ups and a Jupyter notebook.
+The six dispositions are new, open-box, refurbish, liquidate, recycle and destroy. I used SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, scipy, matplotlib), Excel (COUNTIFS/SUMIFS, INDEX-MATCH, XLOOKUP, conditional formatting, a scenario tab), a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), Word/PDF write-ups and a Jupyter notebook.
 
-![Disposition Quality Control Dashboard](screenshots/dashboard.png)
+![Dashboard design preview](screenshots/dashboard.png)
+
+Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.
 
 ## What I found
 
@@ -42,8 +44,8 @@ Also: [fishbone](docs/fishbone_ishikawa.png), [I-MR chart](screenshots/imr_chart
 | Improve: pilot vs comparison sites | `sql/08_pilot_pre_post.sql`, `data/processed/hypothesis_tests.csv` |
 | Control: control plan, weekly p-chart feed, communication plan | `docs/06_Control_Plan.*`, `sql/09_weekly_control_chart_feed.sql`, `docs/07_Stakeholder_Communication_Plan.*` |
 | Full write-up with an executive summary | `docs/05_DMAIC_Report.md` / `.docx` / `.pdf` |
-| Dashboard requirements doc with acceptance criteria and metric definitions | `docs/04_Requirements_Disposition_QC_Dashboard.*` |
-| Dashboard extract, spec and preview image | `dashboard/`, `screenshots/dashboard.png` |
+| Dashboard requirements doc (draft) with acceptance criteria and metric definitions | `docs/04_Requirements_Disposition_QC_Dashboard.*` |
+| Dashboard CSV extract, design spec and design preview (dashboard not built, no BI workbook) | `dashboard/`, `screenshots/dashboard.png` |
 | Excel tracker: COUNTIFS/SUMIFS pivots, INDEX-MATCH and XLOOKUP, p-chart limit formulas, RAG formatting, scenario tab | `excel/DMAIC_Defect_Tracker.xlsx` |
 
 ## Running it
@@ -57,7 +59,7 @@ pip install -r requirements.txt
 python src/run_all.py
 ```
 
-`run_all.py` rebuilds everything in order: data, SQLite database, SQL outputs, stats and charts, the Excel workbook, the dashboard extract and preview, the docs, and the executed notebook. The SQL is written for SQLite but sticks to CTEs and window functions, so moving it to Redshift or Postgres mostly means changing the date functions (the SQL headers note where).
+`run_all.py` rebuilds everything in order: data, SQLite database, SQL outputs, stats and charts, the Excel workbook, the dashboard CSV extract and design preview, the docs, and the executed notebook. The SQL is written for SQLite but sticks to CTEs and window functions, so moving it to Redshift or Postgres mostly means changing the date functions (the SQL headers note where).
 
 ## About the data
 

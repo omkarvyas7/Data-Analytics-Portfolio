@@ -1,5 +1,5 @@
 /* 11_tableau_extract.sql
-One tidy file for Tableau / QuickSight that can rebuild every WBR KPI at any grain.
+One tidy CSV extract for a Tableau / QuickSight dashboard (not built) that can rebuild every WBR KPI at any grain.
 
 No params (full history). Two row types:
   'returns'    week x marketplace x category x channel, additive return measures

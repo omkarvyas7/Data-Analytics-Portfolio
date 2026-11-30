@@ -4,11 +4,11 @@ Action films seem to dominate Disney's box office, so should the studio favour t
 
 Short answer: no. Action films do gross more on average, but they also get much bigger budgets. Once budget is controlled, the Action effect is not statistically significant (p = 0.98), though the interval is wide (-21% to +28%).
 
-Built with SQL (SQLite, window functions), Excel (COUNTIFS/AVERAGEIFS/SUMIFS, XLOOKUP, INDEX/MATCH, a what-if model), a CSV extract and layout spec for a dashboard, Python (pandas, SciPy, statsmodels, matplotlib) and a short Word/PDF memo.
+Built with SQL (SQLite, window functions), Excel (COUNTIFS/AVERAGEIFS/SUMIFS, XLOOKUP, INDEX/MATCH, a what-if model), a CSV extract and build spec for a Tableau or QuickSight dashboard (not built), Python (pandas, SciPy, statsmodels, matplotlib) and a short Word/PDF memo.
 
-![Dashboard preview](screenshots/dashboard.png)
+![Dashboard design preview](screenshots/dashboard.png)
 
-*A mock-up. It is a matplotlib render of the layout in `dashboard/dashboard_spec.md`, drawn from `dashboard/tableau_extract.csv`. No Tableau workbook is included.*
+*Design preview: a matplotlib render of the layout in `dashboard/dashboard_spec.md`, drawn from `dashboard/tableau_extract.csv`. No BI workbook is included.*
 
 ## What I found
 
@@ -48,7 +48,7 @@ From there I ran SQL for profiling and the genre and ROI cuts, a Welch t-test on
 | Eight SQL queries: quality checks, genre/decade revenue, ROI, rankings, star power, Marvel, budget bands | `sql/01`-`08`, results in `data/processed/sql_outputs/` |
 | Cleaning steps and row counts | `src/common.py`, `data/processed/cleaning_log.csv` |
 | Excel workbook with genre KPIs, a title lookup and a what-if sheet, all live formulas | `excel/Disney_Genre_Performance.xlsx` |
-| Dashboard extract and layout spec | `dashboard/tableau_extract.csv`, `dashboard/dashboard_spec.md` |
+| CSV extract and build spec for a Tableau or QuickSight dashboard (not built) | `dashboard/tableau_extract.csv`, `dashboard/dashboard_spec.md` |
 | Statistics (t-tests, regressions) | `notebooks/Disney_analysis.ipynb` (executed), `src/analysis.py` |
 | Memo | `docs/Executive_Summary.md` / `.docx` / `.pdf` |
 | Charts | `screenshots/` |

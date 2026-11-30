@@ -4,9 +4,9 @@ I built an item-based recommender on the MovieLens sample, then went back and ad
 
 Stack: SQL (SQLite), Python (pandas, NumPy), matplotlib, Jupyter
 
-![Dashboard preview](screenshots/dashboard.png)
+![Dashboard design preview](screenshots/dashboard.png)
 
-The preview above is a matplotlib render built from the SQL outputs.
+*Design preview: a matplotlib render of four charts, drawn from the SQL outputs in `data/processed/`. No BI workbook is included.*
 
 ## What I found
 - 100,836 ratings from 610 users across 9,724 movies. No null ratings, no duplicate user/movie pairs.
@@ -40,7 +40,7 @@ data/processed/    SQL outputs, knn_recommendations.csv, key_metrics.json
 sql/               01-05
 src/run_all.py     rebuilds everything
 notebooks/         original notebook
-screenshots/       dashboard.png + 4 charts
+screenshots/       dashboard.png (design preview) + 4 charts
 docs/              Project_Summary.md
 ```
 

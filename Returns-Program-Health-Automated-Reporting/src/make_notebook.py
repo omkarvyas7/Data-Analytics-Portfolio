@@ -93,10 +93,12 @@ CELLS = [
          "print(f'excess contacts in report week attributable to the cycle-time rise: {excess_contacts:,.0f}')"),
     md("## 5. Improve: sized options\n\n"
        "* Option A fixes the cause: get US Mail-in transit back to baseline through the carrier SLA review (M305) "
-       "and escalate R05, which still has no mitigation owner.\n"
+       "and escalate R05, which has an owner but no mitigation recorded.\n"
        "* Option B protects customers while A lands: refund low-risk US Mail-in customers at the first carrier scan "
        "(the same pattern returnless refunds already use). They then wait only for the scan, not the linehaul. "
-       "The Risk partner has to sign off on an abuse guardrail first.\n"
+       "The Risk partner has to sign off on an abuse guardrail first. The sizing below is a best case: it assumes every "
+       "US Mail-in return were refunded at first carrier scan with a 0.25-day cycle. A pilot for low-risk customers "
+       "covers only part of that volume.\n"
        "* Option C is the structural one: unblock drop-off Wave 2 (M304), which is waiting on the QR label API (M402).\n\n"
        "For the dollar sizing I assumed $4.50 handling cost per customer contact. That's a placeholder, not a measured "
        "number, and should be swapped for the finance partner's rate."),

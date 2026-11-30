@@ -12,8 +12,8 @@
   ],
   "asks": [
     "[P1] Returns Experience Tech (Software Development Manager), M402 QR label and reason-code API: Commit a firm delivery date or an interim workaround for the blocked teams. Blocks 3 milestone(s): M304 (Reverse Logistics Ops), M403 (Returns Experience Tech), M404 (Returns Experience Tech); predecessor forecast 2026-11-13. Due 2026-11-08.",
-    "[P1] Reverse Logistics Ops (Software Development Manager), R04 QR label API slip blocks Wave 2 drop-off go-live: Assign a mitigation owner and plan, or accept the risk explicitly at the WBR. Severity 20; mitigation: none recorded; target close 2026-10-30. Due 2026-11-08.",
-    "[P1] Reverse Logistics Ops (Transportation Manager), R05 Carrier linehaul consolidation lengthens US mail-in transit: Assign a mitigation owner and plan, or accept the risk explicitly at the WBR. Severity 20; mitigation: none recorded; target close 2026-11-06. Due 2026-11-08.",
+    "[P1] Reverse Logistics Ops (Software Development Manager), R04 QR label API slip blocks Wave 2 drop-off go-live: Record a mitigation plan, or accept the risk explicitly at the WBR. Severity 20; mitigation: none recorded; target close 2026-10-30. Due 2026-11-08.",
+    "[P1] Reverse Logistics Ops (Transportation Manager), R05 Carrier linehaul consolidation lengthens US mail-in transit: Record a mitigation plan, or accept the risk explicitly at the WBR. Severity 20; mitigation: none recorded; target close 2026-11-06. Due 2026-11-08.",
     "[P1] Returns Experience Tech (Returns Experience Product Manager), Customer contacts per return: Root cause and recovery plan with a date-to-green at next WBR. 0.192 vs target 0.180 (Red). Due 2026-11-08.",
     "[P1] Reverse Logistics Ops (Reverse Logistics Program Manager), Refund cycle time: Root cause and recovery plan with a date-to-green at next WBR. 3.77 days vs target 3.30 days (Red). Due 2026-11-08.",
     "[P1] Returns Experience Tech (Software Development Manager), M402 QR label and reason-code API: Re-baseline the plan or add capacity; confirm impact on downstream milestones. Planned end 2026-09-11, forecast 2026-11-13 (63 days late). Due 2026-11-08."

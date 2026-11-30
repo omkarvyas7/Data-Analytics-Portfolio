@@ -64,7 +64,7 @@ pd.DataFrame({'odds_ratio': np.exp(fit.params), 'p_value': fit.pvalues}).round(4
     ("code", """def ztest(after, before):
     d = [aud.loc[after, 'is_defect'].sum(), aud.loc[before, 'is_defect'].sum()]
     n = [after.sum(), before.sum()]
-    z, p = proportions_ztest(d, n, alternative='smaller')
+    z, p = proportions_ztest(d, n, alternative='smaller')  # one-sided p, H1: rate fell
     return {'rate_after': d[0] / n[0], 'rate_before': d[1] / n[1], 'z': z, 'p_value': p}
 
 pilot = aud.is_pilot_site == 1
@@ -94,7 +94,7 @@ w.groupby('phase')[['audited_units', 'defects']].sum().assign(rate=lambda d: d.d
 - The Measure tables give the baseline defect rate, DPMO and sigma, and the Pareto shows which causes lead.
 - In the logistic regression, tenure under 30 days, open-box items, Electronics, no photo step, night shift and the Dec-Jan backlog all raise the odds of a misgrade.
 - Testing the comparison sites over the same weeks is what separates the SOP fix from seasonality.
-- The Control-period p-chart and capability table show the gain holding. The ongoing checks are in `docs/06_Control_Plan.md`."""),
+- The Control-period p-chart and capability table are consistent with the gain holding, but the control limits are provisional (8 weeks) and the baseline includes the winter peak. The ongoing checks are in `docs/06_Control_Plan.md`."""),
 ]
 
 

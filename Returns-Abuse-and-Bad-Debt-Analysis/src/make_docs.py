@@ -144,6 +144,20 @@ def pattern_table(m):
     return "\n".join(rows)
 
 
+def limits(m):
+    """One short 'Assumptions and limits' section, shared by the README and the memo."""
+    P = m["params"]
+    return f"""## Assumptions and limits
+- The {P['INR_DENY_RATE'] * 100:.0f}% denial rate for INR claims from flagged addresses (S6) is an assumption with no source. S6 shows 0 good customers affected by construction: anyone with an INR claim is not a good customer, and a wrongly denied genuine claim costs nothing in the model.
+- Resale recovery rates by condition (new 90%, open-box 70%, used 35%, damaged 10%, wrong item 5%, empty box 0%) are assumed, not measured.
+- A "good customer" is an active customer with no realised loss event in the replay window. Harm to customers who would have had a loss later is not counted, and the cost of a slower refund is not priced.
+- Savings assume no change in customer behavior, count the {P['RESTOCK_FEE_RATE'] * 100:.0f}% restocking fee as fully saved, cover one 6-month window (July to December 2025) that includes the Q4 peak, and leave out implementation cost.
+- Tier validation runs on synthetic data where each customer keeps one behavior segment for all 24 months, and the score inputs (INR claims, condition mismatches, refunds with no item back) overlap the loss-event definition. Read the {m['stats']['lift_high_vs_low']:.1f}x lift (AUC {m['stats']['score_auc']:.2f}) as an upper bound on how well the score would work on real data.
+- Point weights are judgment calls, not fitted to the data.
+- The 15% loss-reduction goal (BRD G4) was fitted to what the recommended package achieves ({m['s7_pct_loss']:.1f}%), so it is a design target, not an independent test.
+"""
+
+
 def brd(m):
     P = m["params"]
     return f"""# Business Requirements Document: Returns Risk & Bad Debt Dashboard
@@ -153,7 +167,7 @@ Version 1.0 | Owner: Returns Analytics (Data Analyst) | Status: Draft v1.0 (not 
 Sample document written for this portfolio. The project and its data are synthetic. The dashboard in this BRD has not been built: there is a CSV extract, a design spec (dashboard/dashboard_spec.md) and a design preview image (screenshots/dashboard.png).
 
 ## 1. Background
-Most members get instant refunds, meaning the refund is issued before the item arrives back. It keeps returns fast for the customer. Over 24 months of synthetic program data, customers returned {m['returns']:,} of {m['orders']:,} orders ({m['return_rate'] * 100:.1f}%) and filed {m['inr_claims']:,} item-not-received (INR) claims. Refunds where the item never came back within {P['BAD_DEBT_DAYS']} days add up to {usd(m['bad_debt_dollars'])} ({m['bad_debt_pct']:.2f}% of refund dollars), and {m['bad_debt_instant_share'] * 100:.0f}% of that is on instant refunds. There is no shared view today that ties return behavior and refund type to loss, so policy discussions run on anecdotes.
+Most members get instant refunds, meaning the refund is issued before the item arrives back. It keeps returns fast for the customer. Over 24 months of synthetic program data, customers returned {m['returns']:,} of {m['orders']:,} orders ({m['return_rate'] * 100:.1f}%) and filed {m['inr_claims']:,} item-not-received (INR) claims. Bad debt (refund issued, item not back within {P['BAD_DEBT_DAYS']} days) adds up to {usd(m['bad_debt_dollars'])} ({m['bad_debt_pct']:.2f}% of refund dollars), and {m['bad_debt_instant_share'] * 100:.0f}% of that is on instant refunds. There is no shared view today that ties return behavior and refund type to loss, so policy discussions run on anecdotes.
 
 ## 2. Problem statement
 Returns Operations, Finance and the ReCommerce team can't see which customers and behaviors drive refund abuse and bad debt. They also can't see what a policy change would save against how many good customers it would slow down. Decisions on instant-refund eligibility, receipt-before-refund thresholds and restocking fees are being made without a sized trade-off.
@@ -163,7 +177,7 @@ Goals
 - G1. One dashboard, refreshed daily, that tracks return rate, refund cycle time, bad debt $ and % and INR concessions by category, region, refund type and risk tier.
 - G2. A rule-based customer risk tier (Low / Medium / High) that operations can audit and explain to a customer.
 - G3. A policy what-if view that sizes $ saved and good customers affected for each candidate policy before launch.
-- G4. Cut loss dollars by at least 15% while affecting no more than 2% of good customers.
+- G4. Design target: cut loss dollars by at least 15% while affecting no more than 2% of good customers. The 15% was fitted to what the recommended package achieves, so it is not an independent test.
 
 Non-goals
 - Real-time fraud blocking at the point of return (a separate risk service owns this).
@@ -202,13 +216,13 @@ Non-goals
 | INR claims | count of returns with reason item_not_received | month | return_facts | Returns Analytics |
 | Refund cycle time | refund_issued_date - return_request_date (days) | refund | return_facts | Returns Operations |
 | Instant-refund exposure | return_received_date - refund_issued_date for instant refunds | refund | return_facts | Finance |
-| Bad debt $ | sum of refunds (non-INR) with no item received within {P['BAD_DEBT_DAYS']} days of refund | refund month | return_facts | Finance |
+| Bad debt $ | sum of refunds (non-INR) where the item was not back within {P['BAD_DEBT_DAYS']} days of refund (late arrivals still count) | refund month | return_facts | Finance |
 | Bad debt % | bad debt $ / refund $ judged | refund month | return_facts | Finance |
 | Condition mismatch rate | graded returns whose condition is worse than the stated reason allows / graded returns | reason code | return_facts | ReCommerce |
 | Recovery rate | resale recovery value / item price of graded returns | condition | return_facts | ReCommerce |
 | Loss $ | bad debt + empty-box / wrong-item refunds + INR refunds + (refund - recovery) on other mismatches | return | return_facts | Finance |
 | Risk score / tier | sum of rule points, High >= {P['TIER_HIGH_CUTOFF']}, Medium >= {P['TIER_MED_CUTOFF']} | customer | customer_risk | Returns Analytics |
-| Good customer | active in window with no loss event | customer | customer_outcomes | Returns Analytics |
+| Good customer | active in window with no realised loss event in that window | customer | customer_outcomes | Returns Analytics |
 | Good customers affected | distinct good customers touched by a policy / all good customers | scenario | sql/11 | Customer Experience |
 
 ## 7. Data requirements
@@ -259,12 +273,12 @@ To: Returns Operations Manager, Finance partner, Customer Experience lead | From
 Sample document written for this portfolio. The project and its data are synthetic.
 
 ## Recommendation
-We recommend a targeted package instead of a blanket change. It has three parts. High-risk customers move from instant refund to refund-on-receipt. Repeat returners pay a {P['RESTOCK_FEE_RATE'] * 100:.0f}% restocking fee on "no longer needed" returns. Item-not-received claims from flagged multi-account addresses go to investigation before they are paid. Replayed on July to December 2025, the package would have saved **{usd(m['s7_saved'])} ({m['s7_pct_loss']:.1f}% of loss dollars)** and affected **{m['s7_good_affected']:,} good customers ({m['s7_pct_good']:.2f}%)**. Ending instant refunds for everyone saves more ({usd(m['s4_saved'])}), but it slows refunds for {m['s4_pct_good']:.1f}% of good customers. We don't think that trade is worth making.
+We recommend a targeted package instead of a blanket change. It has three parts. High-risk customers move from instant refund to refund-on-receipt. Repeat returners pay a {P['RESTOCK_FEE_RATE'] * 100:.0f}% restocking fee on "no longer needed" returns. Item-not-received claims from flagged multi-account addresses go to investigation before they are paid. Replayed on July to December 2025, the package would have saved **{usd(m['s7_saved'])} ({m['s7_pct_loss']:.1f}% of loss dollars)** and affected **{m['s7_good_affected']:,} good customers ({m['s7_pct_good']:.2f}%)**, meaning customers with no realised loss event in that window. Ending instant refunds for everyone saves more ({usd(m['s4_saved'])}), but it slows refunds for {m['s4_pct_good']:.1f}% of good customers. We don't think that trade is worth making.
 
 ## What is driving the losses
-- Most bad debt sits on instant refunds. {usd(m['bad_debt_dollars'])} was refunded on items that never came back ({m['bad_debt_pct']:.2f}% of refund dollars), and {m['bad_debt_instant_share'] * 100:.0f}% of it was instant. Instant refunds pay out in {m['avg_days_instant']:.1f} days on average against {m['avg_days_standard']:.1f} days for standard refunds, so the money is out for about {m['instant_exposure_days']:.0f} days before the item arrives.
+- Most bad debt sits on instant refunds. Bad debt (refund issued, item not back within {P['BAD_DEBT_DAYS']} days) came to {usd(m['bad_debt_dollars'])} ({m['bad_debt_pct']:.2f}% of refund dollars), and {m['bad_debt_instant_share'] * 100:.0f}% of it was instant. Instant refunds pay out in {m['avg_days_instant']:.1f} days on average against {m['avg_days_standard']:.1f} days for standard refunds, so the money is out for about {m['instant_exposure_days']:.0f} days before the item arrives.
 - Losses are concentrated in a small group. High-tier customers are {m['high_active_share']:.1f}% of active customers and {m['high_loss_share']:.1f}% of loss dollars. In the test period {m['high_loss_event_rate']:.1f}% of them had a loss event, compared with {m['low_loss_event_rate']:.1f}% in the Low tier ({m['stats']['lift_high_vs_low']:.1f}x, statistically significant).
-- The three largest patterns over 24 months were {pats[0]['pattern']} at {usd(pats[0]['est_loss_dollars'])}, {pats[1]['pattern']} at {usd(pats[1]['est_loss_dollars'])}, and {pats[2]['pattern']} at {usd(pats[2]['est_loss_dollars'])}. Serial returning is mainly a cost-to-serve problem, so the package handles it with a restocking fee instead of blocking those customers.
+- The three largest patterns over 24 months were {pats[0]['pattern']} at {usd(pats[0]['est_loss_dollars'])}, {pats[1]['pattern']} at {usd(pats[1]['est_loss_dollars'])}, and {pats[2]['pattern']} at {usd(pats[2]['est_loss_dollars'])}. The serial returner figure is a cost-to-serve estimate (refund minus resale value on ordinary returns), not a loss, so the package handles it with a restocking fee instead of blocking those customers.
 - The stated reason is a weak guide to condition. {m['nln_mismatch_rate']:.1f}% of graded "no longer needed" returns came back used, damaged, empty or wrong, compared with {m['defective_mismatch_rate']:.1f}% for "defective".
 - Newer accounts cost more. Accounts opened since 2024 lose {usd(m['cohort_new_loss_per_1k'])} per 1,000 orders, against {usd(m['cohort_old_loss_per_1k'])} for accounts opened before 2022.
 
@@ -272,7 +286,7 @@ We recommend a targeted package instead of a blanket change. It has three parts.
 {policy_table(m)}
 
 ## How the risk tier works
-Customers earn points for behavior we can see in the prior 18 months: a 90-day return rate of 50% or more, a high share of order dollars returned, condition mismatches, INR claims, refunds where the item never arrived, an address shared with clustered INR claims, and a new account. High is {P['TIER_HIGH_CUTOFF']}+ points and Medium is {P['TIER_MED_CUTOFF']}-{P['TIER_HIGH_CUTOFF'] - 1}. A logistic regression on the following six months shows each rule adds risk. The strongest are a clustered INR address ({m['or_address_cluster']:.1f}x odds), a condition mismatch ({m['or_mismatch']:.1f}x) and a high 90-day return rate ({m['or_roll90']:.1f}x).
+Customers earn points for behavior we can see in the prior 18 months: a 90-day return rate of 50% or more, a high share of order dollars returned, condition mismatches, INR claims, refunds where the item never arrived, an address shared with clustered INR claims, and a new account. High is {P['TIER_HIGH_CUTOFF']}+ points and Medium is {P['TIER_MED_CUTOFF']}-{P['TIER_HIGH_CUTOFF'] - 1}. A logistic regression on the following six months shows each rule is associated with higher odds of a loss event. The point weights are judgment calls. The strongest are a clustered INR address ({m['or_address_cluster']:.1f}x odds), a condition mismatch ({m['or_mismatch']:.1f}x) and a high 90-day return rate ({m['or_roll90']:.1f}x).
 
 ## Customer impact and safeguards
 - Affected good customers still get a full refund. It arrives about {m['avg_days_standard']:.0f} days later instead of the same day.
@@ -284,6 +298,7 @@ Customers earn points for behavior we can see in the prior 18 months: a 90-day r
 2. Finance to confirm the {P['BAD_DEBT_DAYS']}-day bad debt rule and the savings method.
 3. Customer Experience to set the acceptable contact-rate increase (guardrail) before launch.
 
+{limits(m)}
 All figures come from a synthetic dataset built for this analysis, so treat the dollar values as illustrative. The method is the part that carries over to real data.
 """
 
@@ -334,6 +349,7 @@ Returns Analytics
 
 def readme(m):
     pats = sorted(m["patterns"], key=lambda p: -p["est_loss_dollars"])
+    inr_paid = sum(p["est_loss_dollars"] for p in m["patterns"] if p["pattern"].startswith("INR concessions"))
     return f"""# Returns Abuse and Bad Debt Analysis
 
 I wanted to know which return behaviors actually cost an e-commerce returns program money, and whether those losses can be cut without making things worse for the customers who aren't doing anything wrong. Instant refunds were the obvious suspect. They are part of the story, but it turns out a small group of customers matters more than the refund type.
@@ -345,9 +361,9 @@ Built with SQL (SQLite, CTEs, window functions), Python (pandas, statsmodels, sc
 *Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md, drawn from dashboard/tableau_extract.csv. No BI workbook is included.*
 
 ## What I found
-- Bad debt lands mostly on instant refunds. {usd(m['bad_debt_dollars'])} was refunded on items that still hadn't come back 30 days later ({m['bad_debt_pct']:.2f}% of refund dollars). {m['bad_debt_instant_share'] * 100:.0f}% of that was instant refunds, which go bad at {m['bad_debt_pct_instant']:.2f}% compared with {m['bad_debt_pct_standard']:.2f}% for standard ones.
-- High-risk customers are {m['high_active_share']:.1f}% of active customers and {m['high_loss_share']:.1f}% of loss dollars in the held-out months. {m['high_loss_event_rate']:.1f}% of them had a loss event, against {m['low_loss_event_rate']:.1f}% in the Low tier ({m['stats']['lift_high_vs_low']:.1f}x, chi-square p < 0.001).
-- The biggest loss patterns over 24 months were {pats[0]['pattern']} at {usd(pats[0]['est_loss_dollars'])}, {pats[1]['pattern']} at {usd(pats[1]['est_loss_dollars'])}, and {pats[2]['pattern']} at {usd(pats[2]['est_loss_dollars'])}. They overlap, so don't add them up.
+- Bad debt lands mostly on instant refunds. It came to {usd(m['bad_debt_dollars'])} ({m['bad_debt_pct']:.2f}% of refund dollars), where bad debt means refund issued, item not back within {m['params']['BAD_DEBT_DAYS']} days. Items that arrive after day {m['params']['BAD_DEBT_DAYS']} still count. {m['bad_debt_instant_share'] * 100:.0f}% of that was instant refunds, which go bad at {m['bad_debt_pct_instant']:.2f}% compared with {m['bad_debt_pct_standard']:.2f}% for standard ones.
+- High-risk customers are {m['high_active_share']:.1f}% of active customers and {m['high_loss_share']:.1f}% of loss dollars in the held-out months. {m['high_loss_event_rate']:.1f}% of them had a loss event, against {m['low_loss_event_rate']:.1f}% in the Low tier ({m['stats']['lift_high_vs_low']:.1f}x, chi-square p < 0.001; score AUC {m['stats']['score_auc']:.2f}).
+- The biggest patterns over 24 months were {pats[0]['pattern']} at {usd(pats[0]['est_loss_dollars'])}, {pats[1]['pattern']} at {usd(pats[1]['est_loss_dollars'])}, and {pats[2]['pattern']} at {usd(pats[2]['est_loss_dollars'])}. The serial returner figure is a cost-to-serve estimate (refund minus resale value on ordinary returns), not a loss. The patterns overlap, so don't add them up.
 - The reason code often doesn't match what shows up at the warehouse. {m['nln_mismatch_rate']:.1f}% of graded "no longer needed" returns were used, damaged, empty or the wrong item. In the logistic regression, an address with clustered INR claims multiplies the odds of a future loss by {m['or_address_cluster']:.1f}x, and a past condition mismatch by {m['or_mismatch']:.1f}x.
 - For context, the return rate is {m['return_rate'] * 100:.1f}% overall and {m['top_category_rate'] * 100:.1f}% for {m['top_category']}. November and December orders come back at {m['nov_dec_return_rate'] * 100:.1f}%, compared with {m['other_month_return_rate'] * 100:.1f}% the rest of the year.
 
@@ -382,17 +398,21 @@ I loosely followed DMAIC.
 git clone https://github.com/omkarvyas7/Data-Analytics-Portfolio.git
 cd Data-Analytics-Portfolio/Returns-Abuse-and-Bad-Debt-Analysis
 python -m venv .venv
-.venv\\Scripts\\activate          (macOS / Linux: source .venv/bin/activate)
+.venv\\Scripts\\activate
+# macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python src/run_all.py
 ```
-`run_all.py` rebuilds everything from scratch: the data, the SQLite database, every query, the stats, the Excel workbook, the charts, the docs, and the executed notebook. It takes about 20 seconds. The ~90 MB database is deleted at the end. Run `python src/run_all.py --keep-db` if you want `data/returns.db` around for your own queries or to rerun the notebook.
+Needs Python 3.10+ (tested on 3.13). `run_all.py` rebuilds everything from scratch: the data, the SQLite database, every query, the stats, the Excel workbook, the charts, the docs, and the executed notebook. It takes about a minute. The ~90 MB database is deleted at the end. Run `python src/run_all.py --keep-db` if you want `data/returns.db` around for your own queries or to rerun the notebook. The workbook is written without calculated values, so open it in Excel and save it once before viewing it anywhere else.
 
 The SQL targets SQLite 3.45 (CTEs, window functions with RANGE frames). Date math uses `julianday()` and `substr()`. In Redshift or Postgres those become `DATEDIFF` / `DATE_TRUNC`.
 
 ## About the data
-All data is synthetic (made by src/generate_data.py). None of it comes from Amazon or any employer. The generator uses a fixed seed and creates {m['customers']:,} customers and {m['orders']:,} clean orders over 24 months, with a Q4 peak. Most customers behave normally. Mixed in are serial returners, wardrobers, empty-box and wrong-item returns, INR claims clustered by address, and instant refunds where the item never ships back. I also added some dirty records on purpose (duplicates, null reason codes, negative prices) so sql/01-02 has something to clean.
+All data is synthetic (made by src/generate_data.py). None of it comes from Amazon or any employer. The generator uses a fixed seed and creates {m['customers']:,} customers and {m['orders']:,} clean orders over 24 months, with a Q4 peak. Most customers behave normally. Mixed in are serial returners, wardrobers, empty-box and wrong-item returns, INR claims clustered by address, and instant refunds where the item never ships back. I also added some dirty records on purpose (duplicates, null reason codes, negative prices) so sql/01-02 has something to clean. data/raw/carrier_scans.csv is generated for completeness; no query uses it.
 
+Two figures look alike but are different sets of refunds. Bad debt (refund issued, item not back within {m['params']['BAD_DEBT_DAYS']} days) is {usd(m['bad_debt_dollars'])} on physical returns. INR concessions (customer says item not delivered) are {usd(inr_paid)} on paid INR claims, which are never counted as bad debt.
+
+{limits(m)}
 License: MIT
 """
 

@@ -27,7 +27,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 
 **Blocker (program manager to dependency owner):** "[Milestone] is blocked by [predecessor] ([team], forecast [date]). Impact: [downstream milestone / KPI]. Ask: firm date or interim workaround by [date]."
 
-**Example from week of 2026-10-26:** "Refund cycle time was 3.77 days vs 3.30 days (+14.2%). Driver: US Mail-in transit up 2.22 days after carrier linehaul consolidation. Ask: Transportation Manager to assign a mitigation owner for R05 and bring a carrier SLA plan to the next WBR."
+**Example from week of 2026-10-26:** "Refund cycle time was 3.77 days vs 3.30 days (+14.2%). Driver: US Mail-in transit up 2.22 days after carrier linehaul consolidation. Ask: Transportation Manager (R05 owner, no mitigation recorded) to record a mitigation and bring a carrier SLA plan to the next WBR."
 
 ## 4. Escalation path
 
@@ -38,7 +38,7 @@ Program: Returns Experience and ReCommerce initiatives. Owner: ReCommerce Progra
 | L2 Sponsor | Red KPI 2+ consecutive weeks, blocked dependency, slip > 21 days, or High risk without mitigation | Director, Returns Experience & ReCommerce | At the WBR, or within 1 business day if urgent | WBR escalations section |
 | L3 Leadership | Customer-impacting incident, policy or abuse exposure, or a launch date at risk | Sponsor escalates to the VP-level business owner | Same day | Written 1-page escalation |
 
-Example escalations from the sample week (2026-10-26): 6 P1 gaps across 4 teams, including 2 High risks without mitigation (R04, R05) and M402, 63 days late, blocking 3 milestones.
+Example escalations from the sample week (2026-10-26): 6 P1 gaps across 2 teams (11 gaps across 4 teams), including 2 of 5 open High risks with no mitigation recorded (R04, R05) and M402, forecast to finish 63 days late (51 days overdue as of the report date), blocking 3 milestones.
 
 ## 5. Feedback loop
 

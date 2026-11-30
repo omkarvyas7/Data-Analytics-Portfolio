@@ -10,16 +10,18 @@ Built with SQLite SQL (CTEs and window functions, written to port to Redshift/Po
 
 ## What the week of 2026-10-26 to 2026-11-01 shows
 
+All data here is synthetic. The carrier incident and the contacts-per-day slope are built into `src/generate_data.py`, so the analysis below recovers them by construction. Treat it as a demonstration of the method, not a discovery. Milestones, risks and issues are a single snapshot as of 2026-11-01 and do not change with `--week`.
+
 - Refund cycle time is Red at 3.77 days against a 3.30 days target (+14.2%), and it has missed 4 of the last 4 weeks. One segment explains it. US Mail-in (20.2% of returns) adds +0.44 days, which is more than the whole +0.43-day program change. Its cycle time went from 4.08 to 6.27 days, and the extra time is carrier transit (+2.22 days), not returns-center processing (-0.03 days).
 - Slow refunds show up as customer contacts. Contacts per return is Red at 0.192 vs 0.180. Over 78 weeks, each extra day of refund cycle adds 0.0339 contacts per return (OLS, R-squared 0.96). That works out to about 2,611 excess contacts this week, or $11,749 a week and $610,959 a year at an assumed $4.50 per contact.
-- ReCommerce and disposition look good. Recovery rate is 38.6% vs a 36.0% target (+11.8% YoY, Electronics +15.0%), and landfill waste is down to 10,829 units from 15,285 in the same week last year (-29.2%).
-- On the program side, 2 of 5 initiatives are Red (Drop-off point expansion, Return reason capture redesign). 6 milestones are at risk and 3 are blocked, all by the same thing: the QR label API (M402), now 63 days late. It also holds up drop-off Wave 2, which is the long-term fix for mail-in transit. 2 High risks (R04, R05) have nobody assigned to mitigate them.
+- ReCommerce and disposition look good. Recovery rate is 38.6% vs a 36.0% target (+11.8% YoY, Electronics +15.0%), and landfill waste is down to 10,829 units from 15,285 in the same week last year (-29.2%). The year-over-year waste comparison is skewed by month-end calendar days (the prior-year week holds two higher-volume November days, this week one), so waste per 1,000 units shipped is the fairer view: 5.71 vs 8.36 (-31.7%).
+- On the program side, 2 of 5 initiatives are Red (Drop-off point expansion, Return reason capture redesign). 6 milestones are at risk and 3 are blocked, all by the same thing: the QR label API (M402), forecast to finish 63 days late (51 days overdue as of the report date). It also holds up drop-off Wave 2, which is the long-term fix for mail-in transit. 2 of 5 open High risks (R04, R05) have an owner but no mitigation recorded.
 - The run produces the Excel WBR, the PDF with a headline written from the numbers, and a gap list of 6 P1 and 5 P2 asks routed to 4 teams.
 
 ## What I'd recommend
 
 1. Escalate the carrier issue (R05) and fix the cause. Getting US Mail-in transit back to its pre-incident level takes program refund cycle time from 3.77 to 3.33 days (-0.44 days). The catch is that this still leaves it just above the 3.30 days target.
-2. While the carrier fix lands, pilot refund-at-first-carrier-scan for low-risk US Mail-in customers. The model puts program cycle time at 2.55 days (Green), and it should remove most of the ~2,611 cycle-driven excess contacts a week ($610,959 a year at the assumed rate). It needs an abuse guardrail from the Risk partner, and the returnless-refund rules are a good starting point.
+2. While the carrier fix lands, pilot refund-at-first-carrier-scan for low-risk US Mail-in customers. The model puts program cycle time at 2.55 days (Green), but that is a best case: it assumes every US Mail-in return were refunded at first carrier scan with a 0.25-day cycle, and a pilot for low-risk customers would cover only part of that volume. It should remove most of the ~2,611 cycle-driven excess contacts a week ($610,959 a year at the assumed rate). It needs an abuse guardrail from the Risk partner, and the returnless-refund rules are a good starting point.
 3. Unblock M402 (more engineering capacity, push the phase-2 fields out) so drop-off Wave 2 can launch and pull volume out of mail-in.
 
 ## How I worked through it
@@ -77,8 +79,10 @@ cd Data-Analytics-Portfolio/Returns-Program-Health-Automated-Reporting
 python -m venv .venv && .venv\Scripts\activate      # or source .venv/bin/activate
 pip install -r requirements.txt
 python src/run_all.py                                 # rebuilds data, db, WBR, workbooks, dashboard CSVs and preview, notebook, docs
-python src/run_wbr.py --week 2026-10-19               # WBR for any other Monday in the data range
+python src/run_wbr.py --week 2026-10-19               # WBR for another Monday in the valid range below
 ```
+
+`--week` accepts any Monday from 2026-05-04 to 2026-10-26. The data starts at 2025-05-05, and the year-over-year comparison needs the same week 364 days earlier, so earlier weeks are rejected with a message that lists this range.
 
 `python src/run_wbr.py` writes the Excel WBR, the PDF and the query CSVs. `python src/run_all.py` also writes the dashboard CSVs and the design preview image. Nothing is scheduled. `src/schedule/register_wbr_task.ps1` (Windows Task Scheduler) and `src/schedule/crontab.example` (cron) are examples that have never been run on a scheduler; `docs/schedule_refresh.md` describes the planned setup.
 

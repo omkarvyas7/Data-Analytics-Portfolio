@@ -2,6 +2,9 @@
 -- How match rate, ETA and contribution respond to the max dispatch radius (MDR).
 -- Question: where should the MDR sit? How much match rate does each extra mile buy, and what
 -- does it cost in ETA?
+-- Caveat: the radius is drawn per window, so each radius row uses a DIFFERENT set of windows
+-- (different riders and supply). Differences between rows, including the LAG columns, mix window
+-- effects with radius effects. Do not read the rows as a controlled radius sweep.
 -- One row per MDR x protocol (the radius protocols plus no-radius batching as a reference),
 -- with the change versus the next-smaller radius via LAG.
 

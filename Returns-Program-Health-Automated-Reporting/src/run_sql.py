@@ -24,10 +24,25 @@ WBR_QUERIES = {
 }
 
 
-def week_params(week):
-    d = date.fromisoformat(week)
+def valid_week_range(con):
+    """First and last week the WBR can run for. YoY needs the same week 364 days earlier,
+    so the first valid week is the first data week + 364 days."""
+    first, last = con.execute("SELECT MIN(week_start), MAX(week_start) FROM weekly_fact").fetchone()
+    return (date.fromisoformat(first) + timedelta(days=364)).isoformat(), last
+
+
+def week_params(week, con=None):
+    try:
+        d = date.fromisoformat(week)
+    except ValueError:
+        raise ValueError(f"--week must be a date in YYYY-MM-DD form (got {week})") from None
     if d.weekday() != 0:
         raise ValueError(f"--week must be a Monday (got {week}, a {d.strftime('%A')})")
+    if con is not None:
+        lo, hi = valid_week_range(con)
+        if not lo <= d.isoformat() <= hi:
+            raise ValueError(f"--week {week} is outside the valid range: any Monday from {lo} to {hi} "
+                             f"(the first data week + 364 days is needed for the year-over-year comparison)")
     return {"week_start": d.isoformat(), "week_end": (d + timedelta(days=6)).isoformat()}
 
 
@@ -39,9 +54,9 @@ def run_file(con, filename, params=None):
 
 def run_wbr_queries(week, save_dir=None):
     """Execute every WBR query for `week`; optionally save each result as CSV."""
-    params = week_params(week)
     con = sqlite3.connect(DB_PATH)
     try:
+        params = week_params(week, con)
         out = {key: run_file(con, fn, params) for key, fn in WBR_QUERIES.items()}
     finally:
         con.close()

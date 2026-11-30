@@ -6,7 +6,7 @@ The dashboard described here has not been built. `screenshots/dashboard.png` is 
 
 ## 1. Background
 
-The DMAIC project on returns disposition quality reduced the audited defect rate from 6.8% to 3.0%. Sustaining that gain needs a weekly view that site leaders, QA and the ReCommerce program can act on without asking an analyst for a query. Today, defect data sits in audit spreadsheets, cycle-time data in the warehouse system and recovery value in Finance reports. Nobody sees them together, and nothing tells a site manager that a week is out of control.
+The DMAIC project on returns disposition quality reduced the audited defect rate from 6.8% to 3.0%. The 6.8% baseline includes the Dec-Jan peak (8.2%). Against the non-peak baseline months (6.1%), the Control rate of 3.0% is 3.1 points (51%) lower. Sustaining that gain needs a weekly view that site leaders, QA and the ReCommerce program can act on without asking an analyst for a query. Today, defect data sits in audit spreadsheets, cycle-time data in the warehouse system and recovery value in Finance reports. Nobody sees them together, and nothing tells a site manager that a week is out of control.
 
 ## 2. Problem statement
 
@@ -51,7 +51,7 @@ Non-goals:
 | FR-6 | Show recovery value achieved vs potential and leakage $ by month and site. | Leakage = potential - achieved; monthly totals reconcile to the Finance recovery report within 0.5%. |
 | FR-7 | Show waste units (resellable units sent to recycle or destroy) per 10k units, by site and month. | Waste count matches `sql/07_waste_units.sql` for the same filters. |
 | FR-8 | Show dock-to-disposition cycle time (mean, p50, p90, p95) and % over the 48-hour SLA, with an I-MR chart of the daily mean. | Percentiles match `sql/05_cycle_time_percentiles.sql`; I-MR limits use 2.66 x MR-bar. |
-| FR-9 | Show a pilot / before-after panel comparing any site's selected period with a reference period, with a two-proportion z-test p-value. | For RC-CENTRAL baseline vs pilot the panel shows p = 4.5e-11, matching `data/processed/hypothesis_tests.csv`. |
+| FR-9 | Show a pilot / before-after panel comparing any site's selected period with a reference period, with a two-proportion z-test p-value. | For RC-CENTRAL baseline vs pilot the panel shows one-sided p = 4.5e-11, matching `data/processed/hypothesis_tests.csv`. |
 | FR-10 | Provide filters: date range, site, shift, category, phase, tenure band. | Every panel respects every filter; filter state persists in a shared URL. |
 | FR-11 | Refresh daily by 06:00 local time; show the data-as-of timestamp. | During the planned 20-business-day UAT, the refresh log must show success on every day. |
 | FR-12 | Email a weekly PDF snapshot to site managers every Monday 08:00 with any red flags listed first. | During the planned UAT, the subscription must deliver to the distribution list. |

@@ -255,7 +255,7 @@ def targets_table():
         ["liquidation_pct", "Liquidated share of dispositions", "pct", "lower", 0.360, 0.05, "Liquidation & Disposition", "INI-5", 5],
         ["recovery_rate", "Recovery rate ($ recovered / $ refunded)", "pct", "higher", 0.360, 0.03, "Liquidation & Disposition", "INI-5", 6],
         ["waste_units", "Waste (landfill) units", "units", "lower", 11000, 0.05, "Liquidation & Disposition", "INI-5", 7],
-        ["cost_per_return", "Cost per return", "usd", "lower", 6.80, 0.05, "Reverse Logistics Ops", "INI-3", 8],
+        ["cost_per_return", "Cost per return", "usd", "lower", 6.80, 0.05, "Returns Policy", "INI-2", 8],
     ], columns=["kpi", "display_name", "unit", "direction", "target", "amber_band", "owner_team", "initiative_id", "sort_order"])
 
 

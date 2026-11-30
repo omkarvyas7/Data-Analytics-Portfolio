@@ -50,6 +50,7 @@
   "comparison_baseline_rate": 0.06270337922403003,
   "comparison_pilot_rate": 0.05922165820642978,
   "comparison_p": 0.2912735555473992,
+  "comparison_p_two_sided": 0.5825471110947984,
   "did_pts": -0.055272420992785974,
   "did_p": 3.187509286461945e-07,
   "did_odds_ratio": 0.30554587373922343,

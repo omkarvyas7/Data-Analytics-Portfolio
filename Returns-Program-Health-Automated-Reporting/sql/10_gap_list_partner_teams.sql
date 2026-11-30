@@ -91,7 +91,7 @@ gaps AS (
            r.risk_id || ' ' || r.risk,
            'Severity ' || (r.likelihood * r.impact) || '; mitigation: ' || COALESCE(r.mitigation, 'none recorded')
                || '; target close ' || r.target_close_date,
-           'Assign a mitigation owner and plan, or accept the risk explicitly at the WBR'
+           'Record a mitigation plan, or accept the risk explicitly at the WBR'
     FROM risks r
     JOIN initiatives i ON i.initiative_id = r.initiative_id
     WHERE r.status <> 'Closed' AND r.likelihood * r.impact >= 15

@@ -1,4 +1,4 @@
-"""Check that linear_sum_assignment matches the notebook's cvxpy 0-1 integer program.
+"""Check linear_sum_assignment against a cvxpy ILP with the same objective as the notebook's (25 windows).
 
 Re-draws the first K windows with the same seed, solves the batched protocols both ways and
 asserts the same match count and total ETA / contribution. Skipped if cvxpy is missing.

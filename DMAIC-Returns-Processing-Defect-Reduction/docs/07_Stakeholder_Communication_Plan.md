@@ -29,7 +29,7 @@ Project: Returns Disposition Defect Reduction (DMAIC). Data is synthetic.
 
 ## Key messages by audience
 
-- Leadership: the defect rate fell from 6.8% to 3.0%. At current volume that protects about $98,483 a year in recovery value and avoids about 435 wasted units.
+- Leadership: the defect rate fell from 6.8% to 3.0%. The 6.8% baseline includes the Dec-Jan peak (8.2%). Against the non-peak baseline months (6.1%), the Control rate of 3.0% is 3.1 points (51%) lower. At current volume that protects about $98,483 a year in recovery value and avoids about 435 wasted units.
 - Site managers: three changes (SOP v3.0 grading matrix, checklist, photo step) and one weekly chart to watch.
 - Associates: clearer rules for open-box and electronics. The checklist is a job aid, not a performance test.
 - Finance: the benefit is the audited defect-rate change times the incremental leakage per defect ($16.90), sized on synthetic data.

@@ -117,7 +117,9 @@ def main():
     toks = [fmt_kpi(rag.loc[k_, "actual"], rag.loc[k_, "unit"]) for k_ in ["refund_cycle_days", "contacts_per_return", "recovery_rate", "waste_units"]]
     check("README quotes current KPI values", all(t in readme for t in toks), ", ".join(toks))
     check("README has repo map and preview", "What's in the repo" in readme and "screenshots/dashboard.png" in readme)
-    size_mb = sum(p.stat().st_size for p in ROOT.rglob("*") if p.is_file() and p.suffix != ".db") / 1e6
+    skip = {".venv", "venv", "__pycache__", ".git", ".ipynb_checkpoints"}
+    size_mb = sum(p.stat().st_size for p in ROOT.rglob("*")
+                  if p.is_file() and p.suffix != ".db" and not skip.intersection(p.relative_to(ROOT).parts)) / 1e6
     check("repo size < 50 MB (excl. db)", size_mb < 50, f"{size_mb:.1f} MB")
 
     w = max(len(n) for n, _, _ in results)

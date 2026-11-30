@@ -2,7 +2,7 @@
 
 Good analytics should end in a decision. The projects here take a business question, find the answer in the data, and put a number on what acting on it is worth. Then they hand it off as a dashboard, a memo or a weekly report that someone can use.
 
-Most of the work covers returns operations: refund abuse and bad debt, grading defects and program health. The rest covers dispatch, film performance, recommendations and NLP.
+Most of the work covers returns operations: refund abuse and bad debt, grading defects and program health. The rest covers dispatch, film performance and recommendations.
 
 Each folder stands on its own: README, SQL, Python, Excel workbook, docs and charts. Most rebuild from scratch with `python src/run_all.py`.
 
@@ -13,12 +13,11 @@ Each folder stands on its own: README, SQL, Python, Excel workbook, docs and cha
 | Project | What it's about | Headline result |
 |---|---|---|
 | [Returns Abuse & Bad Debt](./Returns-Abuse-and-Bad-Debt-Analysis/) | Which return behaviors cause refund losses, and which policy fixes them without hurting good customers | High-risk tier is 2.7% of customers but 31.3% of losses. The recommended policy saves 15.2% of loss dollars and touches 1.18% of good customers |
-| [DMAIC: Returns Defect Reduction](./DMAIC-Returns-Processing-Defect-Reduction/) | Lean Six Sigma project on returned items getting the wrong disposition | Pilot cut defects from 8.5% to 2.6% (p < 0.001). Network rate went from 6.8% to 3.0%, about $98k a year in recovery value |
-| [Returns Program Health & Automated WBR](./Returns-Program-Health-Automated-Reporting/) | One command builds the weekly business review (Excel + PDF) and a program tracker | Traced a refund cycle time miss (3.77 vs 3.30 days) to carrier transit on one channel, not the warehouse |
+| [DMAIC: Returns Defect Reduction](./DMAIC-Returns-Processing-Defect-Reduction/) | Lean Six Sigma project on returned items getting the wrong disposition | Pilot cut defects from 8.5% to 2.6% (one-sided p < 0.001). Network rate went from 6.8% to 3.0%, about $98k a year in recovery value |
+| [Returns Program Health & Automated WBR](./Returns-Program-Health-Automated-Reporting/) | One command builds the weekly business review (Excel + PDF) and a program tracker | Shows how a refund cycle time miss (3.77 vs 3.30 days) is traced to carrier transit on one channel, not the warehouse (synthetic data) |
 | [Ride-Hailing Dispatch Optimization](./Optimizing-Ride-Hailing-Services-Uber/) | Simulation comparing first-dispatch and batched driver matching | Batching cut average rider wait by 23.7% and the 90th percentile by 32.5% |
-| [Are Action Movies More Successful for Disney?](./Are-Action-Movies-More-Successful-for-Disney-/) | t-test and regression on box office data | Action looks 71% better on raw averages, but the effect disappears once budget is controlled (p = 0.98) |
-| [Movie Recommendation](./Movie-Recommendation/) | kNN recommender on MovieLens, plus SQL on rating coverage | 76.6% of movies have under 10 ratings, so only 450 titles are reliable to recommend from |
-| [NLP with Transformers](./Transformers_ChatGPT/) | Pretrained Hugging Face pipelines on short text tasks | Zero-shot tagging picked the right topic at 0.997 with no training data |
+| [Are Action Movies More Successful for Disney?](./Are-Action-Movies-More-Successful-for-Disney-/) | t-test and regression on box office data | Action looks 76% better on raw averages, but the effect is not significant once budget is controlled (p = 0.98) |
+| [Movie Recommendation](./Movie-Recommendation/) | kNN recommender on MovieLens, plus SQL on rating coverage | 76.7% of movies have under 10 ratings, so the recommender uses only the 450 titles with 50+ ratings |
 
 ## Where to find things
 
@@ -34,10 +33,10 @@ Each folder stands on its own: README, SQL, Python, Excel workbook, docs and cha
 
 ## About the data
 
-The three returns projects use synthetic data that I generated with a fixed seed, so every number is reproducible. None of it comes from Amazon or any employer. The ride-hailing project is also a simulation. Disney, MovieLens and the NLP examples use public data.
+The three returns projects use synthetic data that I generated with a fixed seed, so every number is reproducible. None of it comes from Amazon or any employer. The ride-hailing project is also a simulation. Disney and MovieLens use public data.
 
 ## Tools
 
-SQL (SQLite, written to port to Redshift or Postgres), Excel, Python (pandas, statsmodels, scipy, matplotlib), Tableau / QuickSight, Lean / DMAIC.
+SQL (SQLite, written to port to Redshift or Postgres), Excel, Python (pandas, statsmodels, scipy, matplotlib), Lean / DMAIC, plus dashboard specs and design previews for Tableau or QuickSight.
 
 [LinkedIn](https://www.linkedin.com/in/omkar-vyas/)

@@ -53,7 +53,7 @@ Order counts (the return-rate denominator) come from `data/processed/03_return_r
 Region, category, member flag, payment type, refund type, risk tier and request month range. They apply across sheets 1-6.
 
 ## Refresh cadence (planned)
-Nothing is scheduled today. The extract is rebuilt by hand with `python src/run_all.py`. The planned design is a daily rebuild at 06:00 local by the production pipeline, with the dashboard picking it up at 07:00, and risk tiers re-scored monthly. Returns Analytics would own the dashboard, and the data engineer would maintain the refresh job.
+Nothing is scheduled today. The extract is rebuilt by hand with `python src/run_all.py`, which regenerates the synthetic data; in production, a warehouse extract would replace generate_data.py and build_db.py. The planned design is a daily rebuild at 06:00 local by the production pipeline, with the dashboard picking it up at 07:00, and risk tiers re-scored monthly. Returns Analytics would own the dashboard, and the data engineer would maintain the refresh job.
 
 ## Access (planned)
 Aggregate sheets would be open to everyone on the returns side. Customer lookup would be limited to Risk and Abuse Investigators and Returns Operations.

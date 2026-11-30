@@ -77,84 +77,84 @@ week_start,kpi,value,t4w_rolling_avg,target,yoy_value,display_name,unit,directio
 2026-10-12,contacts_per_return,0.1875195423330361,0.18096352009205066,0.18,0.18246569470970508,Customer contacts per return,ratio,lower,Returns Experience Tech
 2026-10-19,contacts_per_return,0.18962729451178373,0.18432818110278076,0.18,0.18162328098880817,Customer contacts per return,ratio,lower,Returns Experience Tech
 2026-10-26,contacts_per_return,0.19227894151065633,0.18790464785736619,0.18,0.18291225872308833,Customer contacts per return,ratio,lower,Returns Experience Tech
-2025-05-05,cost_per_return,7.223887039919288,7.223887039919288,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-05-12,cost_per_return,7.261416963208219,7.242652001563753,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-05-19,cost_per_return,7.2363197767391325,7.240541259955546,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-05-26,cost_per_return,7.258188512697967,7.244953073141152,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-06-02,cost_per_return,7.268083142320016,7.256002098741334,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-06-09,cost_per_return,7.267258705146182,7.257462534225825,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-06-16,cost_per_return,7.263781004797144,7.264327841240327,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-06-23,cost_per_return,7.2610713662537085,7.265048554629263,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-06-30,cost_per_return,7.2479136609132455,7.26000618427757,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-07-07,cost_per_return,7.2759224271955105,7.262172114789902,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-07-14,cost_per_return,7.28834235135896,7.268312451430356,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-07-21,cost_per_return,7.274801784979587,7.2717450561118255,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-07-28,cost_per_return,7.251299323190619,7.272591471681169,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-08-04,cost_per_return,7.263983730580436,7.2696067975274,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-08-11,cost_per_return,7.2461655613183025,7.259062600017236,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-08-18,cost_per_return,7.263534298316613,7.256245728351493,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-08-25,cost_per_return,7.256344362614072,7.257506988207355,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-09-01,cost_per_return,7.250988435412693,7.25425816441542,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-09-08,cost_per_return,7.262399813278938,7.258316727405579,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-09-15,cost_per_return,7.247745457102133,7.254369517101959,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-09-22,cost_per_return,7.255718605196599,7.254213077747591,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-09-29,cost_per_return,7.271440127535293,7.259326000778241,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-10-06,cost_per_return,7.288116410465234,7.265755150074815,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-10-13,cost_per_return,7.262120845388247,7.269348997146343,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-10-20,cost_per_return,7.264810310649325,7.2716219235095245,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-10-27,cost_per_return,7.277195967891611,7.273060883598604,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-11-03,cost_per_return,7.251596718463653,7.263930960598209,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-11-10,cost_per_return,7.293690238971742,7.271823308994083,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-11-17,cost_per_return,7.284883588248999,7.276841628394001,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-11-24,cost_per_return,7.2524886282417205,7.2706647934815285,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-12-01,cost_per_return,7.210797880410448,7.260465083968227,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-12-08,cost_per_return,7.241779449621116,7.247487386630571,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-12-15,cost_per_return,7.235371948974741,7.235109476812006,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-12-22,cost_per_return,7.259432981098162,7.236845565026117,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2025-12-29,cost_per_return,7.237391663896276,7.243494010897574,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-01-05,cost_per_return,7.290350524723457,7.255636779673159,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-01-12,cost_per_return,7.278705645598375,7.266470203829067,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-01-19,cost_per_return,7.256377263636864,7.265706274463743,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-01-26,cost_per_return,7.277934454811045,7.275841972192435,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-02-02,cost_per_return,7.257400523927081,7.267604471993341,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-02-09,cost_per_return,7.253738738033753,7.261362745102185,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-02-16,cost_per_return,7.257291406026942,7.261591280699705,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-02-23,cost_per_return,7.28258175953329,7.262753106880266,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-03-02,cost_per_return,7.272338121483851,7.266487506269459,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-03-09,cost_per_return,7.236996660593276,7.26230198690934,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-03-16,cost_per_return,7.276607942790582,7.26713112110025,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-03-23,cost_per_return,7.251948712918136,7.259472859446461,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-03-30,cost_per_return,7.276152663403397,7.260426494926348,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-04-06,cost_per_return,7.251601844415039,7.264077790881789,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-04-13,cost_per_return,7.271526455466202,7.262807419050693,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-04-20,cost_per_return,7.211748036675649,7.252757249990072,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-04-27,cost_per_return,7.241280628756357,7.244039241328312,6.8,,Cost per return,usd,lower,Reverse Logistics Ops
-2026-05-04,cost_per_return,7.235116970895476,7.239918022948421,6.8,7.223887039919288,Cost per return,usd,lower,Reverse Logistics Ops
-2026-05-11,cost_per_return,7.272831653368921,7.2402443224241,6.8,7.261416963208219,Cost per return,usd,lower,Reverse Logistics Ops
-2026-05-18,cost_per_return,7.24336416596507,7.248148354746456,6.8,7.2363197767391325,Cost per return,usd,lower,Reverse Logistics Ops
-2026-05-25,cost_per_return,7.250538546243005,7.250462834118117,6.8,7.258188512697967,Cost per return,usd,lower,Reverse Logistics Ops
-2026-06-01,cost_per_return,7.241765436664316,7.252124950560328,6.8,7.268083142320016,Cost per return,usd,lower,Reverse Logistics Ops
-2026-06-08,cost_per_return,7.19614919505911,7.232954335982876,6.8,7.267258705146182,Cost per return,usd,lower,Reverse Logistics Ops
-2026-06-15,cost_per_return,7.286981241752939,7.243858604929843,6.8,7.263781004797144,Cost per return,usd,lower,Reverse Logistics Ops
-2026-06-22,cost_per_return,7.240190131517799,7.241271501248542,6.8,7.2610713662537085,Cost per return,usd,lower,Reverse Logistics Ops
-2026-06-29,cost_per_return,7.251021701314626,7.2435855674111185,6.8,7.2479136609132455,Cost per return,usd,lower,Reverse Logistics Ops
-2026-07-06,cost_per_return,7.260699517589268,7.259723148043658,6.8,7.2759224271955105,Cost per return,usd,lower,Reverse Logistics Ops
-2026-07-13,cost_per_return,7.2289776296279,7.245222245012398,6.8,7.28834235135896,Cost per return,usd,lower,Reverse Logistics Ops
-2026-07-20,cost_per_return,7.192907701938236,7.233401637617508,6.8,7.274801784979587,Cost per return,usd,lower,Reverse Logistics Ops
-2026-07-27,cost_per_return,7.120964159310036,7.20088725211636,6.8,7.251299323190619,Cost per return,usd,lower,Reverse Logistics Ops
-2026-08-03,cost_per_return,7.15499790040942,7.174461847821398,6.8,7.263983730580436,Cost per return,usd,lower,Reverse Logistics Ops
-2026-08-10,cost_per_return,7.107447054158698,7.144079203954098,6.8,7.2461655613183025,Cost per return,usd,lower,Reverse Logistics Ops
-2026-08-17,cost_per_return,7.07414793869885,7.1143892631442505,6.8,7.263534298316613,Cost per return,usd,lower,Reverse Logistics Ops
-2026-08-24,cost_per_return,7.062137168681348,7.099682515487078,6.8,7.256344362614072,Cost per return,usd,lower,Reverse Logistics Ops
-2026-08-31,cost_per_return,7.059511989952391,7.075811037872821,6.8,7.250988435412693,Cost per return,usd,lower,Reverse Logistics Ops
-2026-09-07,cost_per_return,7.056884060106938,7.063170289359881,6.8,7.262399813278938,Cost per return,usd,lower,Reverse Logistics Ops
-2026-09-14,cost_per_return,7.0277090276687195,7.051560561602349,6.8,7.247745457102133,Cost per return,usd,lower,Reverse Logistics Ops
-2026-09-21,cost_per_return,7.070974440521011,7.053769879562265,6.8,7.255718605196599,Cost per return,usd,lower,Reverse Logistics Ops
-2026-09-28,cost_per_return,7.066616067063355,7.0555458988400055,6.8,7.271440127535293,Cost per return,usd,lower,Reverse Logistics Ops
-2026-10-05,cost_per_return,7.056674103989073,7.0554934098105395,6.8,7.288116410465234,Cost per return,usd,lower,Reverse Logistics Ops
-2026-10-12,cost_per_return,7.075439659065906,7.067426067659836,6.8,7.262120845388247,Cost per return,usd,lower,Reverse Logistics Ops
-2026-10-19,cost_per_return,7.098892294628109,7.074405531186611,6.8,7.264810310649325,Cost per return,usd,lower,Reverse Logistics Ops
-2026-10-26,cost_per_return,7.0526564671616905,7.070915631211195,6.8,7.277195967891611,Cost per return,usd,lower,Reverse Logistics Ops
+2025-05-05,cost_per_return,7.223887039919288,7.223887039919288,6.8,,Cost per return,usd,lower,Returns Policy
+2025-05-12,cost_per_return,7.261416963208219,7.242652001563753,6.8,,Cost per return,usd,lower,Returns Policy
+2025-05-19,cost_per_return,7.2363197767391325,7.240541259955546,6.8,,Cost per return,usd,lower,Returns Policy
+2025-05-26,cost_per_return,7.258188512697967,7.244953073141152,6.8,,Cost per return,usd,lower,Returns Policy
+2025-06-02,cost_per_return,7.268083142320016,7.256002098741334,6.8,,Cost per return,usd,lower,Returns Policy
+2025-06-09,cost_per_return,7.267258705146182,7.257462534225825,6.8,,Cost per return,usd,lower,Returns Policy
+2025-06-16,cost_per_return,7.263781004797144,7.264327841240327,6.8,,Cost per return,usd,lower,Returns Policy
+2025-06-23,cost_per_return,7.2610713662537085,7.265048554629263,6.8,,Cost per return,usd,lower,Returns Policy
+2025-06-30,cost_per_return,7.2479136609132455,7.26000618427757,6.8,,Cost per return,usd,lower,Returns Policy
+2025-07-07,cost_per_return,7.2759224271955105,7.262172114789902,6.8,,Cost per return,usd,lower,Returns Policy
+2025-07-14,cost_per_return,7.28834235135896,7.268312451430356,6.8,,Cost per return,usd,lower,Returns Policy
+2025-07-21,cost_per_return,7.274801784979587,7.2717450561118255,6.8,,Cost per return,usd,lower,Returns Policy
+2025-07-28,cost_per_return,7.251299323190619,7.272591471681169,6.8,,Cost per return,usd,lower,Returns Policy
+2025-08-04,cost_per_return,7.263983730580436,7.2696067975274,6.8,,Cost per return,usd,lower,Returns Policy
+2025-08-11,cost_per_return,7.2461655613183025,7.259062600017236,6.8,,Cost per return,usd,lower,Returns Policy
+2025-08-18,cost_per_return,7.263534298316613,7.256245728351493,6.8,,Cost per return,usd,lower,Returns Policy
+2025-08-25,cost_per_return,7.256344362614072,7.257506988207355,6.8,,Cost per return,usd,lower,Returns Policy
+2025-09-01,cost_per_return,7.250988435412693,7.25425816441542,6.8,,Cost per return,usd,lower,Returns Policy
+2025-09-08,cost_per_return,7.262399813278938,7.258316727405579,6.8,,Cost per return,usd,lower,Returns Policy
+2025-09-15,cost_per_return,7.247745457102133,7.254369517101959,6.8,,Cost per return,usd,lower,Returns Policy
+2025-09-22,cost_per_return,7.255718605196599,7.254213077747591,6.8,,Cost per return,usd,lower,Returns Policy
+2025-09-29,cost_per_return,7.271440127535293,7.259326000778241,6.8,,Cost per return,usd,lower,Returns Policy
+2025-10-06,cost_per_return,7.288116410465234,7.265755150074815,6.8,,Cost per return,usd,lower,Returns Policy
+2025-10-13,cost_per_return,7.262120845388247,7.269348997146343,6.8,,Cost per return,usd,lower,Returns Policy
+2025-10-20,cost_per_return,7.264810310649325,7.2716219235095245,6.8,,Cost per return,usd,lower,Returns Policy
+2025-10-27,cost_per_return,7.277195967891611,7.273060883598604,6.8,,Cost per return,usd,lower,Returns Policy
+2025-11-03,cost_per_return,7.251596718463653,7.263930960598209,6.8,,Cost per return,usd,lower,Returns Policy
+2025-11-10,cost_per_return,7.293690238971742,7.271823308994083,6.8,,Cost per return,usd,lower,Returns Policy
+2025-11-17,cost_per_return,7.284883588248999,7.276841628394001,6.8,,Cost per return,usd,lower,Returns Policy
+2025-11-24,cost_per_return,7.2524886282417205,7.2706647934815285,6.8,,Cost per return,usd,lower,Returns Policy
+2025-12-01,cost_per_return,7.210797880410448,7.260465083968227,6.8,,Cost per return,usd,lower,Returns Policy
+2025-12-08,cost_per_return,7.241779449621116,7.247487386630571,6.8,,Cost per return,usd,lower,Returns Policy
+2025-12-15,cost_per_return,7.235371948974741,7.235109476812006,6.8,,Cost per return,usd,lower,Returns Policy
+2025-12-22,cost_per_return,7.259432981098162,7.236845565026117,6.8,,Cost per return,usd,lower,Returns Policy
+2025-12-29,cost_per_return,7.237391663896276,7.243494010897574,6.8,,Cost per return,usd,lower,Returns Policy
+2026-01-05,cost_per_return,7.290350524723457,7.255636779673159,6.8,,Cost per return,usd,lower,Returns Policy
+2026-01-12,cost_per_return,7.278705645598375,7.266470203829067,6.8,,Cost per return,usd,lower,Returns Policy
+2026-01-19,cost_per_return,7.256377263636864,7.265706274463743,6.8,,Cost per return,usd,lower,Returns Policy
+2026-01-26,cost_per_return,7.277934454811045,7.275841972192435,6.8,,Cost per return,usd,lower,Returns Policy
+2026-02-02,cost_per_return,7.257400523927081,7.267604471993341,6.8,,Cost per return,usd,lower,Returns Policy
+2026-02-09,cost_per_return,7.253738738033753,7.261362745102185,6.8,,Cost per return,usd,lower,Returns Policy
+2026-02-16,cost_per_return,7.257291406026942,7.261591280699705,6.8,,Cost per return,usd,lower,Returns Policy
+2026-02-23,cost_per_return,7.28258175953329,7.262753106880266,6.8,,Cost per return,usd,lower,Returns Policy
+2026-03-02,cost_per_return,7.272338121483851,7.266487506269459,6.8,,Cost per return,usd,lower,Returns Policy
+2026-03-09,cost_per_return,7.236996660593276,7.26230198690934,6.8,,Cost per return,usd,lower,Returns Policy
+2026-03-16,cost_per_return,7.276607942790582,7.26713112110025,6.8,,Cost per return,usd,lower,Returns Policy
+2026-03-23,cost_per_return,7.251948712918136,7.259472859446461,6.8,,Cost per return,usd,lower,Returns Policy
+2026-03-30,cost_per_return,7.276152663403397,7.260426494926348,6.8,,Cost per return,usd,lower,Returns Policy
+2026-04-06,cost_per_return,7.251601844415039,7.264077790881789,6.8,,Cost per return,usd,lower,Returns Policy
+2026-04-13,cost_per_return,7.271526455466202,7.262807419050693,6.8,,Cost per return,usd,lower,Returns Policy
+2026-04-20,cost_per_return,7.211748036675649,7.252757249990072,6.8,,Cost per return,usd,lower,Returns Policy
+2026-04-27,cost_per_return,7.241280628756357,7.244039241328312,6.8,,Cost per return,usd,lower,Returns Policy
+2026-05-04,cost_per_return,7.235116970895476,7.239918022948421,6.8,7.223887039919288,Cost per return,usd,lower,Returns Policy
+2026-05-11,cost_per_return,7.272831653368921,7.2402443224241,6.8,7.261416963208219,Cost per return,usd,lower,Returns Policy
+2026-05-18,cost_per_return,7.24336416596507,7.248148354746456,6.8,7.2363197767391325,Cost per return,usd,lower,Returns Policy
+2026-05-25,cost_per_return,7.250538546243005,7.250462834118117,6.8,7.258188512697967,Cost per return,usd,lower,Returns Policy
+2026-06-01,cost_per_return,7.241765436664316,7.252124950560328,6.8,7.268083142320016,Cost per return,usd,lower,Returns Policy
+2026-06-08,cost_per_return,7.19614919505911,7.232954335982876,6.8,7.267258705146182,Cost per return,usd,lower,Returns Policy
+2026-06-15,cost_per_return,7.286981241752939,7.243858604929843,6.8,7.263781004797144,Cost per return,usd,lower,Returns Policy
+2026-06-22,cost_per_return,7.240190131517799,7.241271501248542,6.8,7.2610713662537085,Cost per return,usd,lower,Returns Policy
+2026-06-29,cost_per_return,7.251021701314626,7.2435855674111185,6.8,7.2479136609132455,Cost per return,usd,lower,Returns Policy
+2026-07-06,cost_per_return,7.260699517589268,7.259723148043658,6.8,7.2759224271955105,Cost per return,usd,lower,Returns Policy
+2026-07-13,cost_per_return,7.2289776296279,7.245222245012398,6.8,7.28834235135896,Cost per return,usd,lower,Returns Policy
+2026-07-20,cost_per_return,7.192907701938236,7.233401637617508,6.8,7.274801784979587,Cost per return,usd,lower,Returns Policy
+2026-07-27,cost_per_return,7.120964159310036,7.20088725211636,6.8,7.251299323190619,Cost per return,usd,lower,Returns Policy
+2026-08-03,cost_per_return,7.15499790040942,7.174461847821398,6.8,7.263983730580436,Cost per return,usd,lower,Returns Policy
+2026-08-10,cost_per_return,7.107447054158698,7.144079203954098,6.8,7.2461655613183025,Cost per return,usd,lower,Returns Policy
+2026-08-17,cost_per_return,7.07414793869885,7.1143892631442505,6.8,7.263534298316613,Cost per return,usd,lower,Returns Policy
+2026-08-24,cost_per_return,7.062137168681348,7.099682515487078,6.8,7.256344362614072,Cost per return,usd,lower,Returns Policy
+2026-08-31,cost_per_return,7.059511989952391,7.075811037872821,6.8,7.250988435412693,Cost per return,usd,lower,Returns Policy
+2026-09-07,cost_per_return,7.056884060106938,7.063170289359881,6.8,7.262399813278938,Cost per return,usd,lower,Returns Policy
+2026-09-14,cost_per_return,7.0277090276687195,7.051560561602349,6.8,7.247745457102133,Cost per return,usd,lower,Returns Policy
+2026-09-21,cost_per_return,7.070974440521011,7.053769879562265,6.8,7.255718605196599,Cost per return,usd,lower,Returns Policy
+2026-09-28,cost_per_return,7.066616067063355,7.0555458988400055,6.8,7.271440127535293,Cost per return,usd,lower,Returns Policy
+2026-10-05,cost_per_return,7.056674103989073,7.0554934098105395,6.8,7.288116410465234,Cost per return,usd,lower,Returns Policy
+2026-10-12,cost_per_return,7.075439659065906,7.067426067659836,6.8,7.262120845388247,Cost per return,usd,lower,Returns Policy
+2026-10-19,cost_per_return,7.098892294628109,7.074405531186611,6.8,7.264810310649325,Cost per return,usd,lower,Returns Policy
+2026-10-26,cost_per_return,7.0526564671616905,7.070915631211195,6.8,7.277195967891611,Cost per return,usd,lower,Returns Policy
 2025-05-05,liquidation_pct,0.3444055725620041,0.3444055725620041,0.36,,Liquidated share of dispositions,pct,lower,Liquidation & Disposition
 2025-05-12,liquidation_pct,0.34543306393836176,0.34491931825018296,0.36,,Liquidated share of dispositions,pct,lower,Liquidation & Disposition
 2025-05-19,liquidation_pct,0.3474436986387303,0.34576077837969876,0.36,,Liquidated share of dispositions,pct,lower,Liquidation & Disposition

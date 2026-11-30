@@ -26,7 +26,7 @@ Each initiative is tied to one KPI it is supposed to move:
 | Returnless refunds for low-value items | Returns Policy | 4/6 | 0 | 0 | 14 | 1 | Amber |
 | Liquidation partner onboarding | Liquidation & Disposition | 3/5 | 0 | 0 | 14 | 0 | Green |
 
-2 initiatives are Red (Drop-off point expansion, Return reason capture redesign). 6 milestones are at risk and 3 are blocked by a dependency. The critical path runs through M402 (QR label and reason-code API), 63 days late with a forecast of 2026-11-13; it blocks drop-off Wave 2 (M304) and two reason-capture milestones.
+2 initiatives are Red (Drop-off point expansion, Return reason capture redesign). 6 milestones are at risk and 3 are blocked by a dependency. The critical path runs through M402 (QR label and reason-code API), forecast to finish 63 days late on 2026-11-13 (51 days overdue as of the report date); it blocks drop-off Wave 2 (M304) and two reason-capture milestones.
 
 ## 3. Governance and cadence (proposed)
 
@@ -100,7 +100,7 @@ Statuses are the sample snapshot as of 2026-11-01 (synthetic data). Slip = actua
 | R09 | INI-5 | EU partner recovery below business case | 2 | 4 | 8 | Closed | Disposition Program Manager | Auction floor pricing pilot | 2026-10-09 |
 | R10 | INI-5 | Liquidation lot quality disputes delay payment | 3 | 2 | 6 | Open | Finance Partner | Standard lot manifest and photo audit | 2026-12-18 |
 
-Severity = likelihood x impact (1-5 each). High >= 15. 2 High risks (R04, R05) have no mitigation recorded or are past their close date, so the WBR flags them for escalation.
+Severity = likelihood x impact (1-5 each). High >= 15. 2 of 5 open High risks (R04, R05) have an owner but no mitigation recorded, so the WBR flags them for escalation.
 
 ## 7. Dependencies
 

@@ -170,7 +170,7 @@
   "s7_pct_good": 1.18,
   "patterns": [
     {
-      "pattern": "Serial returners (resale value lost)",
+      "pattern": "Serial returners (resale value lost, not fraud)",
       "events": 6464,
       "customers": 414,
       "pct_of_customers": 2.07,
@@ -188,7 +188,7 @@
       "pct_of_pattern_loss": 19.86
     },
     {
-      "pattern": "Refund issued, item never received (bad debt)",
+      "pattern": "Bad debt (refund issued, item not back within 30 days)",
       "events": 971,
       "customers": 710,
       "pct_of_customers": 3.55,
@@ -197,7 +197,7 @@
       "pct_of_pattern_loss": 17.47
     },
     {
-      "pattern": "INR claims at other addresses",
+      "pattern": "INR concessions at other addresses (customer says item not delivered)",
       "events": 754,
       "customers": 724,
       "pct_of_customers": 3.62,
@@ -206,7 +206,7 @@
       "pct_of_pattern_loss": 11.91
     },
     {
-      "pattern": "INR claims at cluster addresses",
+      "pattern": "INR concessions at cluster addresses (customer says item not delivered)",
       "events": 235,
       "customers": 91,
       "pct_of_customers": 0.46,

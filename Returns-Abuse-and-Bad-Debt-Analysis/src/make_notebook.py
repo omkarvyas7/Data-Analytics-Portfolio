@@ -48,7 +48,8 @@ CELLS = [
              "print(f'Score AUC on held-out window: {auc:.3f}')\n"
              "print(f\"Loss-event rate High vs Low: {m['high_loss_event_rate']}% vs {m['low_loss_event_rate']}%\")"),
     ("md", "Every rule flag has an odds ratio above 1, and none of the confidence intervals include 1, so each "
-           "rule earns its points. The address-cluster and condition-mismatch rules carry the most weight. "
+           "rule is associated with higher odds of a loss event. The point weights are judgment calls and do not "
+           "track the odds ratios closely. The address-cluster and condition-mismatch rules show the highest odds. "
            "The AUC above says the score ranks risk moderately well. That's fine for a rules-based tier that "
            "routes customers to a slower refund flow. It wouldn't be good enough to deny anyone service."),
     ("md", "## 5. Improve: abuse patterns and policy simulation"),

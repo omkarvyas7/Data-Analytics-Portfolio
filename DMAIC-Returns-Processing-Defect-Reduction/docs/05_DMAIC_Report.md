@@ -8,7 +8,7 @@ Returned items were graded into the wrong disposition 6.8% of the time (audited 
 
 Four causes explained most of the problem: new associates in their first 30 days, an unclear grading SOP for open-box and electronics, the night shift, and a missing photo-grading step at RC-CENTRAL. The January backlog after peak season made all of them worse.
 
-Three fixes were piloted at RC-CENTRAL in March and April 2026: SOP v3.0 with a visual open-box / electronics grading matrix, an 8-point grading checklist, and a mandatory photo step. The pilot site's defect rate fell from 8.5% to 2.6% (p = 4.5e-11), while the other sites stayed flat (6.3% to 5.9%). After the network rollout in May, the network defect rate averaged **3.0%**, below the 3.5% goal.
+Three fixes were piloted at RC-CENTRAL in March and April 2026: SOP v3.0 with a visual open-box / electronics grading matrix, an 8-point grading checklist, and a mandatory photo step. The pilot site's defect rate fell from 8.5% to 2.6% (one-sided p = 4.5e-11), while the other sites stayed flat (6.3% to 5.9%). After the network rollout in May, the network defect rate averaged **3.0%**, below the 3.5% goal. The 6.8% baseline includes the Dec-Jan peak (8.2%). Against the non-peak baseline months (6.1%), the Control rate of 3.0% is 3.1 points (51%) lower.
 
 What it means for the business, at current volume (150,918 units a year):
 
@@ -29,7 +29,7 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 ## 1. Define
 
-**Problem.** 6.8% of audited units got the wrong disposition. Over eight months $195,203 of recovery value leaked and 468 resellable units were scrapped.
+**Problem.** 6.8% of audited units got the wrong disposition. Over eight months the total recovery shortfall vs potential (includes routine variation) was $195,203, of which an estimated $122,290 is attributable to misgrades, and 468 resellable units were scrapped.
 
 **Goal.** Control-period defect rate at or below 3.5% by 30 June 2026, recovery rate at or above 97%, waste per 10k down at least 50%, mean cycle time at or below 12 hours. See `docs/01_Project_Charter.md`.
 
@@ -149,7 +149,7 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 | Comparison sites | Pilot | 1773 | 105 | 5.9% | $1.72 | 35.9 | 10.7 |
 | Comparison sites | Control | 1626 | 54 | 3.3% | $1.13 | 17.5 | 10.1 |
 
-**Hypothesis test.** H0: the pilot-site defect rate did not fall. Two-proportion z-test: z = -6.48, one-sided p = 4.5e-11. The rate fell by 69%, a change of -7.3 to -4.5 percentage points (95% CI). The comparison sites showed no significant change over the same weeks (p = 0.29). A difference-in-differences logistic model gives an interaction odds ratio of 0.31 (p = 3.2e-07), so the drop is not explained by seasonality alone.
+**Hypothesis test.** H0: the pilot-site defect rate did not fall. Two-proportion z-test: z = -6.48, one-sided p = 4.5e-11. The rate fell by 69%, a change of -7.3 to -4.5 percentage points (95% CI). The comparison sites showed no significant change over the same weeks (one-sided p = 0.29, two-sided p = 0.58). A difference-in-differences logistic model gives an interaction odds ratio of 0.31 (two-sided p = 3.2e-07), so the drop is not explained by seasonality alone.
 
 ![Pilot before and after](../screenshots/pilot_before_after.png)
 
@@ -157,13 +157,13 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 **Rollout.** SOP v3.0, the checklist and the photo step went live at all four sites on 1 May 2026.
 
-**Result.** The network defect rate fell from 6.8% to 3.0% (z = -6.86, p = 3.5e-12). DPMO went from 68,165 to 29,559, sigma from 2.98 to 3.38 and FPY from 90.6% to 95.8%. The comparison sites fell from 5.9% in the pilot window to 3.3% after rollout (p = 1.7e-04), so the pilot result repeated at the other three sites.
+**Result.** The network defect rate fell from 6.8% to 3.0% (z = -6.86, one-sided p = 3.5e-12). The 6.8% baseline includes the Dec-Jan peak (8.2%). Against the non-peak baseline months (6.1%), the Control rate of 3.0% is 3.1 points (51%) lower. DPMO went from 68,165 to 29,559, sigma from 2.98 to 3.38 and FPY from 90.6% to 95.8%. The comparison sites fell from 5.9% in the pilot window to 3.3% after rollout (one-sided p = 1.7e-04), so the pilot result repeated at the other three sites.
 
-**p-chart.** Limits were recalculated for the Control period: centre line 3.09% vs 6.83% at baseline (full weeks only). The Control period had 0 out-of-control signals in 8 full weeks. 4 of those weeks were at or below the 3.5% target. Weekly values bounce around because each week has only about 251 audits.
+**p-chart.** Limits were recalculated for the Control period: centre line 3.09% vs 6.83% at baseline (full weeks only). The Control period had 0 weeks outside these limits in 8 full weeks. The limits are fitted on those same weeks, so they are provisional until 20 or more weeks exist, and this is not yet evidence that the process is in control. 4 of those weeks were at or below the 3.5% target. Weekly values bounce around because each week has only about 251 audits.
 
 ![p-chart](../screenshots/p_chart_weekly_defect_rate.png)
 
-**Cycle time and capability.** Control mean 10.3 h, p95 17.0 h, 0.00% over the 48-hour SLA, Ppk 1.62 (baseline 0.85). Lower spring volume explains much of the cycle-time gain. The checklist has a small cost: mean grading time was 0.48 h per unit in Control vs 0.43 h in normal baseline months (value-stream chart).
+**Cycle time and capability.** Control mean 10.3 h, p95 17.0 h, 0.00% over the 48-hour SLA, Ppk 1.62 (baseline 0.85). The Ppk comparison is not like for like: the baseline includes the Dec-Jan peak and Control is a quiet spring. Mean daily cycle time was not better than in comparable months (9.5 h in Jul-Sep 2025 vs 10.3 h in Control). The checklist has a small cost: mean grading time was 0.48 h per unit in Control vs 0.43 h in normal baseline months (value-stream chart).
 
 ![Capability](../screenshots/cycle_time_capability.png)
 
@@ -171,10 +171,17 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 ## 6. Financial impact (method)
 
-Incremental leakage per defect = mean leakage on defective audited units - mean leakage on correct audited units (baseline) = $16.90. Annual benefit = annual units x (baseline rate - control rate) x incremental leakage = 150,918 x (6.82% - 2.96%) x $16.90 = **$98,483**. At exactly the 3.5% target the benefit would be $84,603. The figure excludes complaint handling cost, second-return processing and the value of waste avoided beyond recovery $, so it is a conservative estimate. The Excel Scenario tab lets Finance change the target and the inputs.
+Incremental leakage per defect = mean leakage on defective audited units - mean leakage on correct audited units (baseline) = $16.90. Annual benefit = annual units x (baseline rate - control rate) x incremental leakage = 150,918 x (6.82% - 2.96%) x $16.90 = **$98,483**. At exactly the 3.5% target the benefit would be $84,603. The figure excludes complaint handling cost, second-return processing and the value of waste avoided beyond recovery $. It uses a baseline that includes the Dec-Jan peak and assumes the Control rate holds through the next peak. The Excel Scenario tab lets Finance change the target and the inputs.
 
 ## 7. Limitations and next steps
 
 - The data is synthetic. Effect sizes were built into the generator, and the analysis recovers them. A real project would also run an attribute agreement analysis on the auditors.
 - The new-hire fix was not piloted, and the Control-period new-hire defect rate (4.9%) is based on only 61 audits.
 - The next Q4 peak is the real test of the control plan. The reaction plan for a backlog index above 1.1 should be rehearsed in October.
+
+**Threats to validity.**
+
+- Not randomised: RC-CENTRAL was picked as the pilot site because it was the worst site, so some regression to the mean is possible.
+- RC-CENTRAL was also the only site without the photo step, so part of the pilot gain comes from giving it a step the other sites already had.
+- The audit rate at the pilot site was 20% during the pilot vs about 10% elsewhere.
+- Seasonality: the baseline (Jul to Feb) includes the Dec-Jan peak, the pilot ran in Mar-Apr and Control in May-Jun, and there is no concurrent comparison group after the network rollout.

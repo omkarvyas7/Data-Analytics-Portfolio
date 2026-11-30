@@ -53,6 +53,15 @@ def load_facts() -> dict:
     wk = q("SELECT AVG(n) AS n FROM (SELECT week_start, COUNT(*) n FROM v_units WHERE phase='Control' GROUP BY 1)")
     f["control_units_per_week"] = float(wk.n.iloc[0])
     f["months"] = q("SELECT month, COUNT(*) AS n FROM v_units GROUP BY month").set_index("month").n.to_dict()
+    f["baseline_units"] = sum(v for k, v in f["months"].items() if k < "2026-03")
+    # Defect status is known only for audited units, so the misgrade share of the baseline shortfall is an
+    # estimate: baseline units x audited baseline defect rate x incremental leakage per defect.
+    f["est_misgrade_leak"] = f["baseline_units"] * m["network_baseline_rate"] * m["leak_per_defect"]
+    nonpeak_drop = m["nonpeak_rate"] - m["network_control_rate"]
+    f["peak_note"] = (f"The {pct(m['network_baseline_rate'])} baseline includes the Dec-Jan peak "
+                      f"({pct(m['peak_rate'])}). Against the non-peak baseline months ({pct(m['nonpeak_rate'])}), "
+                      f"the Control rate of {pct(m['network_control_rate'])} is {nonpeak_drop * 100:.1f} points "
+                      f"({nonpeak_drop / m['nonpeak_rate']:.0%}) lower.")
     con.close()
     f["dq"] = pd.read_csv(PROC / "data_quality_log.csv")
     f["pareto"] = pd.read_csv(PROC / "03_defect_pareto_by_cause.csv")
@@ -94,7 +103,7 @@ Returned items arrive at four returns processing centers (RC-WEST, RC-CENTRAL, R
 
 ## 2. Problem statement
 
-From July 2025 to February 2026, **{pct(f['network_baseline_rate'])}** of QA-audited units ({f['baseline_defects']:,} of {f['baseline_audited']:,}) received the wrong disposition, a DPMO of **{num(f['baseline_dpmo'])}** (about {f['baseline_sigma']:.2f} sigma). Over the same eight months, misgrades left **{usd(f['baseline_leakage_total'])}** of recovery value unrealized across {num(sum(v for k, v in f['months'].items() if k < '2026-03'))} units, sent **{f['baseline_waste_units']:,}** resellable units to recycle or destroy, and generated a customer complaint rate of {pct(f['complaint_baseline'], 2)} of units processed. RC-CENTRAL had the highest site defect rate ({pct(sb['RC-CENTRAL'])}).
+From July 2025 to February 2026, **{pct(f['network_baseline_rate'])}** of QA-audited units ({f['baseline_defects']:,} of {f['baseline_audited']:,}) received the wrong disposition, a DPMO of **{num(f['baseline_dpmo'])}** (about {f['baseline_sigma']:.2f} sigma). Over the same eight months, the total recovery shortfall vs potential (includes routine variation) was **{usd(f['baseline_leakage_total'])}** across {num(f['baseline_units'])} units. An estimated {usd(f['est_misgrade_leak'])} of it is attributable to misgrades (baseline units x audited defect rate x {usd(f['leak_per_defect'], 2)} incremental leakage per defect). Misgrades also sent **{f['baseline_waste_units']:,}** resellable units to recycle or destroy, and generated a customer complaint rate of {pct(f['complaint_baseline'], 2)} of units processed. RC-CENTRAL had the highest site defect rate ({pct(sb['RC-CENTRAL'])}).
 
 ## 3. Goal statement (SMART)
 
@@ -199,7 +208,7 @@ Data is synthetic. The VOC below is simulated. It draws on four sources: resale 
 | Sustainability program | "We should not shred anything resellable." | Zero avoidable waste | Waste units | Resellable units sent to recycle/destroy per 10k | -50% vs baseline ({f['waste10k_baseline']:.1f}) |
 | Returns Operations Manager | "Graders are not sure how to call open-box electronics; every site does it differently." | Clear, standard grading criteria | Disposition defect rate | Defects / audited units, DPMO | <= {pct(f['target_defect_rate'])} |
 | Site shift leads | "January backlog means units sit on the floor for a day before grading." | Timely disposition | Dock-to-disposition hours | Mean, p95, % > 48 h SLA | Mean <= 12 h, < 1% over SLA |
-| New associates | "Training was mostly shadowing; I learned the open-box rules by getting audited." | Usable job aids | New-hire defect rate | Defect rate for tenure < 30 days | Halve vs baseline ({pct(f['newhire_rate']['Baseline'])}) |
+| New associates | "Training was mostly shadowing; I learned the open-box rules by getting audited." | Usable job aids | New-hire defect rate | Defect rate for tenure < 30 days | <= 6.0% (target, not a pilot result; baseline {pct(f['newhire_rate']['Baseline'])}) |
 
 ## CTQ tree
 
@@ -223,7 +232,7 @@ The dashboard described here has not been built. `screenshots/dashboard.png` is 
 
 ## 1. Background
 
-The DMAIC project on returns disposition quality reduced the audited defect rate from {pct(f['network_baseline_rate'])} to {pct(f['network_control_rate'])}. Sustaining that gain needs a weekly view that site leaders, QA and the ReCommerce program can act on without asking an analyst for a query. Today, defect data sits in audit spreadsheets, cycle-time data in the warehouse system and recovery value in Finance reports. Nobody sees them together, and nothing tells a site manager that a week is out of control.
+The DMAIC project on returns disposition quality reduced the audited defect rate from {pct(f['network_baseline_rate'])} to {pct(f['network_control_rate'])}. {f['peak_note']} Sustaining that gain needs a weekly view that site leaders, QA and the ReCommerce program can act on without asking an analyst for a query. Today, defect data sits in audit spreadsheets, cycle-time data in the warehouse system and recovery value in Finance reports. Nobody sees them together, and nothing tells a site manager that a week is out of control.
 
 ## 2. Problem statement
 
@@ -268,7 +277,7 @@ Non-goals:
 | FR-6 | Show recovery value achieved vs potential and leakage $ by month and site. | Leakage = potential - achieved; monthly totals reconcile to the Finance recovery report within 0.5%. |
 | FR-7 | Show waste units (resellable units sent to recycle or destroy) per 10k units, by site and month. | Waste count matches `sql/07_waste_units.sql` for the same filters. |
 | FR-8 | Show dock-to-disposition cycle time (mean, p50, p90, p95) and % over the 48-hour SLA, with an I-MR chart of the daily mean. | Percentiles match `sql/05_cycle_time_percentiles.sql`; I-MR limits use 2.66 x MR-bar. |
-| FR-9 | Show a pilot / before-after panel comparing any site's selected period with a reference period, with a two-proportion z-test p-value. | For RC-CENTRAL baseline vs pilot the panel shows p = {f['pilot_p']:.1e}, matching `data/processed/hypothesis_tests.csv`. |
+| FR-9 | Show a pilot / before-after panel comparing any site's selected period with a reference period, with a two-proportion z-test p-value. | For RC-CENTRAL baseline vs pilot the panel shows one-sided p = {f['pilot_p']:.1e}, matching `data/processed/hypothesis_tests.csv`. |
 | FR-10 | Provide filters: date range, site, shift, category, phase, tenure band. | Every panel respects every filter; filter state persists in a shared URL. |
 | FR-11 | Refresh daily by 06:00 local time; show the data-as-of timestamp. | During the planned 20-business-day UAT, the refresh log must show success on every day. |
 | FR-12 | Email a weekly PDF snapshot to site managers every Monday 08:00 with any red flags listed first. | During the planned UAT, the subscription must deliver to the distribution list. |
@@ -337,13 +346,13 @@ def control_plan(f: dict) -> str:
 
 Process owner: Returns QA Manager | Effective 1 May 2026 | Review: monthly for 6 months, then quarterly. Data is synthetic.
 
-Control limits below come from the Control period (May to June 2026) unless stated. p-chart limits move with the weekly audit count n, so the values shown use the average Control-period n of {f['ctl_nbar']:.0f} audits per week.
+Control limits below come from the Control period (May to June 2026) unless stated. p-chart limits move with the weekly audit count n, so the values shown use the average Control-period n of {f['ctl_nbar']:.0f} audits per week. The p-chart and I-MR limits are fitted on the same Control period (8 full weeks) they are used to judge, so they are provisional until 20 or more weeks exist.
 
 | # | Metric (CTQ) | Target / spec | Control limits | Frequency and method | Owner | Reaction plan |
 |---|---|---|---|---|---|---|
 | 1 | Network disposition defect rate (audited) | <= {pct(f['target_defect_rate'])} | p-chart: CL {pct(f['pchart_control_pbar'], 2)}, UCL {pct(f['ctl_ucl_avg_n'], 2)}, LCL {pct(f['ctl_lcl_avg_n'], 2)} at n = {f['ctl_nbar']:.0f} | Weekly, p-chart in the Excel tracker (planned dashboard once built) | Returns QA Manager | Point above UCL or 7 weeks above CL: raise audit rate to 25% at the affected site for 1 week, Pareto the new defects, root cause in 48 h, correct SOP or retrain |
 | 2 | Site defect rate | <= 4.0% per site, 4-week rolling | p-chart per site (4-week window) | Weekly | Returns Operations Manager (site) | Site above UCL: shift-lead huddle, side-by-side grading calibration with QA |
-| 3 | Defect rate, associates with tenure < 30 days | <= 6.0% | Monthly attribute chart | Monthly | Learning & Development | Above target: review new-hire defects with L&D and decide whether to fund the proposed buddy period and Electronics certification (proposed, not implemented) |
+| 3 | Defect rate, associates with tenure < 30 days | <= 6.0% (target, not a pilot result) | Monthly attribute chart | Monthly | Learning & Development | Above target: review new-hire defects with L&D and decide whether to fund the proposed buddy period and Electronics certification (proposed, not implemented) |
 | 4 | Photo step compliance | >= 95% (Control actual {pct(f['photo']['Control'])}) | Lower limit 93% | Daily, grading-tool report | Returns Operations Manager | Below 93% on any shift: station check (camera, UI), shift-lead follow-up same day |
 | 5 | Checklist completion (new grading-tool field) | >= 98% | Lower limit 95% | Daily | Software Development Engineer (feed), site ops (behaviour) | Field missing: fix feed within 2 business days; low completion: coach at start-of-shift |
 | 6 | Mean dock-to-disposition hours (daily) | <= 12 h | I-MR: X-bar {f['imr_ctl_xbar_hrs']:.1f} h, UCL {f['imr_ctl_ucl_hrs']:.1f} h, LCL {f['imr_ctl_lcl_hrs']:.1f} h | Daily, I-MR chart | Returns Operations Manager | Above UCL 2 days in a row: open overflow grading stations, pull flex labor; at backlog index > 1.1, add a second QA audit pass for Electronics |
@@ -365,7 +374,7 @@ Control limits below come from the Control period (May to June 2026) unless stat
 
 ## Hand-off
 
-The Project Lead hands the dashboard requirements and design spec, the Excel tracker, SQL (`sql/`), weekly feed (`sql/09_weekly_control_chart_feed.sql`) and this plan to the Returns QA Manager on 30 June 2026. The project closes when 8 weeks of Control data stay in statistical control; the Control period had {f['pchart_control_signals']} out-of-control signals in {f['pchart_control_weeks']} full weeks.
+The Project Lead hands the dashboard requirements and design spec, the Excel tracker, SQL (`sql/`), weekly feed (`sql/09_weekly_control_chart_feed.sql`) and this plan to the Returns QA Manager on 30 June 2026. The Control period had {f['pchart_control_signals']} weeks outside the provisional p-chart limits in {f['pchart_control_weeks']} full weeks. Because those limits come from the same weeks, this does not yet show the process is in statistical control. The process owner re-fits the limits and confirms control once 20 or more weeks exist.
 """
 
 
@@ -401,7 +410,7 @@ Project: Returns Disposition Defect Reduction (DMAIC). Data is synthetic.
 
 ## Key messages by audience
 
-- Leadership: the defect rate fell from {pct(f['network_baseline_rate'])} to {pct(f['network_control_rate'])}. At current volume that protects about {usd(f['annual_dollars'])} a year in recovery value and avoids about {num(f['waste_avoided'])} wasted units.
+- Leadership: the defect rate fell from {pct(f['network_baseline_rate'])} to {pct(f['network_control_rate'])}. {f['peak_note']} At current volume that protects about {usd(f['annual_dollars'])} a year in recovery value and avoids about {num(f['waste_avoided'])} wasted units.
 - Site managers: three changes (SOP v3.0 grading matrix, checklist, photo step) and one weekly chart to watch.
 - Associates: clearer rules for open-box and electronics. The checklist is a job aid, not a performance test.
 - Finance: the benefit is the audited defect-rate change times the incremental leakage per defect ({usd(f['leak_per_defect'], 2)}), sized on synthetic data.
@@ -456,7 +465,7 @@ Returned items were graded into the wrong disposition {pct(f['network_baseline_r
 
 Four causes explained most of the problem: new associates in their first 30 days, an unclear grading SOP for open-box and electronics, the night shift, and a missing photo-grading step at RC-CENTRAL. The January backlog after peak season made all of them worse.
 
-Three fixes were piloted at RC-CENTRAL in March and April 2026: SOP v3.0 with a visual open-box / electronics grading matrix, an 8-point grading checklist, and a mandatory photo step. The pilot site's defect rate fell from {pct(f['pilot_site_baseline_rate'])} to {pct(f['pilot_site_pilot_rate'])} (p = {f['pilot_p']:.1e}), while the other sites stayed flat ({pct(f['comparison_baseline_rate'])} to {pct(f['comparison_pilot_rate'])}). After the network rollout in May, the network defect rate averaged **{pct(f['network_control_rate'])}**, below the {pct(f['target_defect_rate'])} goal.
+Three fixes were piloted at RC-CENTRAL in March and April 2026: SOP v3.0 with a visual open-box / electronics grading matrix, an 8-point grading checklist, and a mandatory photo step. The pilot site's defect rate fell from {pct(f['pilot_site_baseline_rate'])} to {pct(f['pilot_site_pilot_rate'])} (one-sided p = {f['pilot_p']:.1e}), while the other sites stayed flat ({pct(f['comparison_baseline_rate'])} to {pct(f['comparison_pilot_rate'])}). After the network rollout in May, the network defect rate averaged **{pct(f['network_control_rate'])}**, below the {pct(f['target_defect_rate'])} goal. {f['peak_note']}
 
 What it means for the business, at current volume ({num(f['annual_units'])} units a year):
 
@@ -477,7 +486,7 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 ## 1. Define
 
-**Problem.** {pct(f['network_baseline_rate'])} of audited units got the wrong disposition. Over eight months {usd(f['baseline_leakage_total'])} of recovery value leaked and {f['baseline_waste_units']:,} resellable units were scrapped.
+**Problem.** {pct(f['network_baseline_rate'])} of audited units got the wrong disposition. Over eight months the total recovery shortfall vs potential (includes routine variation) was {usd(f['baseline_leakage_total'])}, of which an estimated {usd(f['est_misgrade_leak'])} is attributable to misgrades, and {f['baseline_waste_units']:,} resellable units were scrapped.
 
 **Goal.** Control-period defect rate at or below {pct(f['target_defect_rate'])} by 30 June 2026, recovery rate at or above 97%, waste per 10k down at least 50%, mean cycle time at or below 12 hours. See `docs/01_Project_Charter.md`.
 
@@ -545,7 +554,7 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 {pilot_tbl}
 
-**Hypothesis test.** H0: the pilot-site defect rate did not fall. Two-proportion z-test: z = {f['pilot_z']:.2f}, one-sided p = {f['pilot_p']:.1e}. The rate fell by {abs(f['pilot_rel_change']):.0%}, a change of {f['pilot_diff_ci_low'] * 100:.1f} to {f['pilot_diff_ci_high'] * 100:.1f} percentage points (95% CI). The comparison sites showed no significant change over the same weeks (p = {f['comparison_p']:.2f}). A difference-in-differences logistic model gives an interaction odds ratio of {f['did_odds_ratio']:.2f} (p = {f['did_p']:.1e}), so the drop is not explained by seasonality alone.
+**Hypothesis test.** H0: the pilot-site defect rate did not fall. Two-proportion z-test: z = {f['pilot_z']:.2f}, one-sided p = {f['pilot_p']:.1e}. The rate fell by {abs(f['pilot_rel_change']):.0%}, a change of {f['pilot_diff_ci_low'] * 100:.1f} to {f['pilot_diff_ci_high'] * 100:.1f} percentage points (95% CI). The comparison sites showed no significant change over the same weeks (one-sided p = {f['comparison_p']:.2f}, two-sided p = {f['comparison_p_two_sided']:.2f}). A difference-in-differences logistic model gives an interaction odds ratio of {f['did_odds_ratio']:.2f} (two-sided p = {f['did_p']:.1e}), so the drop is not explained by seasonality alone.
 
 ![Pilot before and after](../screenshots/pilot_before_after.png)
 
@@ -553,13 +562,13 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 **Rollout.** SOP v3.0, the checklist and the photo step went live at all four sites on 1 May 2026.
 
-**Result.** The network defect rate fell from {pct(f['network_baseline_rate'])} to {pct(f['network_control_rate'])} (z = {f['network_z']:.2f}, p = {f['network_p']:.1e}). DPMO went from {num(f['baseline_dpmo'])} to {num(f['control_dpmo'])}, sigma from {f['baseline_sigma']:.2f} to {f['control_sigma']:.2f} and FPY from {pct(f['baseline_fpy'])} to {pct(f['control_fpy'])}. The comparison sites fell from {pct(f['comparison_pilot_rate'])} in the pilot window to {pct(f['comparison_control_rate'])} after rollout (p = {f['comparison_rollout_p']:.1e}), so the pilot result repeated at the other three sites.
+**Result.** The network defect rate fell from {pct(f['network_baseline_rate'])} to {pct(f['network_control_rate'])} (z = {f['network_z']:.2f}, one-sided p = {f['network_p']:.1e}). {f['peak_note']} DPMO went from {num(f['baseline_dpmo'])} to {num(f['control_dpmo'])}, sigma from {f['baseline_sigma']:.2f} to {f['control_sigma']:.2f} and FPY from {pct(f['baseline_fpy'])} to {pct(f['control_fpy'])}. The comparison sites fell from {pct(f['comparison_pilot_rate'])} in the pilot window to {pct(f['comparison_control_rate'])} after rollout (one-sided p = {f['comparison_rollout_p']:.1e}), so the pilot result repeated at the other three sites.
 
-**p-chart.** Limits were recalculated for the Control period: centre line {pct(f['pchart_control_pbar'], 2)} vs {pct(f['pchart_baseline_pbar'], 2)} at baseline (full weeks only). The Control period had {f['pchart_control_signals']} out-of-control signals in {f['pchart_control_weeks']} full weeks. {f['ctl_weeks_le_target']} of those weeks were at or below the {pct(f['target_defect_rate'])} target. Weekly values bounce around because each week has only about {f['ctl_nbar']:.0f} audits.
+**p-chart.** Limits were recalculated for the Control period: centre line {pct(f['pchart_control_pbar'], 2)} vs {pct(f['pchart_baseline_pbar'], 2)} at baseline (full weeks only). The Control period had {f['pchart_control_signals']} weeks outside these limits in {f['pchart_control_weeks']} full weeks. The limits are fitted on those same weeks, so they are provisional until 20 or more weeks exist, and this is not yet evidence that the process is in control. {f['ctl_weeks_le_target']} of those weeks were at or below the {pct(f['target_defect_rate'])} target. Weekly values bounce around because each week has only about {f['ctl_nbar']:.0f} audits.
 
 ![p-chart](../screenshots/p_chart_weekly_defect_rate.png)
 
-**Cycle time and capability.** Control mean {f['cap_control_mean']:.1f} h, p95 {f['cap_control_p95']:.1f} h, {pct(f['cap_control_pct_over'], 2)} over the 48-hour SLA, Ppk {f['cap_control_ppk']:.2f} (baseline {f['cap_baseline_ppk']:.2f}). Lower spring volume explains much of the cycle-time gain. The checklist has a small cost: mean grading time was {g_ctl:.2f} h per unit in Control vs {g_norm:.2f} h in normal baseline months (value-stream chart).
+**Cycle time and capability.** Control mean {f['cap_control_mean']:.1f} h, p95 {f['cap_control_p95']:.1f} h, {pct(f['cap_control_pct_over'], 2)} over the 48-hour SLA, Ppk {f['cap_control_ppk']:.2f} (baseline {f['cap_baseline_ppk']:.2f}). The Ppk comparison is not like for like: the baseline includes the Dec-Jan peak and Control is a quiet spring. Mean daily cycle time was not better than in comparable months ({f['imr_ref_xbar_hrs']:.1f} h in Jul-Sep 2025 vs {f['imr_ctl_xbar_hrs']:.1f} h in Control). The checklist has a small cost: mean grading time was {g_ctl:.2f} h per unit in Control vs {g_norm:.2f} h in normal baseline months (value-stream chart).
 
 ![Capability](../screenshots/cycle_time_capability.png)
 
@@ -567,13 +576,20 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 ## 6. Financial impact (method)
 
-Incremental leakage per defect = mean leakage on defective audited units - mean leakage on correct audited units (baseline) = {usd(f['leak_per_defect'], 2)}. Annual benefit = annual units x (baseline rate - control rate) x incremental leakage = {num(f['annual_units'])} x ({pct(f['network_baseline_rate'], 2)} - {pct(f['network_control_rate'], 2)}) x {usd(f['leak_per_defect'], 2)} = **{usd(f['annual_dollars'])}**. At exactly the {pct(f['target_defect_rate'])} target the benefit would be {usd(f['target_dollars'])}. The figure excludes complaint handling cost, second-return processing and the value of waste avoided beyond recovery $, so it is a conservative estimate. The Excel Scenario tab lets Finance change the target and the inputs.
+Incremental leakage per defect = mean leakage on defective audited units - mean leakage on correct audited units (baseline) = {usd(f['leak_per_defect'], 2)}. Annual benefit = annual units x (baseline rate - control rate) x incremental leakage = {num(f['annual_units'])} x ({pct(f['network_baseline_rate'], 2)} - {pct(f['network_control_rate'], 2)}) x {usd(f['leak_per_defect'], 2)} = **{usd(f['annual_dollars'])}**. At exactly the {pct(f['target_defect_rate'])} target the benefit would be {usd(f['target_dollars'])}. The figure excludes complaint handling cost, second-return processing and the value of waste avoided beyond recovery $. It uses a baseline that includes the Dec-Jan peak and assumes the Control rate holds through the next peak. The Excel Scenario tab lets Finance change the target and the inputs.
 
 ## 7. Limitations and next steps
 
 - The data is synthetic. Effect sizes were built into the generator, and the analysis recovers them. A real project would also run an attribute agreement analysis on the auditors.
 - The new-hire fix was not piloted, and the Control-period new-hire defect rate ({pct(f['newhire_rate']['Control'])}) is based on only {f['newhire_n']['Control']} audits.
 - The next Q4 peak is the real test of the control plan. The reaction plan for a backlog index above 1.1 should be rehearsed in October.
+
+**Threats to validity.**
+
+- Not randomised: RC-CENTRAL was picked as the pilot site because it was the worst site, so some regression to the mean is possible.
+- RC-CENTRAL was also the only site without the photo step, so part of the pilot gain comes from giving it a step the other sites already had.
+- The audit rate at the pilot site was 20% during the pilot vs about 10% elsewhere.
+- Seasonality: the baseline (Jul to Feb) includes the Dec-Jan peak, the pilot ran in Mar-Apr and Control in May-Jun, and there is no concurrent comparison group after the network rollout.
 """
 
 
@@ -591,15 +607,17 @@ Design preview: a matplotlib render of the layout in dashboard/dashboard_spec.md
 
 ## What I found
 
-- At baseline, {pct(f['network_baseline_rate'])} of {num(f['baseline_audited'])} audited units got the wrong disposition. That works out to DPMO {num(f['baseline_dpmo'])}, about {f['baseline_sigma']:.2f} sigma, with a first-pass yield of {pct(f['baseline_fpy'])}. Over 8 months the misgrades cost {usd(f['baseline_leakage_total'])} in recovery value and sent {f['baseline_waste_units']} resellable units to recycle or destroy.
+- At baseline, {pct(f['network_baseline_rate'])} of {num(f['baseline_audited'])} audited units got the wrong disposition. That works out to DPMO {num(f['baseline_dpmo'])}, about {f['baseline_sigma']:.2f} sigma, with a first-pass yield of {pct(f['baseline_fpy'])}. First-pass yield also counts units sent back for re-grade as failures, so it is lower than 1 minus the defect rate. Over 8 months the total recovery shortfall vs potential (includes routine variation) was {usd(f['baseline_leakage_total'])}, of which an estimated {usd(f['est_misgrade_leak'])} is attributable to misgrades. Misgrades also sent {f['baseline_waste_units']} resellable units to recycle or destroy.
 - A logistic regression backed up six drivers. Associates in their first 30 days had the biggest effect (odds ratio {ors_txt(f, 'tenure_lt30')}), followed by items that were truly open-box ({ors_txt(f, 'true_open_box')}), Electronics ({ors_txt(f, 'electronics')}), no photo-grading step ({ors_txt(f, 'no_photo_step')}), night shift ({ors_txt(f, 'night_shift')}) and the Dec-Jan backlog ({ors_txt(f, 'peak_backlog_dec_jan')}). On the Pareto, the top 3 causes cover {pct(f['pareto_top3_share'])} of defects.
-- The pilot at RC-CENTRAL (SOP v3.0, a grading checklist and a photo step) cut that site's defect rate from {pct(f['pilot_site_baseline_rate'])} to {pct(f['pilot_site_pilot_rate'])} (two-proportion z = {f['pilot_z']:.2f}, p = {f['pilot_p']:.1e}). The comparison sites barely moved over the same weeks ({pct(f['comparison_baseline_rate'])} to {pct(f['comparison_pilot_rate'])}, p = {f['comparison_p']:.2f}), so seasonality doesn't explain it.
-- After the network rollout the defect rate averaged {pct(f['network_control_rate'])}, under the {pct(f['target_defect_rate'])} goal. Sigma went from {f['baseline_sigma']:.2f} to {f['control_sigma']:.2f}, recovery rate from {pct(f['recovery_rate_baseline'])} to {pct(f['recovery_rate_control'])}, and waste from {f['waste10k_baseline']:.1f} to {f['waste10k_control']:.1f} units per 10k.
+- The pilot at RC-CENTRAL (SOP v3.0, a grading checklist and a photo step) cut that site's defect rate from {pct(f['pilot_site_baseline_rate'])} to {pct(f['pilot_site_pilot_rate'])} (two-proportion z = {f['pilot_z']:.2f}, one-sided p = {f['pilot_p']:.1e}). The comparison sites barely moved over the same weeks ({pct(f['comparison_baseline_rate'])} to {pct(f['comparison_pilot_rate'])}, one-sided p = {f['comparison_p']:.2f}, two-sided p = {f['comparison_p_two_sided']:.2f}), so seasonality doesn't explain it.
+- After the network rollout the defect rate averaged {pct(f['network_control_rate'])}, under the {pct(f['target_defect_rate'])} goal. {f['peak_note']} Sigma went from {f['baseline_sigma']:.2f} to {f['control_sigma']:.2f}, recovery rate from {pct(f['recovery_rate_baseline'])} to {pct(f['recovery_rate_control'])}, and waste from {f['waste10k_baseline']:.1f} to {f['waste10k_control']:.1f} units per 10k.
 - Most of the cycle time is waiting. Triage and grading are only {pct(f['vs_normal_va_share'], 0)} of dock-to-disposition time. In the Dec-Jan peak the queue to grading grew to {f['vs_peak_queue_hrs']:.1f} h, and {f['imr_days_above_ref_ucl_oct_apr']} of {f['imr_days_oct_apr']} days from Oct to Apr sat above the I-MR reference limit.
+
+Sigma uses 1 opportunity per unit and a 1.5 sigma shift; table lookup rounds down to 0.01. All two-proportion z-test p-values are one-sided (H1: the rate fell).
 
 ## What I'd recommend
 
-Keep SOP v3.0, the checklist and the photo step as standard work, with the Returns QA Manager owning the control plan. At the Control-period rate that means about **{num(f['defects_avoided'])} fewer wrong dispositions** and **{usd(f['annual_dollars'])} of recovery value** a year ({usd(f['leak_per_defect'], 2)} of extra leakage per defect), plus about {num(f['waste_avoided'])} fewer scrapped units and {num(f['complaints_avoided'])} fewer complaints.
+Keep SOP v3.0, the checklist and the photo step as standard work, with the Returns QA Manager owning the control plan. At the Control-period rate, measured against the full baseline that includes the Dec-Jan peak, that means about **{num(f['defects_avoided'])} fewer wrong dispositions** and **{usd(f['annual_dollars'])} of recovery value** a year ({usd(f['leak_per_defect'], 2)} of extra leakage per defect), plus about {num(f['waste_avoided'])} fewer scrapped units and {num(f['complaints_avoided'])} fewer complaints.
 
 Two things I'd try next, neither of which was piloted: a 2-week buddy period for Q4 seasonal hires (new hires ran at {pct(f['newhire_rate']['Baseline'])} against {pct(f['network_baseline_rate'])} overall), and opening flex grading stations once the backlog index passes 1.1.
 
@@ -635,10 +653,13 @@ Also: [fishbone](docs/fishbone_ishikawa.png), [I-MR chart](screenshots/imr_chart
 git clone https://github.com/omkarvyas7/Data-Analytics-Portfolio.git
 cd Data-Analytics-Portfolio/DMAIC-Returns-Processing-Defect-Reduction
 python -m venv .venv
-.venv\\Scripts\\activate          (macOS/Linux: source .venv/bin/activate)
+.venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python src/run_all.py
 ```
+
+Needs Python 3.10+ (tested on 3.13). The generator uses a fixed seed (20260705), so every run gives the same data. A full run takes about 1 to 2.5 minutes.
 
 `run_all.py` rebuilds everything in order: data, SQLite database, SQL outputs, stats and charts, the Excel workbook, the dashboard CSV extract and design preview, the docs, and the executed notebook. The SQL is written for SQLite but sticks to CTEs and window functions, so moving it to Redshift or Postgres mostly means changing the date functions (the SQL headers note where).
 

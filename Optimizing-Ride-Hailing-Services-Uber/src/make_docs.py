@@ -1,4 +1,4 @@
-"""Write the memo and requirements doc (md, docx, pdf). Numbers come from metrics.load().
+﻿"""Write the memo and requirements doc (md, docx, pdf). Numbers come from metrics.load().
 
 Outputs go to docs/Executive_Summary_Dispatch_Recommendation.* and
 docs/Requirements_Dispatch_Performance_Dashboard.*
@@ -25,13 +25,13 @@ Basis: Monte Carlo simulation of {m['windows']:,} seeded batching windows ({m['r
 
 ## Recommendation
 
-Replace greedy first-dispatch with batched assignment that minimizes total rider ETA, cap the dispatch radius at 3 miles, and roll the change out through a proposed zone-level pilot, tracked on a planned Dispatch Performance Dashboard (a design spec and preview exist; the dashboard is not built). In the simulation this cuts average rider ETA by {abs(m['eta_pct']):.1f}% with no change in match rate. With the radius in place it also serves {m['mdr_match_pp']:.2f} percentage points more riders and adds {m['mdr_contrib_pct']:.2f}% modelled contribution.
+Replace greedy first-dispatch with batched assignment that minimizes total rider ETA, cap the dispatch radius at 3 miles, and roll the change out through a proposed zone-level pilot, tracked on a planned Dispatch Performance Dashboard (a design spec and preview exist; the dashboard is not built). In the simulation this cuts average rider ETA by {abs(m['eta_pct']):.1f}% with no change in match rate. The 3-mile radius is a design choice, not a tested optimum. At 3 miles (the {m['m3_windows']} windows drawn with that radius) batching serves {m['m3_match_batched']:.2f}% of riders against {m['mdr_m3_greedy_match']:.2f}% for greedy ({m['m3_pp']:+.2f} pp), average ETA is {m['m3_eta_batched']:.2f} against {m['m3_eta_greedy']:.2f} minutes, and modelled contribution is ${m['m3_contrib_batched']:.2f} against ${m['m3_contrib_greedy']:.2f} per window ({m['m3_contrib_pct']:+.2f}%). All figures are for one seed (42) with no confidence intervals.
 
 ## The problem with first-dispatch
 
 - Greedy first-dispatch gives each request the nearest open driver in arrival order. Early requests take drivers that later requests needed, and the tail grows: {m['tail_greedy']:.2f}% of matched riders wait 12+ minutes, and the average window p90 ETA is {m['greedy_p90']:.2f} minutes.
 - On the same riders and drivers, greedy dispatch costs {m['greedy_enroute']:.2f} unpaid en-route minutes per window. Batching costs {m['batched_enroute']:.2f}.
-- Once a dispatch radius is enforced, greedy dispatch strands riders it could have served. Its match rate is {m['mdr_match_greedy']:.2f}%, against {m['mdr_match_batched']:.2f}% for batching.
+- Once a dispatch radius is enforced, greedy dispatch strands riders it could have served. Averaged over windows whose radius is drawn at random from 1.5, 2, 3 and 4 miles, its match rate is {m['mdr_match_greedy']:.2f}%, against {m['mdr_match_batched']:.2f}% for batching.
 
 ## Results
 
@@ -40,17 +40,19 @@ Replace greedy first-dispatch with batched assignment that minimizes total rider
 | Avg rider ETA (min), no radius | {m['greedy_eta']:.2f} | {m['batched_eta']:.2f} | {m['eta_pct']:+.2f}% |
 | Avg window p90 ETA (min), no radius | {m['greedy_p90']:.2f} | {m['batched_p90']:.2f} | {m['p90_pct']:+.2f}% |
 | Riders waiting 12+ min, no radius | {m['tail_greedy']:.2f}% | {m['tail_batched']:.2f}% | {m['tail_batched'] - m['tail_greedy']:+.2f} pp |
-| Match rate, 1.5-4 mile radius | {m['mdr_match_greedy']:.2f}% | {m['mdr_match_batched']:.2f}% | {m['mdr_match_pp']:+.2f} pp |
-| Avg rider ETA (min), with radius | {m['mdr_eta_greedy']:.2f} | {m['mdr_eta_batched']:.2f} | {m['mdr_eta_pct']:+.2f}% |
-| Contribution per window, with radius | ${m['contrib_greedy_mdr_avg']:.2f} | ${m['contrib_batched_mdr_avg']:.2f} | {m['mdr_contrib_pct']:+.2f}% |
+| Match rate, average over random 1.5, 2, 3 or 4 mile radius | {m['mdr_match_greedy']:.2f}% | {m['mdr_match_batched']:.2f}% | {m['mdr_match_pp']:+.2f} pp |
+| Avg rider ETA (min), same radius mix | {m['mdr_eta_greedy']:.2f} | {m['mdr_eta_batched']:.2f} | {m['mdr_eta_pct']:+.2f}% |
+| Contribution per window, same radius mix | ${m['contrib_greedy_mdr_avg']:.2f} | ${m['contrib_batched_mdr_avg']:.2f} | {m['mdr_contrib_pct']:+.2f}% |
+| Match rate, 3-mile windows only ({m['m3_windows']} windows) | {m['mdr_m3_greedy_match']:.2f}% | {m['m3_match_batched']:.2f}% | {m['m3_pp']:+.2f} pp |
+| Contribution per window, 3-mile windows only | ${m['m3_contrib_greedy']:.2f} | ${m['m3_contrib_batched']:.2f} | {m['m3_contrib_pct']:+.2f}% |
 
 - The gain is largest when drivers are scarce. In under-supplied windows (fewer than 0.8 drivers per rider, {m['sup_under_windows']} windows) batching cuts ETA by {m['sup_under_pct']:.2f}% ({m['sup_under_saved']:.2f} minutes per rider). In over-supplied windows ({m['sup_over_windows']} windows) the gain is {m['sup_over_pct']:.2f}% ({m['sup_over_saved']:.2f} minutes).
-- The radius is the main trade-off. At 3 miles batching keeps a {m['m3_match_batched']:.2f}% match rate, close to {m['m3_match_norad']:.2f}% with no radius, at {m['m3_eta_batched']:.2f} minutes average ETA. At 1.5 miles the match rate falls to {m['m15_match_batched']:.2f}%.
+- The radius is the main trade-off. At 3 miles batching has an {m['m3_match_batched']:.2f}% match rate against {m['m3_match_norad']:.2f}% with no radius (a cost of {m['m3_match_norad'] - m['m3_match_batched']:.2f} pp), at {m['m3_eta_batched']:.2f} against {m['m3_eta_norad']:.2f} minutes average ETA. At 1.5 miles the match rate falls to {m['m15_match_batched']:.2f}%. Each radius row uses a different set of windows (the radius is drawn per window), so differences between radius rows mix window effects with radius effects and 3 and 4 miles cannot be ranked.
 - Maximizing contribution instead of minimizing ETA adds {m['profit_contrib_pct']:.2f}% contribution over greedy (radius enforced), but average ETA rises {m['profit_eta_pct']:.2f}% versus greedy. That is why it is not the default.
 
 ## Risks and how the planned dashboard would catch them
 
-The gap analysis flags {m['gap_windows']} of {m['windows']:,} windows where batching looks worse on at least one KPI. None of them ({m['gap_true_regression']}) is a true ETA regression on the same riders. In {m['gap_more_riders']} windows average ETA is higher only because batching served extra riders who would otherwise go unmatched. {m['gap_p90_only']} have a longer p90 tail with a better average, and {m['gap_contrib_only']} earn less contribution because the objective ignores fare. The planned dashboard would label each flag by cause, so operations could tell these apart from a real regression before deciding to roll back.
+The gap analysis flags {m['gap_windows']} of {m['windows']:,} windows where batching looks worse on at least one KPI. The count of true ETA regressions on the same riders is {m['gap_true_regression']}, but that is guaranteed by the assignment, not a finding: batched min-ETA minimises total ETA among maximum-size matchings, so with equal matches its average ETA cannot exceed greedy's. In {m['gap_more_riders']} windows average ETA is higher, which is consistent with batching serving extra riders who would otherwise go unmatched. {m['gap_p90_only']} have a longer p90 tail with a better average, and {m['gap_contrib_only']} earn less contribution because the objective ignores fare. The planned dashboard would label each flag by cause, so operations could tell these apart from a real regression before deciding to roll back.
 
 ## Proposed plan (planned, not started)
 
@@ -66,6 +68,10 @@ The weeks below match the milestone table in the requirements doc. None of these
 
 - 6 x 6 mile zone, 18 mph average speed, lognormal traffic noise, about 15 requests per window, design supply ratios of 0.6 to 1.5 drivers per rider, radius drawn from 1.5, 2, 3 and 4 miles.
 - Contribution is fare (base $2.50 + $1.25 per trip mile + $0.30 per trip minute) minus $0.65 per unpaid en-route mile. It is a model input, not a P&L figure.
+- Trip length is lognormal with a median of 4 miles, trip time is 2.5 minutes per trip mile, and en-route speed is 18 mph.
+- Batching holds requests for a window (think 30 seconds). Rider ETA counts only driver arrival time and excludes that wait, so the ETA saving is not shown net of the hold.
+- Both protocols see exact ETAs, and greedy takes riders in random order.
+- All figures are for one seed (42), with no confidence intervals or repeat seeds. Radius rows rest on about 230 to 270 windows each.
 - Unmatched riders do not carry into the next window, and driver repositioning and cancellations are not modelled. These figures need a field pilot before they are used for planning.
 """
 
@@ -77,13 +83,13 @@ Status: Draft v1.0, for review | Data: simulated ({m['windows']:,} windows), see
 
 ## 1. Background
 
-Operations is considering a move from greedy first-dispatch to batched dispatch with a maximum dispatch radius (MDR). The simulation in this repository shows a {abs(m['eta_pct']):.1f}% cut in average rider ETA, and a {m['mdr_match_pp']:.2f} pp gain in match rate when a radius is enforced. To run a pilot, operations needs a single view that compares protocols on the same KPI definitions and shows regressions early.
+Operations is considering a move from greedy first-dispatch to batched dispatch with a maximum dispatch radius (MDR). The simulation in this repository shows a {abs(m['eta_pct']):.1f}% cut in average rider ETA, and a {m['mdr_match_pp']:.2f} pp gain in match rate when a radius is enforced (average over windows with a random radius of 1.5, 2, 3 or 4 miles; {m['m3_pp']:+.2f} pp in the 3-mile windows alone). To run a pilot, operations needs a single view that compares protocols on the same KPI definitions and shows regressions early.
 
 The dashboard has not been built. This repository holds a CSV extract and build spec for a Tableau or QuickSight dashboard, plus a matplotlib design preview (screenshots/dashboard.png).
 
 ## 2. Problem statement
 
-Without a shared dashboard, dispatch KPIs end up in ad hoc queries with different definitions (average ETA per window in one place, per rider in another). Without a gap classification, a pilot can also be stopped on a false alarm. In the simulation {m['gap_windows']} windows look worse on some KPI, but {m['gap_true_regression']} are true ETA regressions.
+Without a shared dashboard, dispatch KPIs end up in ad hoc queries with different definitions (average ETA per window in one place, per rider in another). Without a gap classification, a pilot can also be stopped on a false alarm. In the simulation {m['gap_windows']} windows look worse on some KPI, and {m['gap_true_regression']} are true ETA regressions, which the assignment guarantees (batched min-ETA minimises total ETA among maximum matchings), so the gap list is mainly a check on real data.
 
 ## 3. Goals and non-goals
 
@@ -261,8 +267,24 @@ def to_pdf(md: str, path, image=None):
                       title=_clean(md.splitlines()[0][2:]), author="Omkar Vyas").build(story)
 
 
+def _three_mile() -> dict:
+    """3-mile row of sql_04 for greedy vs batched (read from the CSV, not stored in key_metrics.json)."""
+    import pandas as pd
+    from common import DATA_PROCESSED
+    d = pd.read_csv(DATA_PROCESSED / "sql_04_mdr_sensitivity.csv")
+    d = d[d.mdr_miles == 3.0].set_index("protocol")
+    g, b = d.loc["greedy_first_dispatch_mdr"], d.loc["batched_min_eta_mdr"]
+    return {"m3_windows": int(b.windows), "mdr_m3_greedy_match": float(g.match_rate_pct),
+            "m3_pp": round(float(b.match_rate_pct - g.match_rate_pct), 2),
+            "m3_eta_greedy": float(g.avg_eta_min),
+            "m3_contrib_greedy": float(g.contribution_per_window),
+            "m3_contrib_batched": float(b.contribution_per_window),
+            "m3_contrib_pct": round(100 * float(b.contribution_per_window / g.contribution_per_window - 1), 2)}
+
+
 def main():
     m = metrics.load()
+    m.update(_three_mile())
     ex, rq = memo(m), brd(m)
     base_ex = DOCS_DIR / "Executive_Summary_Dispatch_Recommendation"
     base_rq = DOCS_DIR / "Requirements_Dispatch_Performance_Dashboard"
